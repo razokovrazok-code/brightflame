@@ -24,7 +24,7 @@
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-sm">
-          <thead class="bg-gray-50 border-b">
+          <thead class="table-thead">
             <tr>
               <th class="table-head">Barcode</th>
               <th class="table-head">Zona</th>
@@ -33,7 +33,7 @@
               <th class="table-head">Holat</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody>
             {% for loc in warehouse.locations.all|slice:":20" %}
             <tr>
               <td class="table-cell font-mono text-xs">{{ loc.barcode }}</td>

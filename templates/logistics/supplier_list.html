@@ -15,10 +15,10 @@
   </div>
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="table-head">Nomi</th><th class="table-head">STIR</th><th class="table-head">Aloqa shaxsi</th><th class="table-head">Telefon</th><th class="table-head">Holat</th><th class="table-head">Amal</th></tr></thead>
-      <tbody class="divide-y divide-gray-100">
+      <thead class="table-thead"><tr><th class="table-head">Nomi</th><th class="table-head">STIR</th><th class="table-head">Aloqa shaxsi</th><th class="table-head">Telefon</th><th class="table-head">Holat</th><th class="table-head">Amal</th></tr></thead>
+      <tbody>
         {% for s in suppliers %}
-        <tr class="hover:bg-gray-50">
+        <tr>
           <td class="table-cell font-medium">{{ s.name }}</td>
           <td class="table-cell font-mono text-xs">{{ s.tax_number|default:"—" }}</td>
           <td class="table-cell">{{ s.contact_person|default:"—" }}</td>

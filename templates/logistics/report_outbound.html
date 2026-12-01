@@ -6,10 +6,10 @@
   {% include 'logistics/_report_header.html' %}
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="table-head">Raqam</th><th class="table-head">Sotuvchi</th><th class="table-head">Ombor</th><th class="table-head">Holat</th><th class="table-head">Ustuvorlik</th><th class="table-head">Yaratildi</th></tr></thead>
-      <tbody class="divide-y divide-gray-100">
+      <thead class="table-thead"><tr><th class="table-head">Raqam</th><th class="table-head">Sotuvchi</th><th class="table-head">Ombor</th><th class="table-head">Holat</th><th class="table-head">Ustuvorlik</th><th class="table-head">Yaratildi</th></tr></thead>
+      <tbody>
         {% for o in orders %}
-        <tr class="hover:bg-gray-50">
+        <tr>
           <td class="table-cell"><a href="{% url 'logistics:order_detail' o.pk %}" class="text-purple-700 font-medium hover:underline">{{ o.order_number }}</a></td>
           <td class="table-cell text-sm">{{ o.seller }}</td>
           <td class="table-cell text-sm">{{ o.warehouse.name }}</td>

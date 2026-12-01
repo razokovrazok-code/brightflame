@@ -11,10 +11,10 @@
   </form>
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="table-head">Qadoq</th><th class="table-head">Buyurtma</th><th class="table-head">Sotuvchi</th><th class="table-head">Manzil</th><th class="table-head">Holat</th><th class="table-head">Qadoqlandi</th><th class="table-head">Jo'natildi</th></tr></thead>
-      <tbody class="divide-y divide-gray-100">
+      <thead class="table-thead"><tr><th class="table-head">Qadoq</th><th class="table-head">Buyurtma</th><th class="table-head">Sotuvchi</th><th class="table-head">Manzil</th><th class="table-head">Holat</th><th class="table-head">Qadoqlandi</th><th class="table-head">Jo'natildi</th></tr></thead>
+      <tbody>
         {% for p in packages %}
-        <tr class="hover:bg-gray-50">
+        <tr>
           <td class="table-cell font-mono text-sm font-medium">{{ p.package_number }}</td>
           <td class="table-cell"><a href="{% url 'logistics:order_detail' p.order.pk %}" class="text-purple-700 hover:underline">{{ p.order.order_number }}</a></td>
           <td class="table-cell text-sm">{{ p.order.seller.seller_name|truncatechars:18 }}</td>

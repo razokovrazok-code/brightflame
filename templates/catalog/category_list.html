@@ -11,7 +11,7 @@
     <a href="{% url 'catalog:category_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Yangi kategoriya</a>
   </div>
   <table class="w-full">
-    <thead class="bg-gray-50 border-b border-gray-200">
+    <thead class="table-thead">
       <tr>
         <th class="table-head">Nomi</th>
         <th class="table-head">Kodi</th>
@@ -20,9 +20,9 @@
         <th class="table-head">Amallar</th>
       </tr>
     </thead>
-    <tbody class="divide-y divide-gray-100">
+    <tbody>
       {% for cat in categories %}
-      <tr class="hover:bg-gray-50">
+      <tr>
         <td class="table-cell font-medium">{{ cat.name }}</td>
         <td class="table-cell font-mono text-xs text-purple-700">{{ cat.code }}</td>
         <td class="table-cell text-gray-500 text-xs">{{ cat.description|truncatechars:50|default:"—" }}</td>
@@ -39,12 +39,6 @@
       {% endfor %}
     </tbody>
   </table>
-  {% if is_paginated %}
-  <div class="flex justify-center gap-2 mt-5">
-    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}" class="btn-secondary">← Oldingi</a>{% endif %}
-    <span class="px-4 py-2 text-sm text-gray-600">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
-    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}" class="btn-secondary">Keyingi →</a>{% endif %}
-  </div>
-  {% endif %}
+  {% include 'base/_pagination.html' %}
 </div>
 {% endblock %}

@@ -54,7 +54,7 @@
     <h3 class="font-semibold text-gray-800 mb-4">Inventar partiyalari</h3>
     <div class="overflow-x-auto">
       <table class="w-full text-sm">
-        <thead class="bg-gray-50 border-b">
+        <thead class="table-thead">
           <tr>
             <th class="table-head">Partiya</th>
             <th class="table-head">Joy</th>
@@ -65,9 +65,9 @@
             <th class="table-head">Holat</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100">
+        <tbody>
           {% for batch in product.inventory_batches.all %}
-          <tr class="hover:bg-gray-50">
+          <tr>
             <td class="table-cell font-mono text-xs">{{ batch.batch_number }}</td>
             <td class="table-cell text-xs text-gray-500">{{ batch.location }}</td>
             <td class="table-cell font-medium">{{ batch.quantity_on_hand }}</td>

@@ -47,8 +47,8 @@
       <h3 class="font-semibold border-b pb-2 mb-3">Elementlar</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-sm">
-          <thead class="bg-gray-50 border-b"><tr><th class="table-head">Mahsulot</th><th class="table-head">SKU</th><th class="table-head">So'ralgan</th><th class="table-head">Ajratilgan</th><th class="table-head">Yig'ilgan</th><th class="table-head">Holat</th></tr></thead>
-          <tbody class="divide-y divide-gray-100">
+          <thead class="table-thead"><tr><th class="table-head">Mahsulot</th><th class="table-head">SKU</th><th class="table-head">So'ralgan</th><th class="table-head">Ajratilgan</th><th class="table-head">Yig'ilgan</th><th class="table-head">Holat</th></tr></thead>
+          <tbody>
             {% for item in items %}
             <tr>
               <td class="table-cell font-medium">{{ item.product.name|truncatechars:25 }}</td>

@@ -6,10 +6,10 @@
   {% include 'logistics/_report_header.html' %}
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="table-head">Mahsulot</th><th class="table-head">SKU</th><th class="table-head">Sotuvchi</th><th class="table-head">Partiya</th><th class="table-head">Ombor</th><th class="table-head">Joy</th><th class="table-head">Qo'ldagi</th><th class="table-head">Band</th><th class="table-head">Erkin</th></tr></thead>
-      <tbody class="divide-y divide-gray-100">
+      <thead class="table-thead"><tr><th class="table-head">Mahsulot</th><th class="table-head">SKU</th><th class="table-head">Sotuvchi</th><th class="table-head">Partiya</th><th class="table-head">Ombor</th><th class="table-head">Joy</th><th class="table-head">Qo'ldagi</th><th class="table-head">Band</th><th class="table-head">Erkin</th></tr></thead>
+      <tbody>
         {% for b in batches %}
-        <tr class="hover:bg-gray-50">
+        <tr>
           <td class="table-cell font-medium">{{ b.product.name|truncatechars:25 }}</td>
           <td class="table-cell font-mono text-xs text-purple-700">{{ b.product.sku }}</td>
           <td class="table-cell text-sm">{{ b.product.seller|default:"—" }}</td>

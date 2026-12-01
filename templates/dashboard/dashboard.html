@@ -120,7 +120,7 @@
         </tr></thead>
         <tbody class="divide-y divide-gray-50">
           {% for order in active_orders %}
-          <tr class="hover:bg-gray-50">
+          <tr>
             <td class="py-2"><a href="{% url 'logistics:order_detail' order.pk %}" class="text-purple-700 hover:underline font-medium">{{ order.order_number }}</a></td>
             <td class="py-2 text-gray-600">{{ order.seller.seller_name|truncatechars:15 }}</td>
             <td class="py-2">

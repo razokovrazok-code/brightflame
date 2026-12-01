@@ -25,11 +25,11 @@
     <h3 class="font-semibold border-b pb-2 mb-3">Yig'ish ro'yxati</h3>
     <div class="overflow-x-auto">
       <table class="w-full text-sm">
-        <thead class="bg-gray-50 border-b"><tr><th class="table-head">Mahsulot</th><th class="table-head">Joy</th><th class="table-head">Partiya</th><th class="table-head">Band</th><th class="table-head">Yig'ilgan</th><th class="table-head">Qoldi</th><th class="table-head">Amal</th></tr></thead>
-        <tbody class="divide-y divide-gray-100">
+        <thead class="table-thead"><tr><th class="table-head">Mahsulot</th><th class="table-head">Joy</th><th class="table-head">Partiya</th><th class="table-head">Band</th><th class="table-head">Yig'ilgan</th><th class="table-head">Qoldi</th><th class="table-head">Amal</th></tr></thead>
+        <tbody>
           {% for item in items %}
             {% for alloc in item.allocations.all %}
-            <tr class="hover:bg-gray-50">
+            <tr>
               <td class="table-cell"><div class="font-medium">{{ item.product.name|truncatechars:28 }}</div><div class="font-mono text-xs text-purple-700">{{ item.product.sku }}</div></td>
               <td class="table-cell font-mono text-xs">{{ alloc.inventory_batch.location }}</td>
               <td class="table-cell font-mono text-xs">{{ alloc.inventory_batch.batch_number|truncatechars:20 }}</td>

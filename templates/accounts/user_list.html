@@ -17,7 +17,7 @@
   </div>
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="bg-gray-50 border-b border-gray-200">
+      <thead class="table-thead">
         <tr>
           <th class="table-head">Username</th>
           <th class="table-head">To'liq ism</th>
@@ -28,9 +28,9 @@
           <th class="table-head">Amallar</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for user in users %}
-        <tr class="hover:bg-gray-50">
+        <tr>
           <td class="table-cell font-medium">{{ user.username }}</td>
           <td class="table-cell">{{ user.get_full_name|default:"—" }}</td>
           <td class="table-cell text-gray-500">{{ user.email|default:"—" }}</td>
@@ -58,12 +58,6 @@
       </tbody>
     </table>
   </div>
-  {% if is_paginated %}
-  <div class="flex justify-center gap-2 mt-5">
-    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&q={{ q }}" class="btn-secondary">← Oldingi</a>{% endif %}
-    <span class="btn-secondary">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
-    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&q={{ q }}" class="btn-secondary">Keyingi →</a>{% endif %}
-  </div>
-  {% endif %}
+  {% include 'base/_pagination.html' %}
 </div>
 {% endblock %}

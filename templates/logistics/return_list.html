@@ -14,10 +14,10 @@
   </div>
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="table-head">Mahsulot</th><th class="table-head">Miqdor</th><th class="table-head">Buyurtma</th><th class="table-head">Sabab</th><th class="table-head">Holati</th><th class="table-head">Chora</th><th class="table-head">Qabul qildi</th><th class="table-head">Sana</th><th class="table-head">Amal</th></tr></thead>
-      <tbody class="divide-y divide-gray-100">
+      <thead class="table-thead"><tr><th class="table-head">Mahsulot</th><th class="table-head">Miqdor</th><th class="table-head">Buyurtma</th><th class="table-head">Sabab</th><th class="table-head">Holati</th><th class="table-head">Chora</th><th class="table-head">Qabul qildi</th><th class="table-head">Sana</th><th class="table-head">Amal</th></tr></thead>
+      <tbody>
         {% for r in returns %}
-        <tr class="hover:bg-gray-50">
+        <tr>
           <td class="table-cell"><div class="font-medium">{{ r.product.name|truncatechars:24 }}</div><div class="font-mono text-xs text-purple-700">{{ r.product.sku }}</div></td>
           <td class="table-cell font-semibold">{{ r.quantity }}</td>
           <td class="table-cell text-sm">{% if r.original_order %}<a href="{% url 'logistics:order_detail' r.original_order.pk %}" class="text-purple-700 hover:underline">{{ r.original_order.order_number }}</a>{% else %}—{% endif %}</td>

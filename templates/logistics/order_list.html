@@ -13,10 +13,10 @@
     <a href="{% url 'logistics:order_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Yangi buyurtma</a>
   </div>
   <div class="overflow-x-auto">
-    <table class="w-full"><thead class="bg-gray-50 border-b"><tr><th class="table-head">Raqam</th><th class="table-head">Sotuvchi</th><th class="table-head">Ombor</th><th class="table-head">Model</th><th class="table-head">Holat</th><th class="table-head">Ustuvorlik</th><th class="table-head">Yaratildi</th><th class="table-head">Amal</th></tr></thead>
-      <tbody class="divide-y divide-gray-100">
+    <table class="w-full"><thead class="table-thead"><tr><th class="table-head">Raqam</th><th class="table-head">Sotuvchi</th><th class="table-head">Ombor</th><th class="table-head">Model</th><th class="table-head">Holat</th><th class="table-head">Ustuvorlik</th><th class="table-head">Yaratildi</th><th class="table-head">Amal</th></tr></thead>
+      <tbody>
         {% for o in orders %}
-        <tr class="hover:bg-gray-50">
+        <tr>
           <td class="table-cell"><a href="{% url 'logistics:order_detail' o.pk %}" class="text-purple-700 font-medium hover:underline">{{ o.order_number }}</a></td>
           <td class="table-cell text-sm">{{ o.seller.seller_name|truncatechars:18 }}</td>
           <td class="table-cell text-sm">{{ o.warehouse.name|truncatechars:18 }}</td>
@@ -32,6 +32,6 @@
       </tbody>
     </table>
   </div>
-  {% if is_paginated %}<div class="flex justify-center gap-2 mt-5">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}" class="btn-secondary">←</a>{% endif %}<span class="px-4 py-2 text-sm">{{ page_obj.number }}/{{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}" class="btn-secondary">→</a>{% endif %}</div>{% endif %}
+  {% include 'base/_pagination.html' %}
 </div>
 {% endblock %}

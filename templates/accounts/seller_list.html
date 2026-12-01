@@ -11,7 +11,7 @@
     <a href="{% url 'accounts:seller_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Yangi sotuvchi</a>
   </div>
   <table class="w-full">
-    <thead class="bg-gray-50 border-b border-gray-200">
+    <thead class="table-thead">
       <tr>
         <th class="table-head">Nomi</th>
         <th class="table-head">Kodi</th>
@@ -21,9 +21,9 @@
         <th class="table-head">Amallar</th>
       </tr>
     </thead>
-    <tbody class="divide-y divide-gray-100">
+    <tbody>
       {% for seller in sellers %}
-      <tr class="hover:bg-gray-50">
+      <tr>
         <td class="table-cell font-medium">{{ seller.seller_name }}</td>
         <td class="table-cell text-gray-500">{{ seller.seller_code }}</td>
         <td class="table-cell">{{ seller.user.username }}</td>

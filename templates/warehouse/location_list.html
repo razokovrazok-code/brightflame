@@ -13,10 +13,10 @@
   </div>
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="table-head">Barcode</th><th class="table-head">Ombor</th><th class="table-head">Zona</th><th class="table-head">Stellaj</th><th class="table-head">Javon</th><th class="table-head">Poz.</th><th class="table-head">Holat</th><th class="table-head">Amal</th></tr></thead>
-      <tbody class="divide-y divide-gray-100">
+      <thead class="table-thead"><tr><th class="table-head">Barcode</th><th class="table-head">Ombor</th><th class="table-head">Zona</th><th class="table-head">Stellaj</th><th class="table-head">Javon</th><th class="table-head">Poz.</th><th class="table-head">Holat</th><th class="table-head">Amal</th></tr></thead>
+      <tbody>
         {% for loc in locations %}
-        <tr class="hover:bg-gray-50">
+        <tr>
           <td class="table-cell font-mono text-xs font-medium text-purple-700">{{ loc.barcode }}</td>
           <td class="table-cell text-sm">{{ loc.warehouse.name }}</td>
           <td class="table-cell">{{ loc.zone }}</td>
@@ -32,6 +32,6 @@
       </tbody>
     </table>
   </div>
-  {% if is_paginated %}<div class="flex justify-center gap-2 mt-5">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}" class="btn-secondary">← Oldingi</a>{% endif %}<span class="px-4 py-2 text-sm text-gray-600">{{ page_obj.number }}/{{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}" class="btn-secondary">Keyingi →</a>{% endif %}</div>{% endif %}
+  {% include 'base/_pagination.html' %}
 </div>
 {% endblock %}

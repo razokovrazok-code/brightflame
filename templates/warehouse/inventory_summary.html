@@ -14,10 +14,10 @@
   </div>
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="table-head">SKU</th><th class="table-head">Mahsulot</th><th class="table-head">Kategoriya</th><th class="table-head">Ombor</th><th class="table-head">Jami</th><th class="table-head">Band</th><th class="table-head">Erkin</th></tr></thead>
-      <tbody class="divide-y divide-gray-100">
+      <thead class="table-thead"><tr><th class="table-head">SKU</th><th class="table-head">Mahsulot</th><th class="table-head">Kategoriya</th><th class="table-head">Ombor</th><th class="table-head">Jami</th><th class="table-head">Band</th><th class="table-head">Erkin</th></tr></thead>
+      <tbody>
         {% for row in summary_data %}
-        <tr class="hover:bg-gray-50">
+        <tr>
           <td class="table-cell font-mono text-xs text-purple-700">{{ row.product__sku }}</td>
           <td class="table-cell font-medium">{{ row.product__name|truncatechars:30 }}</td>
           <td class="table-cell text-sm">{{ row.product__category__name|default:"—" }}</td>
