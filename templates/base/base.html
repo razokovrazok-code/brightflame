@@ -105,19 +105,16 @@
       <a href="{% url 'dashboard:index' %}" class="sidebar-link {% if request.resolver_match.namespace == 'dashboard' %}active{% endif %}">
         <i class="ph-bold ph-squares-four"></i> Boshqaruv paneli
       </a>
-      <p class="sidebar-section">Katalog</p>
+      <p class="sidebar-section">Ombor</p>
       <a href="{% url 'catalog:product_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'catalog' %}active{% endif %}">
         <i class="ph-bold ph-package"></i> Mahsulotlar
       </a>
-      <p class="sidebar-section">Ombor</p>
-      <a href="{% url 'warehouse:warehouse_list' %}" class="sidebar-link {% if 'warehouse' in request.path and 'inventory' not in request.path and 'location' not in request.path and 'movement' not in request.path %}active{% endif %}">
-        <i class="ph-bold ph-buildings"></i> Omborlar
-      </a>
-      <a href="{% url 'warehouse:inventory_list' %}" class="sidebar-link {% if 'inventory' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-archive"></i> Zaxiralar
-      </a>
-      <a href="{% url 'warehouse:location_list' %}" class="sidebar-link {% if 'location' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-map-pin"></i> Joylar
+      {% if request.user.role == 'admin' or request.user.role == 'warehouse_manager' or request.user.role == 'receiver' or request.user.role == 'dispatcher' %}
+      <a href="{% url 'warehouse:warehouse_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'warehouse' %}active{% endif %}">
+      {% else %}
+      <a href="{% url 'warehouse:inventory_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'warehouse' %}active{% endif %}">
+      {% endif %}
+        <i class="ph-bold ph-warehouse"></i> Ombor va zaxiralar
       </a>
       <p class="sidebar-section">Logistika</p>
       <a href="{% url 'logistics:inbound_list' %}" class="sidebar-link {% if 'inbound' in request.path %}active{% endif %}">
