@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Case, F, IntegerField, Q, Value, When
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
@@ -464,6 +464,15 @@ def ship_order_view(request, pk):
 
 # ── Picking ─────────────────────────────────────────────────────────────────────
 
+PRIORITY_RANK = Case(
+    When(priority='urgent', then=Value(0)),
+    When(priority='high', then=Value(1)),
+    When(priority='normal', then=Value(2)),
+    default=Value(3),
+    output_field=IntegerField(),
+)
+
+
 class PickingListView(RoleRequiredMixin, ListView):
     allowed_roles = ['admin', 'warehouse_manager', 'picker', 'dispatcher']
     model = OutboundOrder
@@ -472,9 +481,13 @@ class PickingListView(RoleRequiredMixin, ListView):
     paginate_by = 20
 
     def get_queryset(self):
+        # Ustuvorlik matn sifatida saqlanadi — alifbo bo'yicha emas, ma'no bo'yicha tartiblanadi.
+        # Muddatsiz buyurtmalar muddatlilardan keyin turadi.
         qs = OutboundOrder.objects.filter(status__in=['picking', 'allocated']).select_related(
             'seller', 'warehouse', 'assigned_picker'
-        ).order_by('-priority', 'deadline', 'created_at')
+        ).annotate(priority_rank=PRIORITY_RANK).order_by(
+            'priority_rank', F('deadline').asc(nulls_last=True), 'created_at'
+        )
         if self.request.user.role == 'picker':
             qs = qs.filter(assigned_picker=self.request.user)
         return qs

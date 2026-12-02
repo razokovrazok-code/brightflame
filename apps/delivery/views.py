@@ -8,6 +8,8 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from apps.accounts.views import RoleRequiredMixin
 
+from apps.logistics.demo import reset_picking_demo
+
 from .demo import reset_demo_data
 from .forms import DriverForm, PickupPointForm, ShipmentForm, VehicleForm
 from .models import Driver, PickupPoint, Shipment, Vehicle
@@ -296,6 +298,7 @@ class DemoResetView(RoleRequiredMixin, View):
     def post(self, request):
         try:
             result = reset_demo_data(user=request.user)
+            reset_picking_demo(user=request.user)
         except ProtectedError:
             messages.error(request, _("Demo ma'lumotlarni tiklab bo'lmadi: ular boshqa yozuvlarga bog'langan."))
         else:

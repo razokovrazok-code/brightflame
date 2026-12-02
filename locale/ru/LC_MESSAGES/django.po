@@ -246,11 +246,11 @@ msgstr "Заказы не найдены"
 msgid "Chap menyudagi «Demo qayta tiklash» orqali namunaviy ma'lumot qo'shishingiz mumkin."
 msgstr "Демо-данные можно добавить через «Сбросить демо» в левом меню."
 
-msgid "Chiqim"
-msgstr "Расход"
-
 msgid "chiqim"
 msgstr "расход"
+
+msgid "Chiqim"
+msgstr "Расход"
 
 msgid "Chiqim buyurtmalari"
 msgstr "Заказы на отгрузку"
@@ -519,11 +519,11 @@ msgstr "Отправления"
 msgid "Jo'natmalar (qadoqlar)"
 msgstr "Отправления (упаковки)"
 
-msgid "Joy"
-msgstr "Ячейка"
-
 msgid "joy"
 msgstr "ячеек"
+
+msgid "Joy"
+msgstr "Ячейка"
 
 msgid "Joy qo'shish"
 msgstr "Добавить ячейку"

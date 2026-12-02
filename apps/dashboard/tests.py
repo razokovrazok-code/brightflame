@@ -120,3 +120,45 @@ class I18nTests(TestCase):
             self.assertEqual(str(dict(Shipment.STATUS_CHOICES)['in_transit']), 'In transit')
         with translation.override('ru'):
             self.assertEqual(str(dict(Shipment.STATUS_CHOICES)['in_transit']), 'В пути')
+
+
+class PickingDemoTests(TestCase):
+    def test_demo_orders_queue_order_and_idempotent(self):
+        from django.db.models import Sum
+        from apps.accounts.models import User
+        from apps.logistics.demo import reset_picking_demo
+        from apps.logistics.models import OrderItem
+        from apps.warehouse.models import InventoryBatch
+
+        from django.utils import timezone
+        from apps.accounts.models import SellerProfile
+        from apps.catalog.models import Category, Product
+        from apps.warehouse.models import StorageLocation, Warehouse
+        seller = SellerProfile.objects.create(
+            user=User.objects.create_user('pdseller', password='x-Test-12345', role='seller'),
+            seller_name='S', seller_code='PD1')
+        User.objects.create_user('pdpicker', password='x-Test-12345', role='picker')
+        User.objects.create_user('pdadmin', password='x-Test-12345', role='admin')
+        cat = Category.objects.create(name='C', code='PDC')
+        wh = Warehouse.objects.create(code='PDW', name='W', address='A')
+        loc = StorageLocation.objects.create(warehouse=wh, zone='A', aisle='1', rack='1', shelf='1',
+                                             position='1', barcode='PD-LOC-1')
+        for i in range(3):
+            product = Product.objects.create(seller=seller, category=cat, name=f'P{i}', sku=f'PD{i}', barcode=f'PDB{i}')
+            InventoryBatch.objects.create(product=product, location=loc, batch_number=f'PDBATCH{i}',
+                                          quantity_on_hand=50, received_at=timezone.now())
+        reset_picking_demo()
+        reset_picking_demo()  # ikkinchi marta: zaxira ikki marta band qilinmasligi kerak
+        reserved = InventoryBatch.objects.aggregate(s=Sum('quantity_reserved'))['s']
+        requested = OrderItem.objects.filter(order__order_number__startswith='DEMO-PICK-').aggregate(
+            s=Sum('requested_quantity'))['s']
+        self.assertEqual(reserved, requested)
+
+        admin = User.objects.filter(role='admin').first()
+        self.client.force_login(admin)
+        r = self.client.get('/logistics/picking/')
+        demo = [o for o in r.context['orders'] if o.order_number.startswith('DEMO-PICK-')]
+        self.assertEqual(len(demo), 5)
+        self.assertTrue(all(o.deadline is None for o in demo))
+        ranks = {'urgent': 0, 'high': 1, 'normal': 2, 'low': 3}
+        self.assertEqual([ranks[o.priority] for o in demo], sorted(ranks[o.priority] for o in demo))

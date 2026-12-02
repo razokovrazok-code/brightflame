@@ -246,11 +246,11 @@ msgstr "No orders found"
 msgid "Chap menyudagi «Demo qayta tiklash» orqali namunaviy ma'lumot qo'shishingiz mumkin."
 msgstr "You can add sample data via “Reset demo” in the left menu."
 
-msgid "Chiqim"
-msgstr "Outbound"
-
 msgid "chiqim"
 msgstr "outbound"
+
+msgid "Chiqim"
+msgstr "Outbound"
 
 msgid "Chiqim buyurtmalari"
 msgstr "Outbound orders"
@@ -519,11 +519,11 @@ msgstr "Shipments"
 msgid "Jo'natmalar (qadoqlar)"
 msgstr "Shipments (packages)"
 
-msgid "Joy"
-msgstr "Location"
-
 msgid "joy"
 msgstr "locations"
+
+msgid "Joy"
+msgstr "Location"
 
 msgid "Joy qo'shish"
 msgstr "Add location"
