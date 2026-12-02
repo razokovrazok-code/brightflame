@@ -85,6 +85,21 @@ class DeliveryTests(TestCase):
             r = self.client.get(reverse(name, args=args))
             self.assertEqual(r.status_code, 200, name)
 
+    def test_category_tabs(self):
+        Shipment.objects.create(title='A', destination='X', category='Kiyim')
+        Shipment.objects.create(title='B', destination='X', category='Kiyim', status='delivered')
+        Shipment.objects.create(title='C', destination='X', category='Sport')
+        url = reverse('delivery:shipment_list')
+        r = self.client.get(url, {'category': 'Kiyim'})
+        self.assertEqual(len(r.context['shipments']), 2)
+        tabs = {t['value']: t['count'] for t in r.context['category_tabs']}
+        self.assertEqual(tabs, {'Kiyim': 2, 'Sport': 1})  # bo'sh kategoriyalar yashirin
+        self.assertEqual(r.context['category_total'], 3)
+        # Tab sonlari boshqa filtrlarni hisobga oladi
+        r = self.client.get(url, {'status': 'new'})
+        tabs = {t['value']: t['count'] for t in r.context['category_tabs']}
+        self.assertEqual(tabs, {'Kiyim': 1, 'Sport': 1})
+
     def test_picker_forbidden(self):
         self.client.force_login(self.picker)
         self.assertEqual(self.client.get(reverse('delivery:shipment_list')).status_code, 403)

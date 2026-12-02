@@ -60,6 +60,12 @@
     main tbody tr { @apply transition-colors; border-bottom: 1px solid #f0f2fb; }
     main tbody tr:last-child { border-bottom: 0; }
     main tbody tr:hover { background: #f7f8ff; }
+    /* ── Tablar ── */
+    .cat-tab { @apply inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border text-sm font-semibold text-gray-600 whitespace-nowrap transition-all; border-color: var(--brand-line); }
+    .cat-tab:hover { border-color: #b9c3ff; color: var(--brand-ink); }
+    .cat-tab.active { @apply text-white border-transparent; background: linear-gradient(90deg, var(--brand-1), var(--brand-2)); box-shadow: 0 8px 18px -10px rgba(70, 60, 230, .8); }
+    .cat-count { @apply text-[11px] font-bold px-2 py-0.5 rounded-full; background: var(--brand-soft); color: var(--brand-ink); }
+    .cat-tab.active .cat-count { background: rgba(255,255,255,.25); color: #fff; }
     /* ── Sahifalash ── */
     .page-btn { @apply w-11 h-11 inline-flex items-center justify-center bg-white rounded-2xl border text-gray-700 text-lg transition; border-color: var(--brand-line); }
     .page-btn:hover { border-color: #b9c3ff; color: var(--brand-ink); }

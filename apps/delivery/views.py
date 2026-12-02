@@ -53,6 +53,10 @@ class ShipmentListView(RoleRequiredMixin, ListView):
             qs = qs.filter(point_id=g['point'])
         if g.get('late'):
             qs = qs.filter(status__in=Shipment.OPEN_STATUSES, deadline__lt=timezone.now())
+        # Tablardagi sonlar kategoriyadan tashqari barcha filtrlarni hisobga oladi
+        self.base_qs = qs
+        if g.get('category'):
+            qs = qs.filter(category=g['category'])
         return qs
 
     def get_context_data(self, **kwargs):
@@ -65,7 +69,25 @@ class ShipmentListView(RoleRequiredMixin, ListView):
             in_transit=Count('id', filter=Q(status='in_transit')),
             late=Count('id', filter=Q(status__in=Shipment.OPEN_STATUSES, deadline__lt=now)),
         )
+        counts = {
+            row['category']: row['n']
+            for row in self.base_qs.order_by().values('category').annotate(n=Count('id'))
+        }
+        selected_category = g.get('category', '')
+        # Bo'sh kategoriyalar yashiriladi (tanlangani bundan mustasno)
+        category_tabs = [
+            {'value': val, 'label': label, 'count': counts.get(val, 0)}
+            for val, label in Shipment.CATEGORY_CHOICES
+            if counts.get(val) or val == selected_category
+        ]
+        params = g.copy()
+        params.pop('category', None)
+        params.pop('page', None)
         ctx.update({
+            'category_tabs': category_tabs,
+            'category_total': sum(counts.values()),
+            'selected_category': selected_category,
+            'tab_query': params.urlencode(),
             'q': g.get('q', ''),
             'selected_status': g.get('status', ''),
             'selected_point': g.get('point', ''),

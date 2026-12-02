@@ -43,10 +43,23 @@
   <label class="inline-flex items-center gap-2 text-sm text-gray-600 cursor-pointer select-none">
     <input type="checkbox" name="late" value="1" {% if late %}checked{% endif %} onchange="this.form.submit()" class="w-4 h-4"> Kechikkanlar
   </label>
-  {% if q or selected_status or selected_point or late %}
+  {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+  {% if q or selected_status or selected_point or late or selected_category %}
   <a href="{% url 'delivery:shipment_list' %}" class="text-sm text-gray-400 hover:text-red-500"><i class="ph-bold ph-x"></i> Tozalash</a>
   {% endif %}
 </form>
+
+<!-- Kategoriya tablari -->
+<nav class="flex gap-2 overflow-x-auto pb-2 mb-3 -mx-1 px-1" aria-label="Kategoriyalar">
+  <a href="?{{ tab_query }}" class="cat-tab {% if not selected_category %}active{% endif %}">
+    Barchasi <span class="cat-count">{{ category_total }}</span>
+  </a>
+  {% for t in category_tabs %}
+  <a href="?{% if tab_query %}{{ tab_query }}&{% endif %}category={{ t.value|urlencode }}" class="cat-tab {% if selected_category == t.value %}active{% endif %}">
+    {{ t.label }} <span class="cat-count">{{ t.count }}</span>
+  </a>
+  {% endfor %}
+</nav>
 
 <div class="card !p-3">
   <div class="overflow-x-auto">
