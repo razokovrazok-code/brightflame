@@ -52,6 +52,8 @@ jobs:
           ALLOWED_HOSTS: localhost,127.0.0.1
         run: |
           python manage.py migrate --noinput
+          # Production'dagidek: manifest storage {% static %} uchun staticfiles.json kerak
+          python manage.py collectstatic --noinput
           python manage.py test apps --verbosity=2
 
   docker-build:
