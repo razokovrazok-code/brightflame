@@ -65,3 +65,24 @@ class EnsureAdminCommandTests(TestCase):
         admin = get_user_model().objects.get(username='admin')
         self.assertTrue(admin.check_password('New-secret-value-2'))
         self.assertTrue(admin.is_superuser and admin.is_staff and admin.role == 'admin')
+
+
+class ProductCategoryTabsTests(TestCase):
+    def test_tabs_counts_and_filter(self):
+        from django.urls import reverse
+        from apps.accounts.models import SellerProfile, User
+        from apps.catalog.models import Category, Product
+        admin = User.objects.create_user('tabadmin', password='x-Test-12345', role='admin')
+        seller_user = User.objects.create_user('tabseller', password='x-Test-12345', role='seller')
+        seller = SellerProfile.objects.create(user=seller_user, seller_name='S', seller_code='S1')
+        a = Category.objects.create(name='A', code='A')
+        b = Category.objects.create(name='B', code='B')
+        Category.objects.create(name='Empty', code='E')
+        for i, cat in enumerate([a, a, b]):
+            Product.objects.create(seller=seller, category=cat, name=f'P{i}', sku=f'SKU{i}', barcode=f'BC{i}')
+        self.client.force_login(admin)
+        r = self.client.get(reverse('catalog:product_list'), {'category': a.pk})
+        self.assertEqual(len(r.context['products']), 2)
+        self.assertEqual({t['name']: t['count'] for t in r.context['category_tabs']}, {'A': 2, 'B': 1})
+        self.assertEqual(r.context['category_total'], 3)
+        self.assertNotContains(r, '>Kategoriyalar\n')

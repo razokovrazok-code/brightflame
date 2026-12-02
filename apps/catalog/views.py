@@ -1,6 +1,6 @@
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
-from django.db.models import Q, Sum, ProtectedError
+from django.db.models import Count, Q, Sum, ProtectedError
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
@@ -109,8 +109,6 @@ class ProductListView(RoleRequiredMixin, ListView):
                 Q(brand__icontains=q) |
                 Q(wb_article__icontains=q)
             )
-        if category_id:
-            qs = qs.filter(category_id=category_id)
         if seller_id and user.role != 'seller':
             qs = qs.filter(seller_id=seller_id)
         if is_active in ['true', '1']:
@@ -118,6 +116,10 @@ class ProductListView(RoleRequiredMixin, ListView):
         elif is_active in ['false', '0']:
             qs = qs.filter(is_active=False)
 
+        # Kategoriya tablaridagi sonlar kategoriyadan tashqari barcha filtrlarni hisobga oladi
+        self.base_qs = qs
+        if category_id.isdigit():
+            qs = qs.filter(category_id=category_id)
         return qs
 
     def get_context_data(self, **kwargs):
@@ -127,6 +129,22 @@ class ProductListView(RoleRequiredMixin, ListView):
         context['selected_seller'] = self.request.GET.get('seller', '')
         context['selected_active'] = self.request.GET.get('is_active', '')
         context['categories'] = Category.objects.all().order_by('name')
+        counts = {
+            row['category_id']: row['n']
+            for row in self.base_qs.order_by().values('category_id').annotate(n=Count('id'))
+        }
+        selected = context['selected_category']
+        context['category_tabs'] = [
+            {'pk': c.pk, 'name': c.name, 'count': counts.get(c.pk, 0)}
+            for c in context['categories']
+            if counts.get(c.pk) or str(c.pk) == selected
+        ]
+        context['category_total'] = sum(counts.values())
+        params = self.request.GET.copy()
+        params.pop('category', None)
+        params.pop('page', None)
+        context['tab_query'] = params.urlencode()
+        context['can_manage_categories'] = self.request.user.role in ('admin', 'warehouse_manager')
         if self.request.user.role != 'seller':
             context['sellers'] = SellerProfile.objects.filter(is_active=True).order_by('seller_name')
         return context

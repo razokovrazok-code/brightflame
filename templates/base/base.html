@@ -106,11 +106,8 @@
         <i class="ph-bold ph-squares-four"></i> Boshqaruv paneli
       </a>
       <p class="sidebar-section">Katalog</p>
-      <a href="{% url 'catalog:product_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'catalog' and 'product' in request.path %}active{% endif %}">
+      <a href="{% url 'catalog:product_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'catalog' %}active{% endif %}">
         <i class="ph-bold ph-package"></i> Mahsulotlar
-      </a>
-      <a href="{% url 'catalog:category_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'catalog' and 'categor' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-tag"></i> Kategoriyalar
       </a>
       <p class="sidebar-section">Ombor</p>
       <a href="{% url 'warehouse:warehouse_list' %}" class="sidebar-link {% if 'warehouse' in request.path and 'inventory' not in request.path and 'location' not in request.path and 'movement' not in request.path %}active{% endif %}">
