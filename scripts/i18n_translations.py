@@ -559,6 +559,7 @@ TR = {
     "↳ Partiya:": ("↳ Партия:", "↳ Batch:"),
     "Go'zallik": ("Красота", "Beauty"),
     "O'yinchoqlar": ("Игрушки", "Toys"),
+    "Haydovchilar va transport": ("Водители и транспорт", "Drivers & vehicles"),
     # Interfeys almashtirgichlari (base.html)
     "Til": ("Язык", "Language"),
     "Mavzu": ("Тема", "Theme"),

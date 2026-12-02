@@ -1,0 +1,7 @@
+{% load i18n %}
+{% with url=request.resolver_match.url_name %}
+<nav class="flex gap-2 overflow-x-auto pb-2 mb-5 -mx-1 px-1" aria-label="{% translate "Haydovchilar va transport" %}">
+  <a href="{% url 'delivery:driver_list' %}" class="cat-tab {% if url == 'driver_list' %}active{% endif %}"><i class="ph-bold ph-steering-wheel"></i> {% translate "Haydovchilar" %}</a>
+  <a href="{% url 'delivery:vehicle_list' %}" class="cat-tab {% if url == 'vehicle_list' %}active{% endif %}"><i class="ph-bold ph-truck-trailer"></i> {% translate "Transport vositalari" %}</a>
+</nav>
+{% endwith %}

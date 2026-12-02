@@ -136,11 +136,8 @@
       <a href="{% url 'delivery:shipment_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'delivery' and 'drivers' not in request.path and 'vehicles' not in request.path %}active{% endif %}">
         <i class="ph-bold ph-cube"></i> {% translate "Yuklarni boshqarish" %}
       </a>
-      <a href="{% url 'delivery:driver_list' %}" class="sidebar-link {% if '/delivery/drivers' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-steering-wheel"></i> {% translate "Haydovchilar" %}
-      </a>
-      <a href="{% url 'delivery:vehicle_list' %}" class="sidebar-link {% if '/delivery/vehicles' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-truck-trailer"></i> {% translate "Transport vositalari" %}
+      <a href="{% url 'delivery:driver_list' %}" class="sidebar-link {% if '/delivery/drivers' in request.path or '/delivery/vehicles' in request.path %}active{% endif %}">
+        <i class="ph-bold ph-steering-wheel"></i> {% translate "Haydovchilar va transport" %}
       </a>
       <a href="{% url 'logistics:order_list' %}" class="sidebar-link {% if 'orders' in request.path %}active{% endif %}">
         <i class="ph-bold ph-shopping-cart"></i> {% translate "Buyurtmalar" %}

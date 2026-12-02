@@ -246,11 +246,11 @@ msgstr "Заказы не найдены"
 msgid "Chap menyudagi «Demo qayta tiklash» orqali namunaviy ma'lumot qo'shishingiz mumkin."
 msgstr "Демо-данные можно добавить через «Сбросить демо» в левом меню."
 
-msgid "chiqim"
-msgstr "расход"
-
 msgid "Chiqim"
 msgstr "Расход"
+
+msgid "chiqim"
+msgstr "расход"
 
 msgid "Chiqim buyurtmalari"
 msgstr "Заказы на отгрузку"
@@ -434,6 +434,9 @@ msgstr "Водители"
 
 msgid "Haydovchilar topilmadi"
 msgstr "Водители не найдены"
+
+msgid "Haydovchilar va transport"
+msgstr "Водители и транспорт"
 
 msgid "Hisobotlar"
 msgstr "Отчёты"
@@ -1359,11 +1362,11 @@ msgstr "Тип:"
 msgid "Tuzatish"
 msgstr "Корректировка"
 
-msgid "Username"
-msgstr "Имя пользователя"
-
 msgid "username"
 msgstr "имя пользователя"
+
+msgid "Username"
+msgstr "Имя пользователя"
 
 msgid "Ushbu kategoriya kodi allaqachon mavjud."
 msgstr "Категория с таким кодом уже существует."

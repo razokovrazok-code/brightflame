@@ -3,6 +3,7 @@
 {% block title %}{% translate "Transport vositalari" %} {% translate "— WMS Pro" %}{% endblock %}
 {% block page_title %}{% translate "Transport vositalari" %}{% endblock %}
 {% block content %}
+{% include 'delivery/_fleet_tabs.html' %}
 <form method="get" class="flex flex-wrap items-center gap-3 mb-6">
   {% if can_edit %}<a href="{% url 'delivery:vehicle_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> {% translate "Transport qo'shish" %}</a>{% endif %}
   <div class="relative flex-1 min-w-[200px] max-w-sm">

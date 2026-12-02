@@ -246,11 +246,11 @@ msgstr "No orders found"
 msgid "Chap menyudagi «Demo qayta tiklash» orqali namunaviy ma'lumot qo'shishingiz mumkin."
 msgstr "You can add sample data via “Reset demo” in the left menu."
 
-msgid "chiqim"
-msgstr "outbound"
-
 msgid "Chiqim"
 msgstr "Outbound"
+
+msgid "chiqim"
+msgstr "outbound"
 
 msgid "Chiqim buyurtmalari"
 msgstr "Outbound orders"
@@ -434,6 +434,9 @@ msgstr "Drivers"
 
 msgid "Haydovchilar topilmadi"
 msgstr "No drivers found"
+
+msgid "Haydovchilar va transport"
+msgstr "Drivers & vehicles"
 
 msgid "Hisobotlar"
 msgstr "Reports"
@@ -1359,11 +1362,11 @@ msgstr "Type:"
 msgid "Tuzatish"
 msgstr "Adjustment"
 
-msgid "Username"
-msgstr "Username"
-
 msgid "username"
 msgstr "username"
+
+msgid "Username"
+msgstr "Username"
 
 msgid "Ushbu kategoriya kodi allaqachon mavjud."
 msgstr "A category with this code already exists."
