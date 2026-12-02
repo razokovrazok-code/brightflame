@@ -1,48 +1,49 @@
 {% extends 'base/base.html' %}
-{% block title %}{{ product.name }} — WMS Pro{% endblock %}
+{% load i18n %}
+{% block title %}{{ product.name }} {% translate "— WMS Pro" %}{% endblock %}
 {% block page_title %}{{ product.name }}{% endblock %}
 {% block content %}
 <div class="space-y-6">
   <div class="flex gap-3">
-    <a href="{% url 'catalog:product_update' product.pk %}" class="btn-primary"><i class="ph-bold ph-pencil"></i> Tahrirlash</a>
-    <a href="{% url 'catalog:product_list' %}" class="btn-secondary">← Orqaga</a>
+    <a href="{% url 'catalog:product_update' product.pk %}" class="btn-primary"><i class="ph-bold ph-pencil"></i> {% translate "Tahrirlash" %}</a>
+    <a href="{% url 'catalog:product_list' %}" class="btn-secondary">{% translate "← Orqaga" %}</a>
   </div>
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="card lg:col-span-2 space-y-3">
-      <h3 class="font-semibold text-gray-800 border-b pb-3">Mahsulot ma'lumotlari</h3>
+      <h3 class="font-semibold text-gray-800 border-b pb-3">{% translate "Mahsulot ma'lumotlari" %}</h3>
       {% if product.image %}
       <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-48 h-48 object-cover rounded-lg border border-gray-100">
       {% endif %}
       <div class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
         <div><span class="text-gray-500">SKU:</span> <span class="font-mono font-medium text-purple-700">{{ product.sku }}</span></div>
-        <div><span class="text-gray-500">Barcode:</span> <span class="font-mono">{{ product.barcode }}</span></div>
-        <div><span class="text-gray-500">Sotuvchi:</span> {{ product.seller.seller_name }}</div>
-        <div><span class="text-gray-500">Kategoriya:</span> {{ product.category.name }}</div>
-        <div><span class="text-gray-500">Brend:</span> {{ product.brand|default:"—" }}</div>
-        <div><span class="text-gray-500">Birlik:</span> {{ product.get_unit_display }}</div>
-        <div><span class="text-gray-500">O'lchami:</span> {{ product.size|default:"—" }}</div>
-        <div><span class="text-gray-500">Rangi:</span> {{ product.color|default:"—" }}</div>
-        <div><span class="text-gray-500">Vazni:</span> {% if product.weight %}{{ product.weight }} kg{% else %}—{% endif %}</div>
-        <div><span class="text-gray-500">Muddat nazorati:</span> {% if product.is_perishable %}<span class="badge bg-orange-100 text-orange-700">Ha</span>{% else %}Yo'q{% endif %}</div>
-        <div><span class="text-gray-500">Min. zaxira:</span> {{ product.min_stock_limit }}</div>
-        <div><span class="text-gray-500">Holati:</span> {% if product.is_active %}<span class="badge bg-green-100 text-green-700">Faol</span>{% else %}<span class="badge bg-red-100 text-red-700">Nofaol</span>{% endif %}</div>
+        <div><span class="text-gray-500">{% translate "Barcode:" %}</span> <span class="font-mono">{{ product.barcode }}</span></div>
+        <div><span class="text-gray-500">{% translate "Sotuvchi:" %}</span> {{ product.seller.seller_name }}</div>
+        <div><span class="text-gray-500">{% translate "Kategoriya:" %}</span> {{ product.category.name }}</div>
+        <div><span class="text-gray-500">{% translate "Brend:" %}</span> {{ product.brand|default:"—" }}</div>
+        <div><span class="text-gray-500">{% translate "Birlik:" %}</span> {{ product.get_unit_display }}</div>
+        <div><span class="text-gray-500">{% translate "O'lchami:" %}</span> {{ product.size|default:"—" }}</div>
+        <div><span class="text-gray-500">{% translate "Rangi:" %}</span> {{ product.color|default:"—" }}</div>
+        <div><span class="text-gray-500">{% translate "Vazni:" %}</span> {% if product.weight %}{{ product.weight }} kg{% else %}—{% endif %}</div>
+        <div><span class="text-gray-500">{% translate "Muddat nazorati:" %}</span> {% if product.is_perishable %}<span class="badge bg-orange-100 text-orange-700">{% translate "Ha" %}</span>{% else %}{% translate "Yo'q" %}{% endif %}</div>
+        <div><span class="text-gray-500">{% translate "Min. zaxira:" %}</span> {{ product.min_stock_limit }}</div>
+        <div><span class="text-gray-500">{% translate "Holati:" %}</span> {% if product.is_active %}<span class="badge bg-green-100 text-green-700">{% translate "Faol" %}</span>{% else %}<span class="badge bg-red-100 text-red-700">{% translate "Nofaol" %}</span>{% endif %}</div>
       </div>
     </div>
     <div class="card">
-      <h3 class="font-semibold text-gray-800 border-b pb-3 mb-3">Zaxira holati</h3>
+      <h3 class="font-semibold text-gray-800 border-b pb-3 mb-3">{% translate "Zaxira holati" %}</h3>
       {% with total=product.get_total_stock avail=product.get_available_stock %}
       <div class="space-y-3">
         <div class="text-center">
           <p class="text-3xl font-bold text-gray-800">{{ total }}</p>
-          <p class="text-sm text-gray-500">Jami dona</p>
+          <p class="text-sm text-gray-500">{% translate "Jami dona" %}</p>
         </div>
         <div class="text-center">
           <p class="text-2xl font-bold text-green-600">{{ avail }}</p>
-          <p class="text-sm text-gray-500">Erkin</p>
+          <p class="text-sm text-gray-500">{% translate "Erkin" %}</p>
         </div>
         <div class="text-center">
           <p class="text-xl font-bold text-yellow-600">{{ total_reserved }}</p>
-          <p class="text-sm text-gray-500">Band</p>
+          <p class="text-sm text-gray-500">{% translate "Band" %}</p>
         </div>
       </div>
       {% endwith %}
@@ -51,18 +52,18 @@
 
   <!-- Inventory Batches -->
   <div class="card">
-    <h3 class="font-semibold text-gray-800 mb-4">Inventar partiyalari</h3>
+    <h3 class="font-semibold text-gray-800 mb-4">{% translate "Inventar partiyalari" %}</h3>
     <div class="overflow-x-auto">
       <table class="w-full text-sm">
         <thead class="table-thead">
           <tr>
-            <th class="table-head">Partiya</th>
-            <th class="table-head">Joy</th>
-            <th class="table-head">Qo'ldagi</th>
-            <th class="table-head">Band</th>
-            <th class="table-head">Erkin</th>
-            <th class="table-head">Muddati</th>
-            <th class="table-head">Holat</th>
+            <th class="table-head">{% translate "Partiya" %}</th>
+            <th class="table-head">{% translate "Joy" %}</th>
+            <th class="table-head">{% translate "Qo'ldagi" %}</th>
+            <th class="table-head">{% translate "Band" %}</th>
+            <th class="table-head">{% translate "Erkin" %}</th>
+            <th class="table-head">{% translate "Muddati" %}</th>
+            <th class="table-head">{% translate "Holat" %}</th>
           </tr>
         </thead>
         <tbody>
@@ -79,7 +80,7 @@
             </td>
           </tr>
           {% empty %}
-          <tr><td colspan="7" class="py-6 text-center text-gray-400">Partiyalar mavjud emas</td></tr>
+          <tr><td colspan="7" class="py-6 text-center text-gray-400">{% translate "Partiyalar mavjud emas" %}</td></tr>
           {% endfor %}
         </tbody>
       </table>

@@ -1,8 +1,9 @@
+{% load i18n %}
 {% if is_paginated %}
 <div class="flex items-center gap-3 mt-6">
-  {% if page_obj.has_previous %}<a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}" class="page-btn" aria-label="Oldingi">←</a>{% else %}<span class="page-btn opacity-40 pointer-events-none">←</span>{% endif %}
+  {% if page_obj.has_previous %}<a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}" class="page-btn" aria-label="{% translate "Oldingi" %}">←</a>{% else %}<span class="page-btn opacity-40 pointer-events-none">←</span>{% endif %}
   <span class="text-base font-semibold text-gray-700 px-1">{{ page_obj.number }}/{{ page_obj.paginator.num_pages }}</span>
-  {% if page_obj.has_next %}<a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}" class="page-btn" aria-label="Keyingi">→</a>{% else %}<span class="page-btn opacity-40 pointer-events-none">→</span>{% endif %}
-  <span class="text-sm text-gray-500 ml-1">{{ page_obj.paginator.count }} ta natija</span>
+  {% if page_obj.has_next %}<a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}" class="page-btn" aria-label="{% translate "Keyingi" %}">→</a>{% else %}<span class="page-btn opacity-40 pointer-events-none">→</span>{% endif %}
+  <span class="text-sm text-gray-500 ml-1">{{ page_obj.paginator.count }} {% translate "ta natija" %}</span>
 </div>
 {% endif %}

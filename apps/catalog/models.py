@@ -1,16 +1,17 @@
 from django.db import models
 from apps.accounts.models import SellerProfile
+from django.utils.translation import gettext_lazy as _
 
 
 class Category(models.Model):
-    name = models.CharField(max_length=200, verbose_name='Nomi')
-    code = models.CharField(max_length=50, unique=True, verbose_name='Kodi')
-    description = models.TextField(blank=True, verbose_name='Tavsif')
+    name = models.CharField(max_length=200, verbose_name=_('Nomi'))
+    code = models.CharField(max_length=50, unique=True, verbose_name=_('Kodi'))
+    description = models.TextField(blank=True, verbose_name=_('Tavsif'))
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        verbose_name = 'Kategoriya'
-        verbose_name_plural = 'Kategoriyalar'
+        verbose_name = _('Kategoriya')
+        verbose_name_plural = _('Kategoriyalar')
         ordering = ['name']
 
     def __str__(self):
@@ -19,55 +20,55 @@ class Category(models.Model):
 
 class Product(models.Model):
     UNIT_CHOICES = [
-        ('pcs', 'Dona'),
-        ('kg', 'Kilogramm'),
-        ('g', 'Gramm'),
-        ('l', 'Litr'),
-        ('m', 'Metr'),
-        ('box', 'Quti'),
-        ('pack', 'Paket'),
+        ('pcs', _('Dona')),
+        ('kg', _('Kilogramm')),
+        ('g', _('Gramm')),
+        ('l', _('Litr')),
+        ('m', _('Metr')),
+        ('box', _('Quti')),
+        ('pack', _('Paket')),
     ]
 
     seller = models.ForeignKey(
         SellerProfile, on_delete=models.PROTECT,
-        related_name='products', verbose_name='Sotuvchi'
+        related_name='products', verbose_name=_('Sotuvchi')
     )
     category = models.ForeignKey(
         Category, on_delete=models.PROTECT,
-        related_name='products', verbose_name='Kategoriya'
+        related_name='products', verbose_name=_('Kategoriya')
     )
-    name = models.CharField(max_length=300, verbose_name='Nomi')
-    sku = models.CharField(max_length=100, verbose_name='SKU')
-    barcode = models.CharField(max_length=100, verbose_name='Shtrix-kod')
-    wb_article = models.CharField(max_length=100, blank=True, verbose_name='WB maqola')
-    nm_id = models.CharField(max_length=50, blank=True, verbose_name='NM ID')
-    brand = models.CharField(max_length=100, blank=True, verbose_name='Brend')
-    unit = models.CharField(max_length=10, choices=UNIT_CHOICES, default='pcs', verbose_name='O\'lchov birligi')
-    size = models.CharField(max_length=50, blank=True, verbose_name='O\'lchami')
-    color = models.CharField(max_length=50, blank=True, verbose_name='Rangi')
+    name = models.CharField(max_length=300, verbose_name=_('Nomi'))
+    sku = models.CharField(max_length=100, verbose_name=_('SKU'))
+    barcode = models.CharField(max_length=100, verbose_name=_('Shtrix-kod'))
+    wb_article = models.CharField(max_length=100, blank=True, verbose_name=_('WB maqola'))
+    nm_id = models.CharField(max_length=50, blank=True, verbose_name=_('NM ID'))
+    brand = models.CharField(max_length=100, blank=True, verbose_name=_('Brend'))
+    unit = models.CharField(max_length=10, choices=UNIT_CHOICES, default='pcs', verbose_name=_('O\'lchov birligi'))
+    size = models.CharField(max_length=50, blank=True, verbose_name=_('O\'lchami'))
+    color = models.CharField(max_length=50, blank=True, verbose_name=_('Rangi'))
     weight = models.DecimalField(
-        max_digits=10, decimal_places=3, null=True, blank=True, verbose_name='Vazni (kg)'
+        max_digits=10, decimal_places=3, null=True, blank=True, verbose_name=_('Vazni (kg)')
     )
     length = models.DecimalField(
-        max_digits=10, decimal_places=2, null=True, blank=True, verbose_name='Uzunligi (sm)'
+        max_digits=10, decimal_places=2, null=True, blank=True, verbose_name=_('Uzunligi (sm)')
     )
     width = models.DecimalField(
-        max_digits=10, decimal_places=2, null=True, blank=True, verbose_name='Kengligi (sm)'
+        max_digits=10, decimal_places=2, null=True, blank=True, verbose_name=_('Kengligi (sm)')
     )
     height = models.DecimalField(
-        max_digits=10, decimal_places=2, null=True, blank=True, verbose_name='Balandligi (sm)'
+        max_digits=10, decimal_places=2, null=True, blank=True, verbose_name=_('Balandligi (sm)')
     )
     # Productionda Amazon S3'da saqlanadi (settings.STORAGES['default'])
-    image = models.ImageField(upload_to='products/%Y/%m/', blank=True, verbose_name='Rasm')
-    min_stock_limit = models.PositiveIntegerField(default=0, verbose_name='Minimal zaxira')
-    is_perishable = models.BooleanField(default=False, verbose_name='Muddat nazorati')
-    is_active = models.BooleanField(default=True, verbose_name='Faol')
+    image = models.ImageField(upload_to='products/%Y/%m/', blank=True, verbose_name=_('Rasm'))
+    min_stock_limit = models.PositiveIntegerField(default=0, verbose_name=_('Minimal zaxira'))
+    is_perishable = models.BooleanField(default=False, verbose_name=_('Muddat nazorati'))
+    is_active = models.BooleanField(default=True, verbose_name=_('Faol'))
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = 'Mahsulot'
-        verbose_name_plural = 'Mahsulotlar'
+        verbose_name = _('Mahsulot')
+        verbose_name_plural = _('Mahsulotlar')
         unique_together = [
             ['seller', 'sku'],
             ['seller', 'barcode'],

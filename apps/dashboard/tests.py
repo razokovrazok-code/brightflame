@@ -86,3 +86,37 @@ class ProductCategoryTabsTests(TestCase):
         self.assertEqual({t['name']: t['count'] for t in r.context['category_tabs']}, {'A': 2, 'B': 1})
         self.assertEqual(r.context['category_total'], 3)
         self.assertNotContains(r, '>Kategoriyalar\n')
+
+
+class I18nTests(TestCase):
+    """Til almashtirish va tarjimalar (.mo CI'da ham shu yerda kompilyatsiya qilinadi)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        from django.core.management import call_command
+        call_command('compile_translations', verbosity=0)
+
+    def setUp(self):
+        from apps.accounts.models import User
+        self.user = User.objects.create_user('i18nadmin', password='x-Test-12345', role='admin')
+        self.client.force_login(self.user)
+
+    def test_default_is_uzbek_even_with_russian_browser(self):
+        r = self.client.get('/delivery/', HTTP_ACCEPT_LANGUAGE='ru')
+        self.assertContains(r, 'Yuklarni boshqarish')
+        self.assertContains(r, '<html lang="uz"')
+
+    def test_switch_language(self):
+        for code, title in [('ru', 'Управление грузами'), ('en', 'Shipment management')]:
+            r = self.client.post('/i18n/setlang/', {'language': code, 'next': '/delivery/'}, follow=True)
+            self.assertContains(r, title)
+            self.assertContains(r, f'<html lang="{code}"')
+
+    def test_messages_are_translated(self):
+        from django.utils import translation
+        from apps.delivery.models import Shipment
+        with translation.override('en'):
+            self.assertEqual(str(dict(Shipment.STATUS_CHOICES)['in_transit']), 'In transit')
+        with translation.override('ru'):
+            self.assertEqual(str(dict(Shipment.STATUS_CHOICES)['in_transit']), 'В пути')

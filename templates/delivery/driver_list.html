@@ -1,12 +1,13 @@
 {% extends 'base/base.html' %}
-{% block title %}Haydovchilar — WMS Pro{% endblock %}
-{% block page_title %}Haydovchilar{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Haydovchilar" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Haydovchilar" %}{% endblock %}
 {% block content %}
 <form method="get" class="flex flex-wrap items-center gap-3 mb-6">
-  {% if can_edit %}<a href="{% url 'delivery:driver_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Haydovchi qo'shish</a>{% endif %}
+  {% if can_edit %}<a href="{% url 'delivery:driver_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> {% translate "Haydovchi qo'shish" %}</a>{% endif %}
   <div class="relative flex-1 min-w-[200px] max-w-sm">
     <i class="ph-bold ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-    <input type="text" name="q" value="{{ q }}" placeholder="Ism, telefon yoki guvohnoma..." class="form-input !pl-10">
+    <input type="text" name="q" value="{{ q }}" placeholder="{% translate "Ism, telefon yoki guvohnoma..." %}" class="form-input !pl-10">
   </div>
 </form>
 
@@ -20,27 +21,27 @@
         <p class="font-bold text-gray-800 truncate">{{ d.full_name }}</p>
         <p class="text-xs text-gray-500">{{ d.phone|default:"Telefon yo'q" }}</p>
       </div>
-      {% if d.is_active %}<span class="badge bg-emerald-100 text-emerald-700">Faol</span>{% else %}<span class="badge bg-gray-100 text-gray-500">Nofaol</span>{% endif %}
+      {% if d.is_active %}<span class="badge bg-emerald-100 text-emerald-700">{% translate "Faol" %}</span>{% else %}<span class="badge bg-gray-100 text-gray-500">{% translate "Nofaol" %}</span>{% endif %}
     </div>
     <div class="grid grid-cols-2 gap-2 text-center">
-      <div class="rounded-2xl py-2" style="background: var(--brand-soft)"><p class="text-lg font-extrabold" style="color: var(--brand-ink)">{{ d.active_count }}</p><p class="text-[11px] text-gray-500">Faol yuk</p></div>
-      <div class="rounded-2xl py-2 bg-emerald-50"><p class="text-lg font-extrabold text-emerald-600">{{ d.delivered_count }}</p><p class="text-[11px] text-gray-500">Yetkazgan</p></div>
+      <div class="rounded-2xl py-2" style="background: var(--brand-soft)"><p class="text-lg font-extrabold" style="color: var(--brand-ink)">{{ d.active_count }}</p><p class="text-[11px] text-gray-500">{% translate "Faol yuk" %}</p></div>
+      <div class="rounded-2xl py-2 bg-emerald-50"><p class="text-lg font-extrabold text-emerald-600">{{ d.delivered_count }}</p><p class="text-[11px] text-gray-500">{% translate "Yetkazgan" %}</p></div>
     </div>
     <div class="text-xs text-gray-500 space-y-1">
       <p><i class="ph-bold ph-identification-card mr-1"></i>{{ d.license_number|default:"—" }}</p>
-      <p><i class="ph-bold ph-truck mr-1"></i>{% for v in d.vehicles.all %}<span class="font-mono">{{ v.plate_number }}</span>{% if not forloop.last %}, {% endif %}{% empty %}Transport biriktirilmagan{% endfor %}</p>
+      <p><i class="ph-bold ph-truck mr-1"></i>{% for v in d.vehicles.all %}<span class="font-mono">{{ v.plate_number }}</span>{% if not forloop.last %}, {% endif %}{% empty %}{% translate "Transport biriktirilmagan" %}{% endfor %}</p>
     </div>
     {% if can_edit %}
     <div class="flex gap-2 pt-1 mt-auto">
-      <a href="{% url 'delivery:driver_update' d.pk %}" class="btn-secondary flex-1 justify-center !py-2"><i class="ph-bold ph-pencil-simple"></i> Tahrirlash</a>
+      <a href="{% url 'delivery:driver_update' d.pk %}" class="btn-secondary flex-1 justify-center !py-2"><i class="ph-bold ph-pencil-simple"></i> {% translate "Tahrirlash" %}</a>
       {% if request.user.role == 'admin' or request.user.role == 'warehouse_manager' %}
-      <a href="{% url 'delivery:driver_delete' d.pk %}" class="btn-secondary !py-2 hover:!text-red-500" title="O'chirish"><i class="ph-bold ph-trash"></i></a>
+      <a href="{% url 'delivery:driver_delete' d.pk %}" class="btn-secondary !py-2 hover:!text-red-500" title="{% translate "O'chirish" %}"><i class="ph-bold ph-trash"></i></a>
       {% endif %}
     </div>
     {% endif %}
   </div>
   {% empty %}
-  <div class="card sm:col-span-2 xl:col-span-3 text-center text-gray-400 py-14"><i class="ph-bold ph-steering-wheel text-4xl block mb-2"></i>Haydovchilar topilmadi</div>
+  <div class="card sm:col-span-2 xl:col-span-3 text-center text-gray-400 py-14"><i class="ph-bold ph-steering-wheel text-4xl block mb-2"></i>{% translate "Haydovchilar topilmadi" %}</div>
   {% endfor %}
 </div>
 {% include 'base/_pagination.html' %}

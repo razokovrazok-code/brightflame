@@ -1,5 +1,6 @@
-﻿{% extends 'base/base.html' %}
-{% block title %}{{ page_title }} — WMS Pro{% endblock %}
+{% extends 'base/base.html' %}
+{% load i18n %}
+{% block title %}{{ page_title }} {% translate "— WMS Pro" %}{% endblock %}
 {% block page_title %}{{ page_title }}{% endblock %}
 {% block content %}
 <div class="max-w-xl">
@@ -17,7 +18,7 @@
       </div>
       <div class="flex gap-3 mt-6 pt-5 border-t border-gray-100">
         <button type="submit" class="btn-primary"><i class="ph-bold ph-floppy-disk"></i> {{ action|default:"Saqlash" }}</button>
-        <a href="{% url 'accounts:seller_list' %}" class="btn-secondary">Bekor qilish</a>
+        <a href="{% url 'accounts:seller_list' %}" class="btn-secondary">{% translate "Bekor qilish" %}</a>
       </div>
     </form>
   </div>

@@ -1,0 +1,1678 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "%(code)s holatini o'zgartirib bo'lmaydi."
+msgstr "Статус %(code)s изменить нельзя."
+
+msgid "%(code)s o'chirildi."
+msgstr "%(code)s удалён."
+
+msgid "%(code)s yangilandi."
+msgstr "%(code)s обновлён."
+
+msgid "%(code)s yuki qo'shildi."
+msgstr "Груз %(code)s добавлен."
+
+msgid "%(code)s: %(status)s."
+msgstr "%(code)s: %(status)s."
+
+msgid "%(code)s: avval haydovchi biriktiring."
+msgstr "%(code)s: сначала назначьте водителя."
+
+msgid "%(picked_qty)s dona muvaffaqiyatli yig'ildi."
+msgstr "Успешно собрано: %(picked_qty)s шт."
+
+msgid "%(received_qty)s dona muvaffaqiyatli qabul qilindi."
+msgstr "Успешно принято: %(received_qty)s шт."
+
+msgid "Admin"
+msgstr "Админ"
+
+msgid "Ajratildi"
+msgstr "Зарезервирован"
+
+msgid "Ajratilgan"
+msgstr "Зарезервировано"
+
+msgid "Aloqa"
+msgstr "Контакт"
+
+msgid "Aloqa ma'lumotlari"
+msgstr "Контактные данные"
+
+msgid "Aloqa shaxsi"
+msgstr "Контактное лицо"
+
+msgid "Amal"
+msgstr "Действие"
+
+msgid "Amallar"
+msgstr "Действия"
+
+msgid "Asl buyurtma"
+msgstr "Исходный заказ"
+
+msgid "Asosiy ma'lumotlar"
+msgstr "Основные данные"
+
+msgid "Asosiy panel"
+msgstr "Главная панель"
+
+msgid "Audit jurnali"
+msgstr "Журнал аудита"
+
+msgid "Audit jurnallari"
+msgstr "Журналы аудита"
+
+msgid "Avto ehtiyot qismlari"
+msgstr "Автозапчасти"
+
+msgid "Bajaruvchi"
+msgstr "Исполнитель"
+
+msgid "Balandligi (sm)"
+msgstr "Высота (см)"
+
+msgid "Band"
+msgstr "Резерв"
+
+msgid "Band miqdor"
+msgstr "Зарезервированное количество"
+
+msgid "Band miqdor qo'ldagi miqdordan ko'p bo'lishi mumkin emas."
+msgstr "Резерв не может превышать количество в наличии."
+
+msgid "Band qilingan miqdor manfiy bo'lishi mumkin emas."
+msgstr "Зарезервированное количество не может быть отрицательным."
+
+msgid "Band qilingan miqdor mavjud miqdordan ko'p bo'lishi mumkin emas."
+msgstr "Резерв не может превышать имеющееся количество."
+
+msgid "Band:"
+msgstr "Резерв:"
+
+msgid "Barcha holatlar"
+msgstr "Все статусы"
+
+msgid "Barcha omborlar"
+msgstr "Все склады"
+
+msgid "Barcha punktlar"
+msgstr "Все пункты"
+
+msgid "Barcha rollar"
+msgstr "Все роли"
+
+msgid "Barcha turlar"
+msgstr "Все типы"
+
+msgid "Barchasi"
+msgstr "Все"
+
+msgid "Barchasi →"
+msgstr "Все →"
+
+msgid "Barcode"
+msgstr "Штрихкод"
+
+msgid "Barcode, zona..."
+msgstr "Штрихкод, зона..."
+
+msgid "Barcode:"
+msgstr "Штрихкод:"
+
+msgid "Bazaviy xato: %(error)s"
+msgstr "Ошибка базы данных: %(error)s"
+
+msgid "Bekor qilindi"
+msgstr "Отменён"
+
+msgid "Bekor qilish"
+msgstr "Отмена"
+
+msgid "Bekor qilishni tasdiqlaysizmi?"
+msgstr "Подтвердить отмену?"
+
+msgid "Biriktirildi"
+msgstr "Назначен"
+
+msgid "Biriktirilgan haydovchi"
+msgstr "Закреплённый водитель"
+
+msgid "Birlik:"
+msgstr "Ед. изм.:"
+
+msgid "Bo'sh"
+msgstr "Свободен"
+
+msgid "Bolalar tovarlari"
+msgstr "Детские товары"
+
+msgid "Boshqa"
+msgstr "Другое"
+
+msgid "Boshqaruv"
+msgstr "Управление"
+
+msgid "Boshqaruv paneli"
+msgstr "Панель управления"
+
+msgid "Brend"
+msgstr "Бренд"
+
+msgid "Brend rang"
+msgstr "Фирменный цвет"
+
+msgid "Brend:"
+msgstr "Бренд:"
+
+msgid "Bu buyurtmaga zaxira allaqachon ajratilgan yoki ajratib bo'lmaydi."
+msgstr "Резерв для этого заказа уже выделен или его нельзя выделить."
+
+msgid "Bu holat uchun haydovchi biriktirilishi kerak."
+msgstr "Для этого статуса нужно назначить водителя."
+
+msgid "Bu kategoriyada mahsulotlar mavjud, o'chirish mumkin emas!"
+msgstr "В этой категории есть товары, удалить нельзя!"
+
+msgid "Bu omborda ushbu koordinatadagi saqlash joyi allaqachon mavjud."
+msgstr "Ячейка с такими координатами на этом складе уже существует."
+
+msgid "Bu qabul allaqachon bajarilgan."
+msgstr "Эта приёмка уже выполнена."
+
+msgid "Bu qaytarish allaqachon qayta ishlangan."
+msgstr "Этот возврат уже обработан."
+
+msgid "Bu yig'ish allaqachon qayd etilgan."
+msgstr "Эта сборка уже зафиксирована."
+
+msgid "Bugun kirim"
+msgstr "Приход сегодня"
+
+msgid "Buyurtma"
+msgstr "Заказ"
+
+msgid "Buyurtma %(full_name)s ga tayinlandi."
+msgstr "Заказ назначен: %(full_name)s."
+
+msgid "Buyurtma allaqachon bekor qilingan"
+msgstr "Заказ уже отменён"
+
+msgid "Buyurtma allaqachon jo'natilgan."
+msgstr "Заказ уже отгружен."
+
+msgid "Buyurtma allaqachon qadoqlangan."
+msgstr "Заказ уже упакован."
+
+msgid "Buyurtma bekor qilindi va zaxira bo'shatildi."
+msgstr "Заказ отменён, резерв освобождён."
+
+msgid "Buyurtma elementi"
+msgstr "Позиция заказа"
+
+msgid "Buyurtma elementlari"
+msgstr "Позиции заказа"
+
+msgid "Buyurtma jo'natildi."
+msgstr "Заказ отгружен."
+
+msgid "Buyurtma muvaffaqiyatli yaratildi."
+msgstr "Заказ успешно создан."
+
+msgid "Buyurtma raqami"
+msgstr "Номер заказа"
+
+msgid "Buyurtma raqami..."
+msgstr "Номер заказа..."
+
+msgid "Buyurtma tafsiloti"
+msgstr "Детали заказа"
+
+msgid "Buyurtma yig'ish holatida emas."
+msgstr "Заказ не в статусе сборки."
+
+msgid "Buyurtma:"
+msgstr "Заказ:"
+
+msgid "Buyurtmalar"
+msgstr "Заказы"
+
+msgid "Buyurtmalar topilmadi"
+msgstr "Заказы не найдены"
+
+msgid "Chap menyudagi «Demo qayta tiklash» orqali namunaviy ma'lumot qo'shishingiz mumkin."
+msgstr "Демо-данные можно добавить через «Сбросить демо» в левом меню."
+
+msgid "chiqim"
+msgstr "расход"
+
+msgid "Chiqim"
+msgstr "Расход"
+
+msgid "Chiqim buyurtmalari"
+msgstr "Заказы на отгрузку"
+
+msgid "Chiqim buyurtmalari, holat va ustuvorlik."
+msgstr "Заказы на отгрузку, статус и приоритет."
+
+msgid "Chiqim buyurtmasi"
+msgstr "Заказ на отгрузку"
+
+msgid "Chiqim hisoboti"
+msgstr "Отчёт по отгрузкам"
+
+msgid "Chiqish"
+msgstr "Выйти"
+
+msgid "Chora"
+msgstr "Действие"
+
+msgid "CSV yuklab olish"
+msgstr "Скачать CSV"
+
+msgid "Dashboard"
+msgstr "Дашборд"
+
+msgid "Davlat raqami"
+msgstr "Госномер"
+
+msgid "Demo ma'lumotlarni tiklab bo'lmadi: ular boshqa yozuvlarga bog'langan."
+msgstr "Не удалось сбросить демо-данные: они связаны с другими записями."
+
+msgid "Demo qayta tiklandi: %(shipments)s ta yuk, %(drivers)s ta haydovchi, %(vehicles)s ta transport."
+msgstr "Демо восстановлено: грузов — %(shipments)s, водителей — %(drivers)s, транспорта — %(vehicles)s."
+
+msgid "Demo qayta tiklash"
+msgstr "Сбросить демо"
+
+msgid "Dispetcher"
+msgstr "Диспетчер"
+
+msgid "Dona"
+msgstr "Штука"
+
+msgid "dona"
+msgstr "шт."
+
+msgid "Elektronika"
+msgstr "Электроника"
+
+msgid "Elementlar"
+msgstr "Позиции"
+
+msgid "Elementlar yo'q"
+msgstr "Позиций нет"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Erkin"
+msgstr "Свободно"
+
+msgid "Erkin:"
+msgstr "Свободно:"
+
+msgid "F.I.Sh."
+msgstr "Ф.И.О."
+
+msgid "Faol"
+msgstr "Активен"
+
+msgid "Faol buyurtmalar"
+msgstr "Активные заказы"
+
+msgid "Faol buyurtmalar yo'q"
+msgstr "Активных заказов нет"
+
+msgid "Faol yuk"
+msgstr "Активных грузов"
+
+msgid "Faqat qadoqlangan buyurtmani jo'natish mumkin."
+msgstr "Отгрузить можно только упакованный заказ."
+
+msgid "Faqat yig'ilgan buyurtmani qadoqlash mumkin."
+msgstr "Упаковать можно только собранный заказ."
+
+msgid "Faqat zaxirasi ajratilgan buyurtmaga yig'uvchi tayinlash mumkin."
+msgstr "Сборщика можно назначить только на заказ с выделенным резервом."
+
+msgid "FBS"
+msgstr "FBS"
+
+msgid "FBW"
+msgstr "FBW"
+
+msgid "Filtr"
+msgstr "Фильтр"
+
+msgid "Filtrlash"
+msgstr "Фильтровать"
+
+msgid "Foydalanuvchi"
+msgstr "Пользователь"
+
+msgid "Foydalanuvchi '%(username)s' muvaffaqiyatli o'chirildi."
+msgstr "Пользователь «%(username)s» успешно удалён."
+
+msgid "Foydalanuvchi '%(username)s' muvaffaqiyatli yangilandi."
+msgstr "Пользователь «%(username)s» успешно обновлён."
+
+msgid "Foydalanuvchi '%(username)s' muvaffaqiyatli yaratildi."
+msgstr "Пользователь «%(username)s» успешно создан."
+
+msgid "Foydalanuvchi nomi"
+msgstr "Имя пользователя"
+
+msgid "Foydalanuvchilar"
+msgstr "Пользователи"
+
+msgid "Foydalanuvchilar topilmadi"
+msgstr "Пользователи не найдены"
+
+msgid "Foydalanuvchini o'chirish"
+msgstr "Удаление пользователя"
+
+msgid "foydalanuvchisi o'chiriladi."
+msgstr "будет удалён."
+
+msgid "Fulfillment by Seller (FBS)"
+msgstr "Fulfillment by Seller (FBS)"
+
+msgid "Fulfillment by WMS (FBW)"
+msgstr "Fulfillment by WMS (FBW)"
+
+msgid "Furgon"
+msgstr "Фургон"
+
+msgid "Go'zallik"
+msgstr "Красота"
+
+msgid "Gramm"
+msgstr "Грамм"
+
+msgid "Guvohnoma raqami"
+msgstr "Номер удостоверения"
+
+msgid "Ha"
+msgstr "Да"
+
+msgid "Hammasi"
+msgstr "Все"
+
+msgid "Harakat hisoboti"
+msgstr "Отчёт по движениям"
+
+msgid "Harakat turi"
+msgstr "Тип движения"
+
+msgid "Harakatlar"
+msgstr "Движения"
+
+msgid "Harakatlar topilmadi"
+msgstr "Движения не найдены"
+
+msgid "Harakatlar yo'q"
+msgstr "Движений нет"
+
+msgid "Havola"
+msgstr "Ссылка"
+
+msgid "Haydovchi"
+msgstr "Водитель"
+
+msgid "Haydovchi qo'shish"
+msgstr "Добавить водителя"
+
+msgid "Haydovchida faol yuklar bor — avval ularni boshqasiga o'tkazing."
+msgstr "У водителя есть активные грузы — сначала передайте их другому."
+
+msgid "Haydovchilar"
+msgstr "Водители"
+
+msgid "Haydovchilar topilmadi"
+msgstr "Водители не найдены"
+
+msgid "Hisobotlar"
+msgstr "Отчёты"
+
+msgid "Holat"
+msgstr "Статус"
+
+msgid "Holat:"
+msgstr "Статус:"
+
+msgid "Holati"
+msgstr "Состояние"
+
+msgid "Holati:"
+msgstr "Состояние:"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Idempotentlik kaliti"
+msgstr "Ключ идемпотентности"
+
+msgid "INN/STIR"
+msgstr "ИНН"
+
+msgid "Inventar partiyalari"
+msgstr "Партии товара"
+
+msgid "Inventar partiyasi"
+msgstr "Партия товара"
+
+msgid "Ishlab chiqarilgan sana"
+msgstr "Дата производства"
+
+msgid "Ism, telefon yoki guvohnoma..."
+msgstr "Имя, телефон или удостоверение..."
+
+msgid "Izoh"
+msgstr "Комментарий"
+
+msgid "Izoh:"
+msgstr "Комментарий:"
+
+msgid "Izohlar"
+msgstr "Комментарии"
+
+msgid "Jami"
+msgstr "Итого"
+
+msgid "Jami dona"
+msgstr "Всего штук"
+
+msgid "Jami SKU"
+msgstr "Всего SKU"
+
+msgid "Jami yuklar"
+msgstr "Всего грузов"
+
+msgid "Jarayon"
+msgstr "Прогресс"
+
+msgid "Javon"
+msgstr "Полка"
+
+msgid "Jo'natildi"
+msgstr "Отгружен"
+
+msgid "Jo'natilgan vaqt"
+msgstr "Время отгрузки"
+
+msgid "Jo'natilgan yoki yakunlangan buyurtmani bekor qilib bo'lmaydi"
+msgstr "Отгруженный или завершённый заказ отменить нельзя"
+
+msgid "Jo'natish"
+msgstr "Отгрузить"
+
+msgid "Jo'natmalar"
+msgstr "Отправления"
+
+msgid "Jo'natmalar (qadoqlar)"
+msgstr "Отправления (упаковки)"
+
+msgid "Joy"
+msgstr "Ячейка"
+
+msgid "joy"
+msgstr "ячеек"
+
+msgid "Joy qo'shish"
+msgstr "Добавить ячейку"
+
+msgid "Joy:"
+msgstr "Ячейка:"
+
+msgid "Joylar"
+msgstr "Ячейки"
+
+msgid "Joylar mavjud emas"
+msgstr "Ячеек нет"
+
+msgid "Joylar topilmadi"
+msgstr "Ячейки не найдены"
+
+msgid "Joylashtirilyapti"
+msgstr "Размещается"
+
+msgid "Joylashuvi"
+msgstr "Расположение"
+
+msgid "Karantin"
+msgstr "Карантин"
+
+msgid "Karantinga"
+msgstr "В карантин"
+
+msgid "Kategoriya"
+msgstr "Категория"
+
+msgid "Kategoriya '%(name)s' muvaffaqiyatli o'chirildi."
+msgstr "Категория «%(name)s» успешно удалена."
+
+msgid "Kategoriya '%(name)s' muvaffaqiyatli yangilandi."
+msgstr "Категория «%(name)s» успешно обновлена."
+
+msgid "Kategoriya '%(name)s' muvaffaqiyatli yaratildi."
+msgstr "Категория «%(name)s» успешно создана."
+
+msgid "Kategoriya bo'yicha"
+msgstr "По категориям"
+
+msgid "Kategoriya boshqa yozuvlarga bog'langan, o'chirish mumkin emas!"
+msgstr "Категория связана с другими записями, удалить нельзя!"
+
+msgid "Kategoriya haqida qo'shimcha ma'lumot..."
+msgstr "Дополнительная информация о категории..."
+
+msgid "Kategoriya nomi"
+msgstr "Название категории"
+
+msgid "Kategoriya:"
+msgstr "Категория:"
+
+msgid "Kategoriyalar"
+msgstr "Категории"
+
+msgid "Kategoriyalar topilmadi"
+msgstr "Категории не найдены"
+
+msgid "Kategoriyalarni boshqarish"
+msgstr "Управление категориями"
+
+msgid "Kategoriyani o'chirish"
+msgstr "Удаление категории"
+
+msgid "Kategoriyani tahrirlash"
+msgstr "Редактирование категории"
+
+msgid "Kategoriyani tahrirlash:"
+msgstr "Редактирование категории:"
+
+msgid "kategoriyasi o'chiriladi. Bu amalni qaytarib bo'lmaydi."
+msgstr "— категория будет удалена. Это действие необратимо."
+
+msgid "Kechikdi"
+msgstr "Просрочен"
+
+msgid "Kechikkan"
+msgstr "Просрочено"
+
+msgid "Kechikkanlar"
+msgstr "Просроченные"
+
+msgid "Kengligi (sm)"
+msgstr "Ширина (см)"
+
+msgid "Keyingi"
+msgstr "Следующая"
+
+msgid "Kilogramm"
+msgstr "Килограмм"
+
+msgid "Kimdan"
+msgstr "Откуда"
+
+msgid "Kimga"
+msgstr "Куда"
+
+msgid "Kirim"
+msgstr "Приход"
+
+msgid "Kirim / Chiqim (14 kun)"
+msgstr "Приход / Расход (14 дней)"
+
+msgid "Kirim elementi"
+msgstr "Позиция поставки"
+
+msgid "Kirim elementlari"
+msgstr "Позиции поставки"
+
+msgid "Kirim hisoboti"
+msgstr "Отчёт по приходу"
+
+msgid "Kirim yetkazmalari"
+msgstr "Входящие поставки"
+
+msgid "Kirim yetkazmalari va ularning holati."
+msgstr "Входящие поставки и их статус."
+
+msgid "Kirim yetkazmasi"
+msgstr "Входящая поставка"
+
+msgid "Kirim yetkazmasi bekor qilindi."
+msgstr "Поставка отменена."
+
+msgid "Kirim yetkazmasi muvaffaqiyatli yaratildi."
+msgstr "Поставка успешно создана."
+
+msgid "Kirim yetkazmasi yakunlandi."
+msgstr "Поставка завершена."
+
+msgid "Kirim:"
+msgstr "Приход:"
+
+msgid "Kirimlar"
+msgstr "Поставки"
+
+msgid "Kirimlar topilmadi"
+msgstr "Поставки не найдены"
+
+msgid "Kirish"
+msgstr "Войти"
+
+msgid "Kirish — WMS Pro"
+msgstr "Вход — WMS Pro"
+
+msgid "Kiyim"
+msgstr "Одежда"
+
+msgid "Ko'chirish"
+msgstr "Перемещение"
+
+msgid "Kodi"
+msgstr "Код"
+
+msgid "Kodi:"
+msgstr "Код:"
+
+msgid "Kutilayotgan kirim"
+msgstr "Ожидаемые поставки"
+
+msgid "Kutilayotgan vaqt"
+msgstr "Ожидаемое время"
+
+msgid "Kutilgan"
+msgstr "Ожидается"
+
+msgid "Kutilgan miqdor"
+msgstr "Ожидаемое количество"
+
+msgid "Kutilgan vaqt"
+msgstr "Ожидаемое время"
+
+msgid "Kutilgan:"
+msgstr "Ожидается:"
+
+msgid "Kutilmoqda"
+msgstr "Ожидает"
+
+msgid "Litr"
+msgstr "Литр"
+
+msgid "Login yoki parol noto'g'ri. Qaytadan urinib ko'ring."
+msgstr "Неверный логин или пароль. Попробуйте ещё раз."
+
+msgid "Logistika"
+msgstr "Логистика"
+
+msgid "Ma'lumot topilmadi"
+msgstr "Данные не найдены"
+
+msgid "Ma'lumot yo'q"
+msgstr "Нет данных"
+
+msgid "Ma'lumotlar"
+msgstr "Данные"
+
+msgid "Ma'lumotlar yaxlitligi xatosi"
+msgstr "Ошибка целостности данных"
+
+msgid "Mahsulot"
+msgstr "Товар"
+
+msgid "Mahsulot '%(name)s' muvaffaqiyatli o'chirildi."
+msgstr "Товар «%(name)s» успешно удалён."
+
+msgid "Mahsulot '%(name)s' muvaffaqiyatli yangilandi."
+msgstr "Товар «%(name)s» успешно обновлён."
+
+msgid "Mahsulot '%(name)s' muvaffaqiyatli yaratildi."
+msgstr "Товар «%(name)s» успешно создан."
+
+msgid "Mahsulot ma'lumotlari"
+msgstr "Данные товара"
+
+msgid "Mahsulot, SKU, shtrix-kod..."
+msgstr "Товар, SKU, штрихкод..."
+
+msgid "Mahsulot:"
+msgstr "Товар:"
+
+msgid "mahsuloti o'chiriladi. Bu amalni qaytarib bo'lmaydi."
+msgstr "— товар будет удалён. Это действие необратимо."
+
+msgid "Mahsulotlar"
+msgstr "Товары"
+
+msgid "Mahsulotlar topilmadi"
+msgstr "Товары не найдены"
+
+msgid "Mahsulotlarga qaytish"
+msgstr "Вернуться к товарам"
+
+msgid "Mahsulotni o'chirish"
+msgstr "Удаление товара"
+
+msgid "Mahsulotning ombor/buyurtma tarixi bor, o'chirish mumkin emas!"
+msgstr "У товара есть история на складе/в заказах, удалить нельзя!"
+
+msgid "Maishiy texnika"
+msgstr "Бытовая техника"
+
+msgid "Maksimal yuklanish (kg)"
+msgstr "Макс. нагрузка (кг)"
+
+msgid "Manzil"
+msgstr "Адрес"
+
+msgid "Manzil:"
+msgstr "Адрес:"
+
+msgid "Manzili"
+msgstr "Адрес"
+
+msgid "Maqsad joyi"
+msgstr "Ячейка назначения"
+
+msgid "Masalan: electronics, apparel"
+msgstr "Например: electronics, apparel"
+
+msgid "Masalan: Maishiy texnika, Kiyim-kechak"
+msgstr "Например: Бытовая техника, Одежда"
+
+msgid "Mavjud"
+msgstr "В наличии"
+
+msgid "Mavjud partiyalar: qo'ldagi, band va erkin miqdorlar."
+msgstr "Текущие партии: в наличии, в резерве и свободно."
+
+msgid "Mavzu"
+msgstr "Тема"
+
+msgid "Mening profilim"
+msgstr "Мой профиль"
+
+msgid "Menyu"
+msgstr "Меню"
+
+msgid "Metr"
+msgstr "Метр"
+
+msgid "Min. zaxira:"
+msgstr "Мин. запас:"
+
+msgid "Minimal zaxira"
+msgstr "Минимальный запас"
+
+msgid "Miqdor"
+msgstr "Количество"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Model:"
+msgstr "Модель:"
+
+msgid "Mototsikl"
+msgstr "Мотоцикл"
+
+msgid "Muddat"
+msgstr "Срок"
+
+msgid "Muddat nazorati"
+msgstr "Контроль срока годности"
+
+msgid "Muddat nazorati:"
+msgstr "Контроль срока:"
+
+msgid "Muddat olib ketish vaqtidan oldin bo'lishi mumkin emas."
+msgstr "Срок не может быть раньше времени забора."
+
+msgid "Muddat yaqin (7 kun)"
+msgstr "Истекает срок (7 дней)"
+
+msgid "Muddat yaqin partiya yo'q"
+msgstr "Партий с истекающим сроком нет"
+
+msgid "Muddat yaqin partiyalar"
+msgstr "Партии с истекающим сроком"
+
+msgid "Muddat:"
+msgstr "Срок:"
+
+msgid "Muddati"
+msgstr "Срок годности"
+
+msgid "Muddati o'tgan"
+msgstr "Просрочено"
+
+msgid "Muddati:"
+msgstr "Срок годности:"
+
+msgid "NM ID"
+msgstr "NM ID"
+
+msgid "Nofaol"
+msgstr "Неактивен"
+
+msgid "Nomi"
+msgstr "Название"
+
+msgid "Nomi yoki STIR..."
+msgstr "Название или ИНН..."
+
+msgid "o'chiriladi. Bu amalni qaytarib bo'lmaydi."
+msgstr "будет удалён. Это действие необратимо."
+
+msgid "O'chirish"
+msgstr "Удалить"
+
+msgid "O'chirishni tasdiqlang"
+msgstr "Подтвердите удаление"
+
+msgid "O'chirmoqchimisiz?"
+msgstr "Удалить?"
+
+msgid "O'lchami"
+msgstr "Размер"
+
+msgid "O'lchami:"
+msgstr "Размер:"
+
+msgid "O'lchov birligi"
+msgstr "Единица измерения"
+
+msgid "O'yinchoqlar"
+msgstr "Игрушки"
+
+msgid "O'z hisobingizni o'chira olmaysiz!"
+msgstr "Нельзя удалить собственную учётную запись!"
+
+msgid "Obyekt ID"
+msgstr "ID объекта"
+
+msgid "Obyekt turi"
+msgstr "Тип объекта"
+
+msgid "Oddiy"
+msgstr "Обычный"
+
+msgid "Og'irligi (kg)"
+msgstr "Вес (кг)"
+
+msgid "Oldingi"
+msgstr "Предыдущая"
+
+msgid "Olib ketish"
+msgstr "Забор"
+
+msgid "Olib ketish vaqti"
+msgstr "Время забора"
+
+msgid "Ombor"
+msgstr "Склад"
+
+msgid "Ombor '%(name)s' muvaffaqiyatli yangilandi."
+msgstr "Склад «%(name)s» успешно обновлён."
+
+msgid "Ombor '%(name)s' muvaffaqiyatli yaratildi."
+msgstr "Склад «%(name)s» успешно создан."
+
+msgid "Ombor bo'limlari"
+msgstr "Разделы склада"
+
+msgid "Ombor boshqaruv tizimi"
+msgstr "Система управления складом"
+
+msgid "Ombor Menejeri"
+msgstr "Менеджер склада"
+
+msgid "Ombor turi"
+msgstr "Тип склада"
+
+msgid "Ombor va zaxiralar"
+msgstr "Склад и запасы"
+
+msgid "Ombor:"
+msgstr "Склад:"
+
+msgid "Ombordagi miqdor manfiy bo'lishi mumkin emas."
+msgstr "Количество на складе не может быть отрицательным."
+
+msgid "Omborlar"
+msgstr "Склады"
+
+msgid "Omborlar topilmadi"
+msgstr "Склады не найдены"
+
+msgid "Oziq-ovqat"
+msgstr "Продукты питания"
+
+msgid "Paket"
+msgstr "Пакет"
+
+msgid "Parol"
+msgstr "Пароль"
+
+msgid "Partiya"
+msgstr "Партия"
+
+msgid "Partiya ma'lumotlari"
+msgstr "Данные партии"
+
+msgid "Partiya raqami"
+msgstr "Номер партии"
+
+msgid "Partiya tafsilot"
+msgstr "Детали партии"
+
+msgid "Partiya, SKU..."
+msgstr "Партия, SKU..."
+
+msgid "Partiya:"
+msgstr "Партия:"
+
+msgid "Partiyalar mavjud emas"
+msgstr "Партий нет"
+
+msgid "Past"
+msgstr "Низкий"
+
+msgid "Poyabzal"
+msgstr "Обувь"
+
+msgid "Poz."
+msgstr "Поз."
+
+msgid "Pozitsiya"
+msgstr "Позиция"
+
+msgid "Profil"
+msgstr "Профиль"
+
+msgid "Profilingiz muvaffaqiyatli yangilandi."
+msgstr "Ваш профиль успешно обновлён."
+
+msgid "Punkt"
+msgstr "Пункт"
+
+msgid "Punktlar"
+msgstr "Пункты"
+
+msgid "Qabul"
+msgstr "Приёмка"
+
+msgid "Qabul Operatori"
+msgstr "Оператор приёмки"
+
+msgid "Qabul qildi"
+msgstr "Принял"
+
+msgid "Qabul qilindi"
+msgstr "Принято"
+
+msgid "Qabul qilingan"
+msgstr "Принято"
+
+msgid "Qabul qilingan miqdor"
+msgstr "Принятое количество"
+
+msgid "Qabul qilingan miqdor 0 dan katta, shikastlangan esa manfiy bo'lmasligi kerak."
+msgstr "Принятое количество должно быть больше 0, а повреждённое — не отрицательным."
+
+msgid "Qabul qilingan vaqt"
+msgstr "Время приёмки"
+
+msgid "Qabul qilingan:"
+msgstr "Принято:"
+
+msgid "Qabul qilinmoqda"
+msgstr "Идёт приёмка"
+
+msgid "Qabul qilish"
+msgstr "Принять"
+
+msgid "Qabul qiluvchi"
+msgstr "Получатель"
+
+msgid "Qabul qiluvchi telefoni"
+msgstr "Телефон получателя"
+
+msgid "Qadoq"
+msgstr "Упаковка"
+
+msgid "Qadoq %(pkg_number)s yaratildi."
+msgstr "Упаковка %(pkg_number)s создана."
+
+msgid "Qadoq raqami"
+msgstr "Номер упаковки"
+
+msgid "Qadoq yoki buyurtma raqami..."
+msgstr "Номер упаковки или заказа..."
+
+msgid "Qadoqlandi"
+msgstr "Упакован"
+
+msgid "Qadoqlangan vaqt"
+msgstr "Время упаковки"
+
+msgid "Qadoqlar"
+msgstr "Упаковки"
+
+msgid "Qadoqlar topilmadi"
+msgstr "Упаковки не найдены"
+
+msgid "Qadoqlash"
+msgstr "Упаковать"
+
+msgid "Qayerga"
+msgstr "Куда"
+
+msgid "Qayta ishlandi"
+msgstr "Обработан"
+
+msgid "Qayta ishlangan"
+msgstr "Обработан"
+
+msgid "Qayta ishlash"
+msgstr "Обработать"
+
+msgid "Qaytarish"
+msgstr "Возврат"
+
+msgid "Qaytarish hisoboti"
+msgstr "Отчёт по возвратам"
+
+msgid "Qaytarish muvaffaqiyatli qayta ishlandi."
+msgstr "Возврат успешно обработан."
+
+msgid "Qaytarish muvaffaqiyatli ro'yxatga olindi."
+msgstr "Возврат успешно зарегистрирован."
+
+msgid "Qaytarish Operatori"
+msgstr "Оператор возвратов"
+
+msgid "Qaytarishlar"
+msgstr "Возвраты"
+
+msgid "Qaytarishlar topilmadi"
+msgstr "Возвраты не найдены"
+
+msgid "Qaytarishni qayta ishlashni tasdiqlaysizmi?"
+msgstr "Подтвердить обработку возврата?"
+
+msgid "Qaytgan tovarlar, sabab va holati."
+msgstr "Возвращённые товары, причина и состояние."
+
+msgid "Qidirish"
+msgstr "Поиск"
+
+msgid "Qidirish..."
+msgstr "Поиск..."
+
+msgid "Qo'ldagi"
+msgstr "В наличии"
+
+msgid "Qo'ldagi miqdor"
+msgstr "Количество в наличии"
+
+msgid "Qo'ldagi:"
+msgstr "В наличии:"
+
+msgid "Qoldi"
+msgstr "Осталось"
+
+msgid "Qoldi:"
+msgstr "Осталось:"
+
+msgid "Qoldiq xulosasi"
+msgstr "Сводка остатков"
+
+msgid "Qoralama"
+msgstr "Черновик"
+
+msgid "Qorong'i"
+msgstr "Тёмная"
+
+msgid "Quti"
+msgstr "Коробка"
+
+msgid "Rangi"
+msgstr "Цвет"
+
+msgid "Rangi:"
+msgstr "Цвет:"
+
+msgid "Raqam"
+msgstr "Номер"
+
+msgid "Raqam, rusum yoki haydovchi..."
+msgstr "Номер, марка или водитель..."
+
+msgid "Raqam, yetkazuvchi..."
+msgstr "Номер, поставщик..."
+
+msgid "Raqam:"
+msgstr "Номер:"
+
+msgid "Rasm"
+msgstr "Изображение"
+
+msgid "Ro'yxatga oldi"
+msgstr "Зарегистрировал"
+
+msgid "Rol"
+msgstr "Роль"
+
+msgid "Rostdan ham o'chirmoqchimisiz?"
+msgstr "Вы действительно хотите удалить?"
+
+msgid "Rusum"
+msgstr "Марка"
+
+msgid "Rusumi"
+msgstr "Марка"
+
+msgid "Sabab"
+msgstr "Причина"
+
+msgid "Sana"
+msgstr "Дата"
+
+msgid "Saqlash"
+msgstr "Сохранить"
+
+msgid "Saqlash joyi"
+msgstr "Ячейка хранения"
+
+msgid "Saqlash joyi '%(barcode)s' muvaffaqiyatli yangilandi."
+msgstr "Ячейка «%(barcode)s» успешно обновлена."
+
+msgid "Saqlash joyi '%(barcode)s' muvaffaqiyatli yaratildi."
+msgstr "Ячейка «%(barcode)s» успешно создана."
+
+msgid "Saqlash joylari"
+msgstr "Ячейки хранения"
+
+msgid "Savdo modeli"
+msgstr "Модель продаж"
+
+msgid "Shikast"
+msgstr "Повреждено"
+
+msgid "shikast"
+msgstr "повр."
+
+msgid "Shikastlangan"
+msgstr "Повреждён"
+
+msgid "Shikastlangan miqdor"
+msgstr "Повреждённое количество"
+
+msgid "Shoshilinch"
+msgstr "Срочный"
+
+msgid "Shtrix-kod"
+msgstr "Штрихкод"
+
+msgid "Sig'imi"
+msgstr "Вместимость"
+
+msgid "Sig'imi (kg)"
+msgstr "Вместимость (кг)"
+
+msgid "Sizga tayinlangan buyurtmalar."
+msgstr "Заказы, назначенные вам."
+
+msgid "SKU"
+msgstr "SKU"
+
+msgid "SKU, nomi, barcode..."
+msgstr "SKU, название, штрихкод..."
+
+msgid "So'nggi 500 ta zaxira harakati."
+msgstr "Последние 500 движений запасов."
+
+msgid "So'ralgan"
+msgstr "Запрошено"
+
+msgid "So'ralgan miqdor"
+msgstr "Запрошенное количество"
+
+msgid "Sotishga yaroqli"
+msgstr "Годен к продаже"
+
+msgid "Sotuvchi"
+msgstr "Продавец"
+
+msgid "Sotuvchi kodi"
+msgstr "Код продавца"
+
+msgid "Sotuvchi nomi"
+msgstr "Название продавца"
+
+msgid "Sotuvchi profili"
+msgstr "Профиль продавца"
+
+msgid "Sotuvchi profili biriktirilmagan!"
+msgstr "Профиль продавца не привязан!"
+
+msgid "Sotuvchi profili muvaffaqiyatli yangilandi."
+msgstr "Профиль продавца успешно обновлён."
+
+msgid "Sotuvchi profili muvaffaqiyatli yaratildi."
+msgstr "Профиль продавца успешно создан."
+
+msgid "Sotuvchi profillari"
+msgstr "Профили продавцов"
+
+msgid "Sotuvchi:"
+msgstr "Продавец:"
+
+msgid "Sotuvchilar"
+msgstr "Продавцы"
+
+msgid "Sotuvchilar topilmadi"
+msgstr "Продавцы не найдены"
+
+msgid "Sport"
+msgstr "Спорт"
+
+msgid "Stellaj"
+msgstr "Стеллаж"
+
+msgid "Super admin"
+msgstr "Суперадмин"
+
+msgid "ta faol yuk"
+msgstr "акт. грузов"
+
+msgid "ta natija"
+msgstr "результатов"
+
+msgid "Tafsilotlar"
+msgstr "Подробнее"
+
+msgid "Tahrirlash"
+msgstr "Редактировать"
+
+msgid "Tavsif"
+msgstr "Описание"
+
+msgid "Tayinlangan yig'uvchi"
+msgstr "Назначенный сборщик"
+
+msgid "Tayinlash"
+msgstr "Назначить"
+
+msgid "Tel."
+msgstr "Тел."
+
+msgid "Telefon"
+msgstr "Телефон"
+
+msgid "Til"
+msgstr "Язык"
+
+msgid "Tizimga kirish"
+msgstr "Вход в систему"
+
+msgid "To'liq ism"
+msgstr "Полное имя"
+
+msgid "Tozalash"
+msgstr "Сбросить"
+
+msgid "Transport"
+msgstr "Транспорт"
+
+msgid "Transport biriktirilmagan"
+msgstr "Транспорт не закреплён"
+
+msgid "Transport qo'shish"
+msgstr "Добавить транспорт"
+
+msgid "Transport vositalari"
+msgstr "Транспортные средства"
+
+msgid "Transport vositalari topilmadi"
+msgstr "Транспорт не найден"
+
+msgid "Transport vositasi"
+msgstr "Транспортное средство"
+
+msgid "Tur"
+msgstr "Тип"
+
+msgid "Turi"
+msgstr "Тип"
+
+msgid "Turi:"
+msgstr "Тип:"
+
+msgid "Tuzatish"
+msgstr "Корректировка"
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "username"
+msgstr "имя пользователя"
+
+msgid "Ushbu kategoriya kodi allaqachon mavjud."
+msgstr "Категория с таким кодом уже существует."
+
+msgid "Ushbu mahsulot omborda mavjud, uni o'chirish mumkin emas!"
+msgstr "Этот товар есть на складе, удалить нельзя!"
+
+msgid "Ushbu ombor kodi allaqachon mavjud."
+msgstr "Склад с таким кодом уже существует."
+
+msgid "Ushbu shtrix-kod mazkur sotuvchida allaqachon mavjud."
+msgstr "Такой штрихкод у этого продавца уже есть."
+
+msgid "Ushbu shtrix-kodga ega saqlash joyi allaqachon mavjud."
+msgstr "Ячейка с таким штрихкодом уже существует."
+
+msgid "Ushbu SKU (artikul) mazkur sotuvchida allaqachon mavjud."
+msgstr "Такой SKU (артикул) у этого продавца уже есть."
+
+msgid "Ustuvorlik"
+msgstr "Приоритет"
+
+msgid "Ustuvorlik:"
+msgstr "Приоритет:"
+
+msgid "Utilizatsiya"
+msgstr "Утилизация"
+
+msgid "Uy va oshxona"
+msgstr "Дом и кухня"
+
+msgid "Uzunligi (sm)"
+msgstr "Длина (см)"
+
+msgid "Vaqt"
+msgstr "Время"
+
+msgid "Vazni (kg)"
+msgstr "Вес (кг)"
+
+msgid "Vazni:"
+msgstr "Вес:"
+
+msgid "WAREHOUSE · DELIVERY"
+msgstr "СКЛАД · ДОСТАВКА"
+
+msgid "WB maqola"
+msgstr "Артикул WB"
+
+msgid "Xato: %(msg)s"
+msgstr "Ошибка: %(msg)s"
+
+msgid "Yakunlandi"
+msgstr "Завершён"
+
+msgid "Yakunlangan yetkazmani bekor qilib bo'lmaydi."
+msgstr "Завершённую поставку отменить нельзя."
+
+msgid "Yakunlash"
+msgstr "Завершить"
+
+msgid "Yangi"
+msgstr "Новый"
+
+msgid "Yangi buyurtma"
+msgstr "Новый заказ"
+
+msgid "Yangi foydalanuvchi"
+msgstr "Новый пользователь"
+
+msgid "Yangi joy"
+msgstr "Новая ячейка"
+
+msgid "Yangi kategoriya"
+msgstr "Новая категория"
+
+msgid "Yangi kategoriya qo'shish"
+msgstr "Добавить категорию"
+
+msgid "Yangi kirim"
+msgstr "Новая поставка"
+
+msgid "Yangi mahsulot"
+msgstr "Новый товар"
+
+msgid "Yangi ombor"
+msgstr "Новый склад"
+
+msgid "Yangi qaytarish"
+msgstr "Новый возврат"
+
+msgid "Yangi sotuvchi"
+msgstr "Новый продавец"
+
+msgid "Yangi yetkazib beruvchi"
+msgstr "Новый поставщик"
+
+msgid "Yaratildi"
+msgstr "Создан"
+
+msgid "Yaratish"
+msgstr "Создать"
+
+msgid "Yaratuvchi"
+msgstr "Создал"
+
+msgid "Yaratuvchi:"
+msgstr "Создал:"
+
+msgid "Yaroqlilik muddati"
+msgstr "Срок годности"
+
+msgid "Yengil avtomobil"
+msgstr "Легковой автомобиль"
+
+msgid "Yetarli zaxira yo'q. Kerak: %(needed)s, mavjud: %(available)s"
+msgstr "Недостаточно запаса. Нужно: %(needed)s, доступно: %(available)s"
+
+msgid "Yetib keldi"
+msgstr "Прибыл"
+
+msgid "Yetib kelgan vaqt"
+msgstr "Время прибытия"
+
+msgid "Yetkazgan"
+msgstr "Доставлено"
+
+msgid "Yetkazib beruvchi"
+msgstr "Поставщик"
+
+msgid "Yetkazib beruvchi muvaffaqiyatli yangilandi."
+msgstr "Поставщик успешно обновлён."
+
+msgid "Yetkazib beruvchi muvaffaqiyatli yaratildi."
+msgstr "Поставщик успешно создан."
+
+msgid "Yetkazib beruvchilar"
+msgstr "Поставщики"
+
+msgid "Yetkazib beruvchilar topilmadi"
+msgstr "Поставщики не найдены"
+
+msgid "Yetkazildi"
+msgstr "Доставлен"
+
+msgid "Yetkazilgan vaqt"
+msgstr "Время доставки"
+
+msgid "Yetkazish muddati"
+msgstr "Срок доставки"
+
+msgid "Yetkazma"
+msgstr "Поставка"
+
+msgid "Yetkazma ma'lumotlari"
+msgstr "Данные поставки"
+
+msgid "Yetkazma raqami"
+msgstr "Номер поставки"
+
+msgid "Yetkazuvchi"
+msgstr "Поставщик"
+
+msgid "Yetkazuvchi:"
+msgstr "Поставщик:"
+
+msgid "Yig'ilayotgan buyurtma"
+msgstr "Заказы в сборке"
+
+msgid "Yig'ilayotgan miqdor (%(picked)s) qolgan rezervatsiyadan (%(remaining)s) oshib ketdi"
+msgstr "Собираемое количество (%(picked)s) превышает оставшийся резерв (%(remaining)s)"
+
+msgid "Yig'ildi"
+msgstr "Собран"
+
+msgid "Yig'ilgan"
+msgstr "Собрано"
+
+msgid "Yig'ilgan miqdor"
+msgstr "Собранное количество"
+
+msgid "Yig'ilgan miqdor 0 dan katta bo'lishi kerak"
+msgstr "Собранное количество должно быть больше 0"
+
+msgid "Yig'ilgan miqdor 0 dan katta bo'lishi kerak."
+msgstr "Собранное количество должно быть больше 0."
+
+msgid "Yig'ilmoqda"
+msgstr "Собирается"
+
+msgid "Yig'ish"
+msgstr "Сборка"
+
+msgid "Yig'ish jarayoni"
+msgstr "Прогресс сборки"
+
+msgid "Yig'ish navbati"
+msgstr "Очередь сборки"
+
+msgid "Yig'ish ro'yxati"
+msgstr "Лист сборки"
+
+msgid "Yig'ish uchun buyurtmalar yo'q"
+msgstr "Нет заказов для сборки"
+
+msgid "Yig'ish:"
+msgstr "Сборка:"
+
+msgid "Yig'uvchi"
+msgstr "Сборщик"
+
+msgid "Yig'uvchi tayinlanmagan"
+msgstr "Сборщик не назначен"
+
+msgid "Yig'uvchi:"
+msgstr "Сборщик:"
+
+msgid "Yo'lak"
+msgstr "Проход"
+
+msgid "Yo'lda"
+msgstr "В пути"
+
+msgid "Yo'q"
+msgstr "Нет"
+
+msgid "Yorug'"
+msgstr "Светлая"
+
+msgid "Yuk"
+msgstr "Груз"
+
+msgid "Yuk mashinasi"
+msgstr "Грузовик"
+
+msgid "Yuk qo'shish"
+msgstr "Добавить груз"
+
+msgid "Yuklar"
+msgstr "Грузы"
+
+msgid "Yuklar topilmadi"
+msgstr "Грузы не найдены"
+
+msgid "Yuklarni boshqarish"
+msgstr "Управление грузами"
+
+msgid "Yuqori"
+msgstr "Высокий"
+
+msgid "Zaxira ajratilmagan"
+msgstr "Резерв не выделен"
+
+msgid "Zaxira ajratish"
+msgstr "Выделить резерв"
+
+msgid "Zaxira ajratma"
+msgstr "Резервирование"
+
+msgid "Zaxira ajratmalar"
+msgstr "Резервирования"
+
+msgid "Zaxira harakati"
+msgstr "Движение запаса"
+
+msgid "Zaxira harakatlari"
+msgstr "Движения запасов"
+
+msgid "Zaxira hisoboti"
+msgstr "Отчёт по запасам"
+
+msgid "Zaxira holati"
+msgstr "Состояние запаса"
+
+msgid "Zaxira kerak"
+msgstr "Нужен запас"
+
+msgid "Zaxira muvaffaqiyatli ajratildi."
+msgstr "Резерв успешно выделен."
+
+msgid "Zaxiraga qaytarish"
+msgstr "Вернуть в запас"
+
+msgid "Zaxiralar"
+msgstr "Запасы"
+
+msgid "Zaxiralar topilmadi"
+msgstr "Запасы не найдены"
+
+msgid "Zaxirasi ajratilgan va yig'ilayotgan buyurtmalar."
+msgstr "Заказы с выделенным резервом и в сборке."
+
+msgid "Zona"
+msgstr "Зона"
+
+msgid "— WMS Pro"
+msgstr "— WMS Pro"
+
+msgid "← Hisobotlar"
+msgstr "← Отчёты"
+
+msgid "← Orqaga"
+msgstr "← Назад"
+
+msgid "← Yig'ish navbati"
+msgstr "← Очередь сборки"
+
+msgid "← Zaxiralarga qaytish"
+msgstr "← Назад к запасам"
+
+msgid "↳ Partiya:"
+msgstr "↳ Партия:"

@@ -1,0 +1,1678 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "%(code)s holatini o'zgartirib bo'lmaydi."
+msgstr "Status of %(code)s cannot be changed."
+
+msgid "%(code)s o'chirildi."
+msgstr "%(code)s deleted."
+
+msgid "%(code)s yangilandi."
+msgstr "%(code)s updated."
+
+msgid "%(code)s yuki qo'shildi."
+msgstr "Shipment %(code)s added."
+
+msgid "%(code)s: %(status)s."
+msgstr "%(code)s: %(status)s."
+
+msgid "%(code)s: avval haydovchi biriktiring."
+msgstr "%(code)s: assign a driver first."
+
+msgid "%(picked_qty)s dona muvaffaqiyatli yig'ildi."
+msgstr "%(picked_qty)s pcs picked successfully."
+
+msgid "%(received_qty)s dona muvaffaqiyatli qabul qilindi."
+msgstr "%(received_qty)s pcs received successfully."
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Ajratildi"
+msgstr "Allocated"
+
+msgid "Ajratilgan"
+msgstr "Allocated"
+
+msgid "Aloqa"
+msgstr "Contact"
+
+msgid "Aloqa ma'lumotlari"
+msgstr "Contact details"
+
+msgid "Aloqa shaxsi"
+msgstr "Contact person"
+
+msgid "Amal"
+msgstr "Action"
+
+msgid "Amallar"
+msgstr "Actions"
+
+msgid "Asl buyurtma"
+msgstr "Original order"
+
+msgid "Asosiy ma'lumotlar"
+msgstr "Basic information"
+
+msgid "Asosiy panel"
+msgstr "Dashboard"
+
+msgid "Audit jurnali"
+msgstr "Audit log"
+
+msgid "Audit jurnallari"
+msgstr "Audit logs"
+
+msgid "Avto ehtiyot qismlari"
+msgstr "Auto parts"
+
+msgid "Bajaruvchi"
+msgstr "Performed by"
+
+msgid "Balandligi (sm)"
+msgstr "Height (cm)"
+
+msgid "Band"
+msgstr "Reserved"
+
+msgid "Band miqdor"
+msgstr "Reserved quantity"
+
+msgid "Band miqdor qo'ldagi miqdordan ko'p bo'lishi mumkin emas."
+msgstr "Reserved quantity cannot exceed quantity on hand."
+
+msgid "Band qilingan miqdor manfiy bo'lishi mumkin emas."
+msgstr "Reserved quantity cannot be negative."
+
+msgid "Band qilingan miqdor mavjud miqdordan ko'p bo'lishi mumkin emas."
+msgstr "Reserved quantity cannot exceed available quantity."
+
+msgid "Band:"
+msgstr "Reserved:"
+
+msgid "Barcha holatlar"
+msgstr "All statuses"
+
+msgid "Barcha omborlar"
+msgstr "All warehouses"
+
+msgid "Barcha punktlar"
+msgstr "All points"
+
+msgid "Barcha rollar"
+msgstr "All roles"
+
+msgid "Barcha turlar"
+msgstr "All types"
+
+msgid "Barchasi"
+msgstr "All"
+
+msgid "Barchasi →"
+msgstr "View all →"
+
+msgid "Barcode"
+msgstr "Barcode"
+
+msgid "Barcode, zona..."
+msgstr "Barcode, zone..."
+
+msgid "Barcode:"
+msgstr "Barcode:"
+
+msgid "Bazaviy xato: %(error)s"
+msgstr "Database error: %(error)s"
+
+msgid "Bekor qilindi"
+msgstr "Cancelled"
+
+msgid "Bekor qilish"
+msgstr "Cancel"
+
+msgid "Bekor qilishni tasdiqlaysizmi?"
+msgstr "Confirm cancellation?"
+
+msgid "Biriktirildi"
+msgstr "Assigned"
+
+msgid "Biriktirilgan haydovchi"
+msgstr "Assigned driver"
+
+msgid "Birlik:"
+msgstr "Unit:"
+
+msgid "Bo'sh"
+msgstr "Available"
+
+msgid "Bolalar tovarlari"
+msgstr "Kids' goods"
+
+msgid "Boshqa"
+msgstr "Other"
+
+msgid "Boshqaruv"
+msgstr "Management"
+
+msgid "Boshqaruv paneli"
+msgstr "Dashboard"
+
+msgid "Brend"
+msgstr "Brand"
+
+msgid "Brend rang"
+msgstr "Brand color"
+
+msgid "Brend:"
+msgstr "Brand:"
+
+msgid "Bu buyurtmaga zaxira allaqachon ajratilgan yoki ajratib bo'lmaydi."
+msgstr "Stock for this order is already allocated or cannot be allocated."
+
+msgid "Bu holat uchun haydovchi biriktirilishi kerak."
+msgstr "A driver must be assigned for this status."
+
+msgid "Bu kategoriyada mahsulotlar mavjud, o'chirish mumkin emas!"
+msgstr "This category has products and cannot be deleted!"
+
+msgid "Bu omborda ushbu koordinatadagi saqlash joyi allaqachon mavjud."
+msgstr "A storage location with these coordinates already exists in this warehouse."
+
+msgid "Bu qabul allaqachon bajarilgan."
+msgstr "This receipt has already been processed."
+
+msgid "Bu qaytarish allaqachon qayta ishlangan."
+msgstr "This return has already been processed."
+
+msgid "Bu yig'ish allaqachon qayd etilgan."
+msgstr "This pick has already been recorded."
+
+msgid "Bugun kirim"
+msgstr "Received today"
+
+msgid "Buyurtma"
+msgstr "Order"
+
+msgid "Buyurtma %(full_name)s ga tayinlandi."
+msgstr "Order assigned to %(full_name)s."
+
+msgid "Buyurtma allaqachon bekor qilingan"
+msgstr "Order is already cancelled"
+
+msgid "Buyurtma allaqachon jo'natilgan."
+msgstr "Order has already been shipped."
+
+msgid "Buyurtma allaqachon qadoqlangan."
+msgstr "Order has already been packed."
+
+msgid "Buyurtma bekor qilindi va zaxira bo'shatildi."
+msgstr "Order cancelled and stock released."
+
+msgid "Buyurtma elementi"
+msgstr "Order item"
+
+msgid "Buyurtma elementlari"
+msgstr "Order items"
+
+msgid "Buyurtma jo'natildi."
+msgstr "Order shipped."
+
+msgid "Buyurtma muvaffaqiyatli yaratildi."
+msgstr "Order created successfully."
+
+msgid "Buyurtma raqami"
+msgstr "Order number"
+
+msgid "Buyurtma raqami..."
+msgstr "Order number..."
+
+msgid "Buyurtma tafsiloti"
+msgstr "Order details"
+
+msgid "Buyurtma yig'ish holatida emas."
+msgstr "Order is not in picking status."
+
+msgid "Buyurtma:"
+msgstr "Order:"
+
+msgid "Buyurtmalar"
+msgstr "Orders"
+
+msgid "Buyurtmalar topilmadi"
+msgstr "No orders found"
+
+msgid "Chap menyudagi «Demo qayta tiklash» orqali namunaviy ma'lumot qo'shishingiz mumkin."
+msgstr "You can add sample data via “Reset demo” in the left menu."
+
+msgid "chiqim"
+msgstr "outbound"
+
+msgid "Chiqim"
+msgstr "Outbound"
+
+msgid "Chiqim buyurtmalari"
+msgstr "Outbound orders"
+
+msgid "Chiqim buyurtmalari, holat va ustuvorlik."
+msgstr "Outbound orders, status and priority."
+
+msgid "Chiqim buyurtmasi"
+msgstr "Outbound order"
+
+msgid "Chiqim hisoboti"
+msgstr "Outbound report"
+
+msgid "Chiqish"
+msgstr "Log out"
+
+msgid "Chora"
+msgstr "Action taken"
+
+msgid "CSV yuklab olish"
+msgstr "Download CSV"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Davlat raqami"
+msgstr "Plate number"
+
+msgid "Demo ma'lumotlarni tiklab bo'lmadi: ular boshqa yozuvlarga bog'langan."
+msgstr "Could not reset demo data: it is linked to other records."
+
+msgid "Demo qayta tiklandi: %(shipments)s ta yuk, %(drivers)s ta haydovchi, %(vehicles)s ta transport."
+msgstr "Demo restored: %(shipments)s shipments, %(drivers)s drivers, %(vehicles)s vehicles."
+
+msgid "Demo qayta tiklash"
+msgstr "Reset demo"
+
+msgid "Dispetcher"
+msgstr "Dispatcher"
+
+msgid "Dona"
+msgstr "Piece"
+
+msgid "dona"
+msgstr "pcs"
+
+msgid "Elektronika"
+msgstr "Electronics"
+
+msgid "Elementlar"
+msgstr "Items"
+
+msgid "Elementlar yo'q"
+msgstr "No items"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Erkin"
+msgstr "Free"
+
+msgid "Erkin:"
+msgstr "Free:"
+
+msgid "F.I.Sh."
+msgstr "Full name"
+
+msgid "Faol"
+msgstr "Active"
+
+msgid "Faol buyurtmalar"
+msgstr "Active orders"
+
+msgid "Faol buyurtmalar yo'q"
+msgstr "No active orders"
+
+msgid "Faol yuk"
+msgstr "Active loads"
+
+msgid "Faqat qadoqlangan buyurtmani jo'natish mumkin."
+msgstr "Only packed orders can be shipped."
+
+msgid "Faqat yig'ilgan buyurtmani qadoqlash mumkin."
+msgstr "Only picked orders can be packed."
+
+msgid "Faqat zaxirasi ajratilgan buyurtmaga yig'uvchi tayinlash mumkin."
+msgstr "A picker can only be assigned to an order with allocated stock."
+
+msgid "FBS"
+msgstr "FBS"
+
+msgid "FBW"
+msgstr "FBW"
+
+msgid "Filtr"
+msgstr "Filter"
+
+msgid "Filtrlash"
+msgstr "Filter"
+
+msgid "Foydalanuvchi"
+msgstr "User"
+
+msgid "Foydalanuvchi '%(username)s' muvaffaqiyatli o'chirildi."
+msgstr "User '%(username)s' deleted successfully."
+
+msgid "Foydalanuvchi '%(username)s' muvaffaqiyatli yangilandi."
+msgstr "User '%(username)s' updated successfully."
+
+msgid "Foydalanuvchi '%(username)s' muvaffaqiyatli yaratildi."
+msgstr "User '%(username)s' created successfully."
+
+msgid "Foydalanuvchi nomi"
+msgstr "Username"
+
+msgid "Foydalanuvchilar"
+msgstr "Users"
+
+msgid "Foydalanuvchilar topilmadi"
+msgstr "No users found"
+
+msgid "Foydalanuvchini o'chirish"
+msgstr "Delete user"
+
+msgid "foydalanuvchisi o'chiriladi."
+msgstr "will be deleted."
+
+msgid "Fulfillment by Seller (FBS)"
+msgstr "Fulfillment by Seller (FBS)"
+
+msgid "Fulfillment by WMS (FBW)"
+msgstr "Fulfillment by WMS (FBW)"
+
+msgid "Furgon"
+msgstr "Van"
+
+msgid "Go'zallik"
+msgstr "Beauty"
+
+msgid "Gramm"
+msgstr "Gram"
+
+msgid "Guvohnoma raqami"
+msgstr "License number"
+
+msgid "Ha"
+msgstr "Yes"
+
+msgid "Hammasi"
+msgstr "All"
+
+msgid "Harakat hisoboti"
+msgstr "Movements report"
+
+msgid "Harakat turi"
+msgstr "Movement type"
+
+msgid "Harakatlar"
+msgstr "Movements"
+
+msgid "Harakatlar topilmadi"
+msgstr "No movements found"
+
+msgid "Harakatlar yo'q"
+msgstr "No movements"
+
+msgid "Havola"
+msgstr "Reference"
+
+msgid "Haydovchi"
+msgstr "Driver"
+
+msgid "Haydovchi qo'shish"
+msgstr "Add driver"
+
+msgid "Haydovchida faol yuklar bor — avval ularni boshqasiga o'tkazing."
+msgstr "The driver has active shipments — reassign them first."
+
+msgid "Haydovchilar"
+msgstr "Drivers"
+
+msgid "Haydovchilar topilmadi"
+msgstr "No drivers found"
+
+msgid "Hisobotlar"
+msgstr "Reports"
+
+msgid "Holat"
+msgstr "Status"
+
+msgid "Holat:"
+msgstr "Status:"
+
+msgid "Holati"
+msgstr "Condition"
+
+msgid "Holati:"
+msgstr "Condition:"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Idempotentlik kaliti"
+msgstr "Idempotency key"
+
+msgid "INN/STIR"
+msgstr "Tax ID"
+
+msgid "Inventar partiyalari"
+msgstr "Inventory batches"
+
+msgid "Inventar partiyasi"
+msgstr "Inventory batch"
+
+msgid "Ishlab chiqarilgan sana"
+msgstr "Manufacture date"
+
+msgid "Ism, telefon yoki guvohnoma..."
+msgstr "Name, phone or license..."
+
+msgid "Izoh"
+msgstr "Note"
+
+msgid "Izoh:"
+msgstr "Note:"
+
+msgid "Izohlar"
+msgstr "Notes"
+
+msgid "Jami"
+msgstr "Total"
+
+msgid "Jami dona"
+msgstr "Total units"
+
+msgid "Jami SKU"
+msgstr "Total SKUs"
+
+msgid "Jami yuklar"
+msgstr "Total shipments"
+
+msgid "Jarayon"
+msgstr "Progress"
+
+msgid "Javon"
+msgstr "Shelf"
+
+msgid "Jo'natildi"
+msgstr "Shipped"
+
+msgid "Jo'natilgan vaqt"
+msgstr "Shipped at"
+
+msgid "Jo'natilgan yoki yakunlangan buyurtmani bekor qilib bo'lmaydi"
+msgstr "A shipped or completed order cannot be cancelled"
+
+msgid "Jo'natish"
+msgstr "Ship"
+
+msgid "Jo'natmalar"
+msgstr "Shipments"
+
+msgid "Jo'natmalar (qadoqlar)"
+msgstr "Shipments (packages)"
+
+msgid "Joy"
+msgstr "Location"
+
+msgid "joy"
+msgstr "locations"
+
+msgid "Joy qo'shish"
+msgstr "Add location"
+
+msgid "Joy:"
+msgstr "Location:"
+
+msgid "Joylar"
+msgstr "Locations"
+
+msgid "Joylar mavjud emas"
+msgstr "No locations"
+
+msgid "Joylar topilmadi"
+msgstr "No locations found"
+
+msgid "Joylashtirilyapti"
+msgstr "Putting away"
+
+msgid "Joylashuvi"
+msgstr "Location"
+
+msgid "Karantin"
+msgstr "Quarantine"
+
+msgid "Karantinga"
+msgstr "To quarantine"
+
+msgid "Kategoriya"
+msgstr "Category"
+
+msgid "Kategoriya '%(name)s' muvaffaqiyatli o'chirildi."
+msgstr "Category '%(name)s' deleted successfully."
+
+msgid "Kategoriya '%(name)s' muvaffaqiyatli yangilandi."
+msgstr "Category '%(name)s' updated successfully."
+
+msgid "Kategoriya '%(name)s' muvaffaqiyatli yaratildi."
+msgstr "Category '%(name)s' created successfully."
+
+msgid "Kategoriya bo'yicha"
+msgstr "By category"
+
+msgid "Kategoriya boshqa yozuvlarga bog'langan, o'chirish mumkin emas!"
+msgstr "The category is linked to other records and cannot be deleted!"
+
+msgid "Kategoriya haqida qo'shimcha ma'lumot..."
+msgstr "Additional information about the category..."
+
+msgid "Kategoriya nomi"
+msgstr "Category name"
+
+msgid "Kategoriya:"
+msgstr "Category:"
+
+msgid "Kategoriyalar"
+msgstr "Categories"
+
+msgid "Kategoriyalar topilmadi"
+msgstr "No categories found"
+
+msgid "Kategoriyalarni boshqarish"
+msgstr "Manage categories"
+
+msgid "Kategoriyani o'chirish"
+msgstr "Delete category"
+
+msgid "Kategoriyani tahrirlash"
+msgstr "Edit category"
+
+msgid "Kategoriyani tahrirlash:"
+msgstr "Edit category:"
+
+msgid "kategoriyasi o'chiriladi. Bu amalni qaytarib bo'lmaydi."
+msgstr "category will be deleted. This cannot be undone."
+
+msgid "Kechikdi"
+msgstr "Late"
+
+msgid "Kechikkan"
+msgstr "Late"
+
+msgid "Kechikkanlar"
+msgstr "Late only"
+
+msgid "Kengligi (sm)"
+msgstr "Width (cm)"
+
+msgid "Keyingi"
+msgstr "Next"
+
+msgid "Kilogramm"
+msgstr "Kilogram"
+
+msgid "Kimdan"
+msgstr "From"
+
+msgid "Kimga"
+msgstr "To"
+
+msgid "Kirim"
+msgstr "Inbound"
+
+msgid "Kirim / Chiqim (14 kun)"
+msgstr "Inbound / Outbound (14 days)"
+
+msgid "Kirim elementi"
+msgstr "Inbound item"
+
+msgid "Kirim elementlari"
+msgstr "Inbound items"
+
+msgid "Kirim hisoboti"
+msgstr "Inbound report"
+
+msgid "Kirim yetkazmalari"
+msgstr "Inbound shipments"
+
+msgid "Kirim yetkazmalari va ularning holati."
+msgstr "Inbound shipments and their status."
+
+msgid "Kirim yetkazmasi"
+msgstr "Inbound shipment"
+
+msgid "Kirim yetkazmasi bekor qilindi."
+msgstr "Inbound shipment cancelled."
+
+msgid "Kirim yetkazmasi muvaffaqiyatli yaratildi."
+msgstr "Inbound shipment created successfully."
+
+msgid "Kirim yetkazmasi yakunlandi."
+msgstr "Inbound shipment completed."
+
+msgid "Kirim:"
+msgstr "Inbound:"
+
+msgid "Kirimlar"
+msgstr "Inbound"
+
+msgid "Kirimlar topilmadi"
+msgstr "No inbound shipments found"
+
+msgid "Kirish"
+msgstr "Sign in"
+
+msgid "Kirish — WMS Pro"
+msgstr "Sign in — WMS Pro"
+
+msgid "Kiyim"
+msgstr "Clothing"
+
+msgid "Ko'chirish"
+msgstr "Transfer"
+
+msgid "Kodi"
+msgstr "Code"
+
+msgid "Kodi:"
+msgstr "Code:"
+
+msgid "Kutilayotgan kirim"
+msgstr "Expected inbound"
+
+msgid "Kutilayotgan vaqt"
+msgstr "Expected at"
+
+msgid "Kutilgan"
+msgstr "Expected"
+
+msgid "Kutilgan miqdor"
+msgstr "Expected quantity"
+
+msgid "Kutilgan vaqt"
+msgstr "Expected at"
+
+msgid "Kutilgan:"
+msgstr "Expected:"
+
+msgid "Kutilmoqda"
+msgstr "Pending"
+
+msgid "Litr"
+msgstr "Liter"
+
+msgid "Login yoki parol noto'g'ri. Qaytadan urinib ko'ring."
+msgstr "Incorrect username or password. Please try again."
+
+msgid "Logistika"
+msgstr "Logistics"
+
+msgid "Ma'lumot topilmadi"
+msgstr "No data found"
+
+msgid "Ma'lumot yo'q"
+msgstr "No data"
+
+msgid "Ma'lumotlar"
+msgstr "Details"
+
+msgid "Ma'lumotlar yaxlitligi xatosi"
+msgstr "Data integrity error"
+
+msgid "Mahsulot"
+msgstr "Product"
+
+msgid "Mahsulot '%(name)s' muvaffaqiyatli o'chirildi."
+msgstr "Product '%(name)s' deleted successfully."
+
+msgid "Mahsulot '%(name)s' muvaffaqiyatli yangilandi."
+msgstr "Product '%(name)s' updated successfully."
+
+msgid "Mahsulot '%(name)s' muvaffaqiyatli yaratildi."
+msgstr "Product '%(name)s' created successfully."
+
+msgid "Mahsulot ma'lumotlari"
+msgstr "Product details"
+
+msgid "Mahsulot, SKU, shtrix-kod..."
+msgstr "Product, SKU, barcode..."
+
+msgid "Mahsulot:"
+msgstr "Product:"
+
+msgid "mahsuloti o'chiriladi. Bu amalni qaytarib bo'lmaydi."
+msgstr "product will be deleted. This cannot be undone."
+
+msgid "Mahsulotlar"
+msgstr "Products"
+
+msgid "Mahsulotlar topilmadi"
+msgstr "No products found"
+
+msgid "Mahsulotlarga qaytish"
+msgstr "Back to products"
+
+msgid "Mahsulotni o'chirish"
+msgstr "Delete product"
+
+msgid "Mahsulotning ombor/buyurtma tarixi bor, o'chirish mumkin emas!"
+msgstr "The product has warehouse/order history and cannot be deleted!"
+
+msgid "Maishiy texnika"
+msgstr "Home appliances"
+
+msgid "Maksimal yuklanish (kg)"
+msgstr "Max load (kg)"
+
+msgid "Manzil"
+msgstr "Address"
+
+msgid "Manzil:"
+msgstr "Address:"
+
+msgid "Manzili"
+msgstr "Address"
+
+msgid "Maqsad joyi"
+msgstr "Target location"
+
+msgid "Masalan: electronics, apparel"
+msgstr "E.g.: electronics, apparel"
+
+msgid "Masalan: Maishiy texnika, Kiyim-kechak"
+msgstr "E.g.: Home appliances, Clothing"
+
+msgid "Mavjud"
+msgstr "Available"
+
+msgid "Mavjud partiyalar: qo'ldagi, band va erkin miqdorlar."
+msgstr "Current batches: on hand, reserved and free quantities."
+
+msgid "Mavzu"
+msgstr "Theme"
+
+msgid "Mening profilim"
+msgstr "My profile"
+
+msgid "Menyu"
+msgstr "Menu"
+
+msgid "Metr"
+msgstr "Meter"
+
+msgid "Min. zaxira:"
+msgstr "Min. stock:"
+
+msgid "Minimal zaxira"
+msgstr "Minimum stock"
+
+msgid "Miqdor"
+msgstr "Quantity"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Model:"
+msgstr "Model:"
+
+msgid "Mototsikl"
+msgstr "Motorcycle"
+
+msgid "Muddat"
+msgstr "Deadline"
+
+msgid "Muddat nazorati"
+msgstr "Expiry tracking"
+
+msgid "Muddat nazorati:"
+msgstr "Expiry tracking:"
+
+msgid "Muddat olib ketish vaqtidan oldin bo'lishi mumkin emas."
+msgstr "The deadline cannot be earlier than the pickup time."
+
+msgid "Muddat yaqin (7 kun)"
+msgstr "Expiring soon (7 days)"
+
+msgid "Muddat yaqin partiya yo'q"
+msgstr "No batches expiring soon"
+
+msgid "Muddat yaqin partiyalar"
+msgstr "Batches expiring soon"
+
+msgid "Muddat:"
+msgstr "Deadline:"
+
+msgid "Muddati"
+msgstr "Expiry date"
+
+msgid "Muddati o'tgan"
+msgstr "Expired"
+
+msgid "Muddati:"
+msgstr "Expiry:"
+
+msgid "NM ID"
+msgstr "NM ID"
+
+msgid "Nofaol"
+msgstr "Inactive"
+
+msgid "Nomi"
+msgstr "Name"
+
+msgid "Nomi yoki STIR..."
+msgstr "Name or tax ID..."
+
+msgid "o'chiriladi. Bu amalni qaytarib bo'lmaydi."
+msgstr "will be deleted. This cannot be undone."
+
+msgid "O'chirish"
+msgstr "Delete"
+
+msgid "O'chirishni tasdiqlang"
+msgstr "Confirm deletion"
+
+msgid "O'chirmoqchimisiz?"
+msgstr "Delete?"
+
+msgid "O'lchami"
+msgstr "Size"
+
+msgid "O'lchami:"
+msgstr "Size:"
+
+msgid "O'lchov birligi"
+msgstr "Unit of measure"
+
+msgid "O'yinchoqlar"
+msgstr "Toys"
+
+msgid "O'z hisobingizni o'chira olmaysiz!"
+msgstr "You cannot delete your own account!"
+
+msgid "Obyekt ID"
+msgstr "Object ID"
+
+msgid "Obyekt turi"
+msgstr "Object type"
+
+msgid "Oddiy"
+msgstr "Normal"
+
+msgid "Og'irligi (kg)"
+msgstr "Weight (kg)"
+
+msgid "Oldingi"
+msgstr "Previous"
+
+msgid "Olib ketish"
+msgstr "Pickup"
+
+msgid "Olib ketish vaqti"
+msgstr "Pickup time"
+
+msgid "Ombor"
+msgstr "Warehouse"
+
+msgid "Ombor '%(name)s' muvaffaqiyatli yangilandi."
+msgstr "Warehouse '%(name)s' updated successfully."
+
+msgid "Ombor '%(name)s' muvaffaqiyatli yaratildi."
+msgstr "Warehouse '%(name)s' created successfully."
+
+msgid "Ombor bo'limlari"
+msgstr "Warehouse sections"
+
+msgid "Ombor boshqaruv tizimi"
+msgstr "Warehouse management system"
+
+msgid "Ombor Menejeri"
+msgstr "Warehouse manager"
+
+msgid "Ombor turi"
+msgstr "Warehouse type"
+
+msgid "Ombor va zaxiralar"
+msgstr "Warehouse & stock"
+
+msgid "Ombor:"
+msgstr "Warehouse:"
+
+msgid "Ombordagi miqdor manfiy bo'lishi mumkin emas."
+msgstr "Quantity on hand cannot be negative."
+
+msgid "Omborlar"
+msgstr "Warehouses"
+
+msgid "Omborlar topilmadi"
+msgstr "No warehouses found"
+
+msgid "Oziq-ovqat"
+msgstr "Food"
+
+msgid "Paket"
+msgstr "Pack"
+
+msgid "Parol"
+msgstr "Password"
+
+msgid "Partiya"
+msgstr "Batch"
+
+msgid "Partiya ma'lumotlari"
+msgstr "Batch details"
+
+msgid "Partiya raqami"
+msgstr "Batch number"
+
+msgid "Partiya tafsilot"
+msgstr "Batch details"
+
+msgid "Partiya, SKU..."
+msgstr "Batch, SKU..."
+
+msgid "Partiya:"
+msgstr "Batch:"
+
+msgid "Partiyalar mavjud emas"
+msgstr "No batches"
+
+msgid "Past"
+msgstr "Low"
+
+msgid "Poyabzal"
+msgstr "Footwear"
+
+msgid "Poz."
+msgstr "Pos."
+
+msgid "Pozitsiya"
+msgstr "Position"
+
+msgid "Profil"
+msgstr "Profile"
+
+msgid "Profilingiz muvaffaqiyatli yangilandi."
+msgstr "Your profile was updated successfully."
+
+msgid "Punkt"
+msgstr "Point"
+
+msgid "Punktlar"
+msgstr "Points"
+
+msgid "Qabul"
+msgstr "Receiving"
+
+msgid "Qabul Operatori"
+msgstr "Receiving operator"
+
+msgid "Qabul qildi"
+msgstr "Received by"
+
+msgid "Qabul qilindi"
+msgstr "Received"
+
+msgid "Qabul qilingan"
+msgstr "Received"
+
+msgid "Qabul qilingan miqdor"
+msgstr "Received quantity"
+
+msgid "Qabul qilingan miqdor 0 dan katta, shikastlangan esa manfiy bo'lmasligi kerak."
+msgstr "Received quantity must be greater than 0 and damaged quantity cannot be negative."
+
+msgid "Qabul qilingan vaqt"
+msgstr "Received at"
+
+msgid "Qabul qilingan:"
+msgstr "Received:"
+
+msgid "Qabul qilinmoqda"
+msgstr "Receiving"
+
+msgid "Qabul qilish"
+msgstr "Receive"
+
+msgid "Qabul qiluvchi"
+msgstr "Recipient"
+
+msgid "Qabul qiluvchi telefoni"
+msgstr "Recipient phone"
+
+msgid "Qadoq"
+msgstr "Package"
+
+msgid "Qadoq %(pkg_number)s yaratildi."
+msgstr "Package %(pkg_number)s created."
+
+msgid "Qadoq raqami"
+msgstr "Package number"
+
+msgid "Qadoq yoki buyurtma raqami..."
+msgstr "Package or order number..."
+
+msgid "Qadoqlandi"
+msgstr "Packed"
+
+msgid "Qadoqlangan vaqt"
+msgstr "Packed at"
+
+msgid "Qadoqlar"
+msgstr "Packages"
+
+msgid "Qadoqlar topilmadi"
+msgstr "No packages found"
+
+msgid "Qadoqlash"
+msgstr "Pack"
+
+msgid "Qayerga"
+msgstr "Destination"
+
+msgid "Qayta ishlandi"
+msgstr "Processed"
+
+msgid "Qayta ishlangan"
+msgstr "Processed"
+
+msgid "Qayta ishlash"
+msgstr "Process"
+
+msgid "Qaytarish"
+msgstr "Return"
+
+msgid "Qaytarish hisoboti"
+msgstr "Returns report"
+
+msgid "Qaytarish muvaffaqiyatli qayta ishlandi."
+msgstr "Return processed successfully."
+
+msgid "Qaytarish muvaffaqiyatli ro'yxatga olindi."
+msgstr "Return registered successfully."
+
+msgid "Qaytarish Operatori"
+msgstr "Returns operator"
+
+msgid "Qaytarishlar"
+msgstr "Returns"
+
+msgid "Qaytarishlar topilmadi"
+msgstr "No returns found"
+
+msgid "Qaytarishni qayta ishlashni tasdiqlaysizmi?"
+msgstr "Confirm processing this return?"
+
+msgid "Qaytgan tovarlar, sabab va holati."
+msgstr "Returned goods, reason and condition."
+
+msgid "Qidirish"
+msgstr "Search"
+
+msgid "Qidirish..."
+msgstr "Search..."
+
+msgid "Qo'ldagi"
+msgstr "On hand"
+
+msgid "Qo'ldagi miqdor"
+msgstr "Quantity on hand"
+
+msgid "Qo'ldagi:"
+msgstr "On hand:"
+
+msgid "Qoldi"
+msgstr "Remaining"
+
+msgid "Qoldi:"
+msgstr "Remaining:"
+
+msgid "Qoldiq xulosasi"
+msgstr "Stock summary"
+
+msgid "Qoralama"
+msgstr "Draft"
+
+msgid "Qorong'i"
+msgstr "Dark"
+
+msgid "Quti"
+msgstr "Box"
+
+msgid "Rangi"
+msgstr "Color"
+
+msgid "Rangi:"
+msgstr "Color:"
+
+msgid "Raqam"
+msgstr "Number"
+
+msgid "Raqam, rusum yoki haydovchi..."
+msgstr "Plate, model or driver..."
+
+msgid "Raqam, yetkazuvchi..."
+msgstr "Number, supplier..."
+
+msgid "Raqam:"
+msgstr "Number:"
+
+msgid "Rasm"
+msgstr "Image"
+
+msgid "Ro'yxatga oldi"
+msgstr "Registered by"
+
+msgid "Rol"
+msgstr "Role"
+
+msgid "Rostdan ham o'chirmoqchimisiz?"
+msgstr "Are you sure you want to delete?"
+
+msgid "Rusum"
+msgstr "Model"
+
+msgid "Rusumi"
+msgstr "Model"
+
+msgid "Sabab"
+msgstr "Reason"
+
+msgid "Sana"
+msgstr "Date"
+
+msgid "Saqlash"
+msgstr "Save"
+
+msgid "Saqlash joyi"
+msgstr "Storage location"
+
+msgid "Saqlash joyi '%(barcode)s' muvaffaqiyatli yangilandi."
+msgstr "Storage location '%(barcode)s' updated successfully."
+
+msgid "Saqlash joyi '%(barcode)s' muvaffaqiyatli yaratildi."
+msgstr "Storage location '%(barcode)s' created successfully."
+
+msgid "Saqlash joylari"
+msgstr "Storage locations"
+
+msgid "Savdo modeli"
+msgstr "Sales model"
+
+msgid "Shikast"
+msgstr "Damaged"
+
+msgid "shikast"
+msgstr "damaged"
+
+msgid "Shikastlangan"
+msgstr "Damaged"
+
+msgid "Shikastlangan miqdor"
+msgstr "Damaged quantity"
+
+msgid "Shoshilinch"
+msgstr "Urgent"
+
+msgid "Shtrix-kod"
+msgstr "Barcode"
+
+msgid "Sig'imi"
+msgstr "Capacity"
+
+msgid "Sig'imi (kg)"
+msgstr "Capacity (kg)"
+
+msgid "Sizga tayinlangan buyurtmalar."
+msgstr "Orders assigned to you."
+
+msgid "SKU"
+msgstr "SKU"
+
+msgid "SKU, nomi, barcode..."
+msgstr "SKU, name, barcode..."
+
+msgid "So'nggi 500 ta zaxira harakati."
+msgstr "Last 500 stock movements."
+
+msgid "So'ralgan"
+msgstr "Requested"
+
+msgid "So'ralgan miqdor"
+msgstr "Requested quantity"
+
+msgid "Sotishga yaroqli"
+msgstr "Sellable"
+
+msgid "Sotuvchi"
+msgstr "Seller"
+
+msgid "Sotuvchi kodi"
+msgstr "Seller code"
+
+msgid "Sotuvchi nomi"
+msgstr "Seller name"
+
+msgid "Sotuvchi profili"
+msgstr "Seller profile"
+
+msgid "Sotuvchi profili biriktirilmagan!"
+msgstr "No seller profile is linked!"
+
+msgid "Sotuvchi profili muvaffaqiyatli yangilandi."
+msgstr "Seller profile updated successfully."
+
+msgid "Sotuvchi profili muvaffaqiyatli yaratildi."
+msgstr "Seller profile created successfully."
+
+msgid "Sotuvchi profillari"
+msgstr "Seller profiles"
+
+msgid "Sotuvchi:"
+msgstr "Seller:"
+
+msgid "Sotuvchilar"
+msgstr "Sellers"
+
+msgid "Sotuvchilar topilmadi"
+msgstr "No sellers found"
+
+msgid "Sport"
+msgstr "Sports"
+
+msgid "Stellaj"
+msgstr "Rack"
+
+msgid "Super admin"
+msgstr "Super admin"
+
+msgid "ta faol yuk"
+msgstr "active loads"
+
+msgid "ta natija"
+msgstr "results"
+
+msgid "Tafsilotlar"
+msgstr "Details"
+
+msgid "Tahrirlash"
+msgstr "Edit"
+
+msgid "Tavsif"
+msgstr "Description"
+
+msgid "Tayinlangan yig'uvchi"
+msgstr "Assigned picker"
+
+msgid "Tayinlash"
+msgstr "Assign"
+
+msgid "Tel."
+msgstr "Tel."
+
+msgid "Telefon"
+msgstr "Phone"
+
+msgid "Til"
+msgstr "Language"
+
+msgid "Tizimga kirish"
+msgstr "Sign in"
+
+msgid "To'liq ism"
+msgstr "Full name"
+
+msgid "Tozalash"
+msgstr "Clear"
+
+msgid "Transport"
+msgstr "Vehicle"
+
+msgid "Transport biriktirilmagan"
+msgstr "No vehicle assigned"
+
+msgid "Transport qo'shish"
+msgstr "Add vehicle"
+
+msgid "Transport vositalari"
+msgstr "Vehicles"
+
+msgid "Transport vositalari topilmadi"
+msgstr "No vehicles found"
+
+msgid "Transport vositasi"
+msgstr "Vehicle"
+
+msgid "Tur"
+msgstr "Type"
+
+msgid "Turi"
+msgstr "Type"
+
+msgid "Turi:"
+msgstr "Type:"
+
+msgid "Tuzatish"
+msgstr "Adjustment"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "username"
+msgstr "username"
+
+msgid "Ushbu kategoriya kodi allaqachon mavjud."
+msgstr "A category with this code already exists."
+
+msgid "Ushbu mahsulot omborda mavjud, uni o'chirish mumkin emas!"
+msgstr "This product is in stock and cannot be deleted!"
+
+msgid "Ushbu ombor kodi allaqachon mavjud."
+msgstr "A warehouse with this code already exists."
+
+msgid "Ushbu shtrix-kod mazkur sotuvchida allaqachon mavjud."
+msgstr "This barcode already exists for this seller."
+
+msgid "Ushbu shtrix-kodga ega saqlash joyi allaqachon mavjud."
+msgstr "A storage location with this barcode already exists."
+
+msgid "Ushbu SKU (artikul) mazkur sotuvchida allaqachon mavjud."
+msgstr "This SKU already exists for this seller."
+
+msgid "Ustuvorlik"
+msgstr "Priority"
+
+msgid "Ustuvorlik:"
+msgstr "Priority:"
+
+msgid "Utilizatsiya"
+msgstr "Disposal"
+
+msgid "Uy va oshxona"
+msgstr "Home & kitchen"
+
+msgid "Uzunligi (sm)"
+msgstr "Length (cm)"
+
+msgid "Vaqt"
+msgstr "Time"
+
+msgid "Vazni (kg)"
+msgstr "Weight (kg)"
+
+msgid "Vazni:"
+msgstr "Weight:"
+
+msgid "WAREHOUSE · DELIVERY"
+msgstr "WAREHOUSE · DELIVERY"
+
+msgid "WB maqola"
+msgstr "WB article"
+
+msgid "Xato: %(msg)s"
+msgstr "Error: %(msg)s"
+
+msgid "Yakunlandi"
+msgstr "Completed"
+
+msgid "Yakunlangan yetkazmani bekor qilib bo'lmaydi."
+msgstr "A completed shipment cannot be cancelled."
+
+msgid "Yakunlash"
+msgstr "Complete"
+
+msgid "Yangi"
+msgstr "New"
+
+msgid "Yangi buyurtma"
+msgstr "New order"
+
+msgid "Yangi foydalanuvchi"
+msgstr "New user"
+
+msgid "Yangi joy"
+msgstr "New location"
+
+msgid "Yangi kategoriya"
+msgstr "New category"
+
+msgid "Yangi kategoriya qo'shish"
+msgstr "Add category"
+
+msgid "Yangi kirim"
+msgstr "New inbound"
+
+msgid "Yangi mahsulot"
+msgstr "New product"
+
+msgid "Yangi ombor"
+msgstr "New warehouse"
+
+msgid "Yangi qaytarish"
+msgstr "New return"
+
+msgid "Yangi sotuvchi"
+msgstr "New seller"
+
+msgid "Yangi yetkazib beruvchi"
+msgstr "New supplier"
+
+msgid "Yaratildi"
+msgstr "Created"
+
+msgid "Yaratish"
+msgstr "Create"
+
+msgid "Yaratuvchi"
+msgstr "Created by"
+
+msgid "Yaratuvchi:"
+msgstr "Created by:"
+
+msgid "Yaroqlilik muddati"
+msgstr "Expiry date"
+
+msgid "Yengil avtomobil"
+msgstr "Car"
+
+msgid "Yetarli zaxira yo'q. Kerak: %(needed)s, mavjud: %(available)s"
+msgstr "Not enough stock. Needed: %(needed)s, available: %(available)s"
+
+msgid "Yetib keldi"
+msgstr "Arrived"
+
+msgid "Yetib kelgan vaqt"
+msgstr "Arrived at"
+
+msgid "Yetkazgan"
+msgstr "Delivered"
+
+msgid "Yetkazib beruvchi"
+msgstr "Supplier"
+
+msgid "Yetkazib beruvchi muvaffaqiyatli yangilandi."
+msgstr "Supplier updated successfully."
+
+msgid "Yetkazib beruvchi muvaffaqiyatli yaratildi."
+msgstr "Supplier created successfully."
+
+msgid "Yetkazib beruvchilar"
+msgstr "Suppliers"
+
+msgid "Yetkazib beruvchilar topilmadi"
+msgstr "No suppliers found"
+
+msgid "Yetkazildi"
+msgstr "Delivered"
+
+msgid "Yetkazilgan vaqt"
+msgstr "Delivered at"
+
+msgid "Yetkazish muddati"
+msgstr "Delivery deadline"
+
+msgid "Yetkazma"
+msgstr "Shipment"
+
+msgid "Yetkazma ma'lumotlari"
+msgstr "Shipment details"
+
+msgid "Yetkazma raqami"
+msgstr "Shipment number"
+
+msgid "Yetkazuvchi"
+msgstr "Supplier"
+
+msgid "Yetkazuvchi:"
+msgstr "Supplier:"
+
+msgid "Yig'ilayotgan buyurtma"
+msgstr "Orders being picked"
+
+msgid "Yig'ilayotgan miqdor (%(picked)s) qolgan rezervatsiyadan (%(remaining)s) oshib ketdi"
+msgstr "Picked quantity (%(picked)s) exceeds the remaining reservation (%(remaining)s)"
+
+msgid "Yig'ildi"
+msgstr "Picked"
+
+msgid "Yig'ilgan"
+msgstr "Picked"
+
+msgid "Yig'ilgan miqdor"
+msgstr "Picked quantity"
+
+msgid "Yig'ilgan miqdor 0 dan katta bo'lishi kerak"
+msgstr "Picked quantity must be greater than 0"
+
+msgid "Yig'ilgan miqdor 0 dan katta bo'lishi kerak."
+msgstr "Picked quantity must be greater than 0."
+
+msgid "Yig'ilmoqda"
+msgstr "Picking"
+
+msgid "Yig'ish"
+msgstr "Picking"
+
+msgid "Yig'ish jarayoni"
+msgstr "Picking progress"
+
+msgid "Yig'ish navbati"
+msgstr "Picking queue"
+
+msgid "Yig'ish ro'yxati"
+msgstr "Pick list"
+
+msgid "Yig'ish uchun buyurtmalar yo'q"
+msgstr "No orders to pick"
+
+msgid "Yig'ish:"
+msgstr "Picking:"
+
+msgid "Yig'uvchi"
+msgstr "Picker"
+
+msgid "Yig'uvchi tayinlanmagan"
+msgstr "No picker assigned"
+
+msgid "Yig'uvchi:"
+msgstr "Picker:"
+
+msgid "Yo'lak"
+msgstr "Aisle"
+
+msgid "Yo'lda"
+msgstr "In transit"
+
+msgid "Yo'q"
+msgstr "No"
+
+msgid "Yorug'"
+msgstr "Light"
+
+msgid "Yuk"
+msgstr "Shipment"
+
+msgid "Yuk mashinasi"
+msgstr "Truck"
+
+msgid "Yuk qo'shish"
+msgstr "Add shipment"
+
+msgid "Yuklar"
+msgstr "Shipments"
+
+msgid "Yuklar topilmadi"
+msgstr "No shipments found"
+
+msgid "Yuklarni boshqarish"
+msgstr "Shipment management"
+
+msgid "Yuqori"
+msgstr "High"
+
+msgid "Zaxira ajratilmagan"
+msgstr "No stock allocated"
+
+msgid "Zaxira ajratish"
+msgstr "Allocate stock"
+
+msgid "Zaxira ajratma"
+msgstr "Stock allocation"
+
+msgid "Zaxira ajratmalar"
+msgstr "Stock allocations"
+
+msgid "Zaxira harakati"
+msgstr "Stock movement"
+
+msgid "Zaxira harakatlari"
+msgstr "Stock movements"
+
+msgid "Zaxira hisoboti"
+msgstr "Inventory report"
+
+msgid "Zaxira holati"
+msgstr "Stock status"
+
+msgid "Zaxira kerak"
+msgstr "Needs stock"
+
+msgid "Zaxira muvaffaqiyatli ajratildi."
+msgstr "Stock allocated successfully."
+
+msgid "Zaxiraga qaytarish"
+msgstr "Restock"
+
+msgid "Zaxiralar"
+msgstr "Stock"
+
+msgid "Zaxiralar topilmadi"
+msgstr "No stock found"
+
+msgid "Zaxirasi ajratilgan va yig'ilayotgan buyurtmalar."
+msgstr "Orders with allocated stock and in picking."
+
+msgid "Zona"
+msgstr "Zone"
+
+msgid "— WMS Pro"
+msgstr "— WMS Pro"
+
+msgid "← Hisobotlar"
+msgstr "← Reports"
+
+msgid "← Orqaga"
+msgstr "← Back"
+
+msgid "← Yig'ish navbati"
+msgstr "← Picking queue"
+
+msgid "← Zaxiralarga qaytish"
+msgstr "← Back to stock"
+
+msgid "↳ Partiya:"
+msgstr "↳ Batch:"

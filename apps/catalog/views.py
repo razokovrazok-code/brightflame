@@ -8,6 +8,7 @@ from apps.accounts.views import RoleRequiredMixin
 from apps.accounts.models import SellerProfile
 from .models import Category, Product
 from .forms import CategoryForm, ProductForm
+from django.utils.translation import gettext as _
 
 
 class CategoryListView(RoleRequiredMixin, ListView):
@@ -39,7 +40,7 @@ class CategoryCreateView(RoleRequiredMixin, CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, f"Kategoriya '{self.object.name}' muvaffaqiyatli yaratildi.")
+        messages.success(self.request, _("Kategoriya '%(name)s' muvaffaqiyatli yaratildi.") % {'name': self.object.name})
         return response
 
 
@@ -52,7 +53,7 @@ class CategoryUpdateView(RoleRequiredMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, f"Kategoriya '{self.object.name}' muvaffaqiyatli yangilandi.")
+        messages.success(self.request, _("Kategoriya '%(name)s' muvaffaqiyatli yangilandi.") % {'name': self.object.name})
         return response
 
 
@@ -66,15 +67,15 @@ class CategoryDeleteView(RoleRequiredMixin, DeleteView):
     # Django 4.0+: DeleteView POST'da delete() emas, form_valid() chaqiradi
     def form_valid(self, form):
         if self.object.products.exists():
-            messages.error(self.request, "Bu kategoriyada mahsulotlar mavjud, o'chirish mumkin emas!")
+            messages.error(self.request, _("Bu kategoriyada mahsulotlar mavjud, o'chirish mumkin emas!"))
             return redirect('catalog:category_list')
         name = self.object.name
         try:
             response = super().form_valid(form)
         except ProtectedError:
-            messages.error(self.request, "Kategoriya boshqa yozuvlarga bog'langan, o'chirish mumkin emas!")
+            messages.error(self.request, _("Kategoriya boshqa yozuvlarga bog'langan, o'chirish mumkin emas!"))
             return redirect('catalog:category_list')
-        messages.success(self.request, f"Kategoriya '{name}' muvaffaqiyatli o'chirildi.")
+        messages.success(self.request, _("Kategoriya '%(name)s' muvaffaqiyatli o'chirildi.") % {'name': name})
         return response
 
 
@@ -192,12 +193,12 @@ class ProductCreateView(RoleRequiredMixin, CreateView):
     def form_valid(self, form):
         if self.request.user.role == 'seller':
             if not hasattr(self.request.user, 'seller_profile'):
-                messages.error(self.request, "Sotuvchi profili biriktirilmagan!")
+                messages.error(self.request, _("Sotuvchi profili biriktirilmagan!"))
                 return redirect('catalog:product_list')
             form.instance.seller = self.request.user.seller_profile
 
         response = super().form_valid(form)
-        messages.success(self.request, f"Mahsulot '{self.object.name}' muvaffaqiyatli yaratildi.")
+        messages.success(self.request, _("Mahsulot '%(name)s' muvaffaqiyatli yaratildi.") % {'name': self.object.name})
         return response
 
 
@@ -226,7 +227,7 @@ class ProductUpdateView(RoleRequiredMixin, UpdateView):
             form.instance.seller = self.request.user.seller_profile
 
         response = super().form_valid(form)
-        messages.success(self.request, f"Mahsulot '{self.object.name}' muvaffaqiyatli yangilandi.")
+        messages.success(self.request, _("Mahsulot '%(name)s' muvaffaqiyatli yangilandi.") % {'name': self.object.name})
         return response
 
 
@@ -247,14 +248,14 @@ class ProductDeleteView(RoleRequiredMixin, DeleteView):
 
     def form_valid(self, form):
         if self.object.inventory_batches.filter(quantity_on_hand__gt=0).exists():
-            messages.error(self.request, "Ushbu mahsulot omborda mavjud, uni o'chirish mumkin emas!")
+            messages.error(self.request, _("Ushbu mahsulot omborda mavjud, uni o'chirish mumkin emas!"))
             return redirect('catalog:product_list')
         name = self.object.name
         try:
             response = super().form_valid(form)
         except ProtectedError:
             # Partiyalar, harakatlar yoki buyurtmalar tarixi mavjud
-            messages.error(self.request, "Mahsulotning ombor/buyurtma tarixi bor, o'chirish mumkin emas!")
+            messages.error(self.request, _("Mahsulotning ombor/buyurtma tarixi bor, o'chirish mumkin emas!"))
             return redirect('catalog:product_list')
-        messages.success(self.request, f"Mahsulot '{name}' muvaffaqiyatli o'chirildi.")
+        messages.success(self.request, _("Mahsulot '%(name)s' muvaffaqiyatli o'chirildi.") % {'name': name})
         return response

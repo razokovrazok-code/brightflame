@@ -9,6 +9,7 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, TemplateView
 from .forms import UserCreateForm, UserUpdateForm, SellerProfileForm
 from .models import SellerProfile
+from django.utils.translation import gettext as _
 
 User = get_user_model()
 
@@ -78,7 +79,7 @@ class UserCreateView(RoleRequiredMixin, CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, f"Foydalanuvchi '{self.object.username}' muvaffaqiyatli yaratildi.")
+        messages.success(self.request, _("Foydalanuvchi '%(username)s' muvaffaqiyatli yaratildi.") % {'username': self.object.username})
         return response
 
     def get_context_data(self, **kwargs):
@@ -97,7 +98,7 @@ class UserUpdateView(RoleRequiredMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, f"Foydalanuvchi '{self.object.username}' muvaffaqiyatli yangilandi.")
+        messages.success(self.request, _("Foydalanuvchi '%(username)s' muvaffaqiyatli yangilandi.") % {'username': self.object.username})
         return response
 
     def get_context_data(self, **kwargs):
@@ -117,11 +118,11 @@ class UserDeleteView(RoleRequiredMixin, DeleteView):
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
         if self.object == request.user:
-            messages.error(request, "O'z hisobingizni o'chira olmaysiz!")
+            messages.error(request, _("O'z hisobingizni o'chira olmaysiz!"))
             return redirect('accounts:user_list')
         username = self.object.username
         self.object.delete()
-        messages.success(request, f"Foydalanuvchi '{username}' muvaffaqiyatli o'chirildi.")
+        messages.success(request, _("Foydalanuvchi '%(username)s' muvaffaqiyatli o'chirildi.") % {'username': username})
         return redirect(self.success_url)
 
 
@@ -157,7 +158,7 @@ class SellerCreateView(RoleRequiredMixin, CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, "Sotuvchi profili muvaffaqiyatli yaratildi.")
+        messages.success(self.request, _("Sotuvchi profili muvaffaqiyatli yaratildi."))
         return response
 
     def get_context_data(self, **kwargs):
@@ -176,7 +177,7 @@ class SellerUpdateView(RoleRequiredMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, "Sotuvchi profili muvaffaqiyatli yangilandi.")
+        messages.success(self.request, _("Sotuvchi profili muvaffaqiyatli yangilandi."))
         return response
 
     def get_context_data(self, **kwargs):
@@ -207,6 +208,6 @@ class ProfileView(LoginRequiredMixin, TemplateView):
             user_form.save()
             if seller_form:
                 seller_form.save()
-            messages.success(request, "Profilingiz muvaffaqiyatli yangilandi.")
+            messages.success(request, _("Profilingiz muvaffaqiyatli yangilandi."))
             return redirect('accounts:profile')
         return render(request, self.template_name, {'user_form': user_form, 'seller_form': seller_form})

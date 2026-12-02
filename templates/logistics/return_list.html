@@ -1,20 +1,21 @@
 {% extends 'base/base.html' %}
-{% block title %}Qaytarishlar — WMS Pro{% endblock %}
-{% block page_title %}Qaytarishlar{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Qaytarishlar" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Qaytarishlar" %}{% endblock %}
 {% block content %}
 <div class="card">
   <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
     <form class="flex flex-wrap gap-2" method="get">
-      <select name="condition" class="form-select w-44"><option value="">Barcha holatlar</option>{% for val, label in condition_choices %}<option value="{{ val }}" {% if selected_condition == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
-      <select name="processed" class="form-select w-44"><option value="">Hammasi</option><option value="0" {% if selected_processed == '0' %}selected{% endif %}>Kutilmoqda</option><option value="1" {% if selected_processed == '1' %}selected{% endif %}>Qayta ishlangan</option></select>
-      <button type="submit" class="btn-primary">Filtrlash</button>
-      {% if selected_condition or selected_processed %}<a href="{% url 'logistics:return_list' %}" class="btn-secondary">Tozalash</a>{% endif %}
+      <select name="condition" class="form-select w-44"><option value="">{% translate "Barcha holatlar" %}</option>{% for val, label in condition_choices %}<option value="{{ val }}" {% if selected_condition == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <select name="processed" class="form-select w-44"><option value="">{% translate "Hammasi" %}</option><option value="0" {% if selected_processed == '0' %}selected{% endif %}>{% translate "Kutilmoqda" %}</option><option value="1" {% if selected_processed == '1' %}selected{% endif %}>{% translate "Qayta ishlangan" %}</option></select>
+      <button type="submit" class="btn-primary">{% translate "Filtrlash" %}</button>
+      {% if selected_condition or selected_processed %}<a href="{% url 'logistics:return_list' %}" class="btn-secondary">{% translate "Tozalash" %}</a>{% endif %}
     </form>
-    <a href="{% url 'logistics:return_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Yangi qaytarish</a>
+    <a href="{% url 'logistics:return_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> {% translate "Yangi qaytarish" %}</a>
   </div>
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="table-thead"><tr><th class="table-head">Mahsulot</th><th class="table-head">Miqdor</th><th class="table-head">Buyurtma</th><th class="table-head">Sabab</th><th class="table-head">Holati</th><th class="table-head">Chora</th><th class="table-head">Qabul qildi</th><th class="table-head">Sana</th><th class="table-head">Amal</th></tr></thead>
+      <thead class="table-thead"><tr><th class="table-head">{% translate "Mahsulot" %}</th><th class="table-head">{% translate "Miqdor" %}</th><th class="table-head">{% translate "Buyurtma" %}</th><th class="table-head">{% translate "Sabab" %}</th><th class="table-head">{% translate "Holati" %}</th><th class="table-head">{% translate "Chora" %}</th><th class="table-head">{% translate "Qabul qildi" %}</th><th class="table-head">{% translate "Sana" %}</th><th class="table-head">{% translate "Amal" %}</th></tr></thead>
       <tbody>
         {% for r in returns %}
         <tr>
@@ -27,12 +28,12 @@
           <td class="table-cell text-sm">{{ r.received_by|default:"—" }}</td>
           <td class="table-cell text-xs text-gray-500">{{ r.created_at|date:"d.m.Y" }}</td>
           <td class="table-cell">
-            {% if r.processed %}<span class="badge bg-gray-100 text-gray-500">Qayta ishlangan</span>
-            {% else %}<form method="post" action="{% url 'logistics:return_process' r.pk %}">{% csrf_token %}<button type="submit" class="btn-primary !py-1 !px-3 text-xs" onclick="return confirm('Qaytarishni qayta ishlashni tasdiqlaysizmi?')"><i class="ph-bold ph-check"></i> Qayta ishlash</button></form>{% endif %}
+            {% if r.processed %}<span class="badge bg-gray-100 text-gray-500">{% translate "Qayta ishlangan" %}</span>
+            {% else %}<form method="post" action="{% url 'logistics:return_process' r.pk %}">{% csrf_token %}<button type="submit" class="btn-primary !py-1 !px-3 text-xs" onclick="return confirm('{{ _("Qaytarishni qayta ishlashni tasdiqlaysizmi?")|escapejs }}')"><i class="ph-bold ph-check"></i> {% translate "Qayta ishlash" %}</button></form>{% endif %}
           </td>
         </tr>
         {% empty %}
-        <tr><td colspan="9" class="py-12 text-center text-gray-400"><i class="ph-bold ph-arrow-u-up-left text-3xl block mb-2"></i>Qaytarishlar topilmadi</td></tr>
+        <tr><td colspan="9" class="py-12 text-center text-gray-400"><i class="ph-bold ph-arrow-u-up-left text-3xl block mb-2"></i>{% translate "Qaytarishlar topilmadi" %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

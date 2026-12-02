@@ -1,12 +1,13 @@
 {% extends 'base/base.html' %}
-{% block title %}{{ page_title }} — WMS Pro{% endblock %}
+{% load i18n %}
+{% block title %}{{ page_title }} {% translate "— WMS Pro" %}{% endblock %}
 {% block page_title %}{{ page_title }}{% endblock %}
 {% block content %}
 <div class="card">
   {% include 'logistics/_report_header.html' %}
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="table-thead"><tr><th class="table-head">Vaqt</th><th class="table-head">Tur</th><th class="table-head">Mahsulot</th><th class="table-head">Miqdor</th><th class="table-head">Havola</th><th class="table-head">Bajaruvchi</th></tr></thead>
+      <thead class="table-thead"><tr><th class="table-head">{% translate "Vaqt" %}</th><th class="table-head">{% translate "Tur" %}</th><th class="table-head">{% translate "Mahsulot" %}</th><th class="table-head">{% translate "Miqdor" %}</th><th class="table-head">{% translate "Havola" %}</th><th class="table-head">{% translate "Bajaruvchi" %}</th></tr></thead>
       <tbody>
         {% for m in movements %}
         <tr>
@@ -18,7 +19,7 @@
           <td class="table-cell text-sm">{{ m.performed_by.username|default:"—" }}</td>
         </tr>
         {% empty %}
-        <tr><td colspan="6" class="py-12 text-center text-gray-400">Ma'lumot yo'q</td></tr>
+        <tr><td colspan="6" class="py-12 text-center text-gray-400">{% translate "Ma'lumot yo'q" %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

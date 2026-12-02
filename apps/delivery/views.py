@@ -11,6 +11,7 @@ from apps.accounts.views import RoleRequiredMixin
 from .demo import reset_demo_data
 from .forms import DriverForm, PickupPointForm, ShipmentForm, VehicleForm
 from .models import Driver, PickupPoint, Shipment, Vehicle
+from django.utils.translation import gettext as _
 
 VIEW_ROLES = ['admin', 'warehouse_manager', 'dispatcher', 'receiver']
 EDIT_ROLES = ['admin', 'warehouse_manager', 'dispatcher']
@@ -111,7 +112,7 @@ class ShipmentCreateView(RoleRequiredMixin, FormPageMixin, CreateView):
     def form_valid(self, form):
         form.instance.registered_by = self.request.user
         response = super().form_valid(form)
-        messages.success(self.request, f"{self.object.code} yuki qo'shildi.")
+        messages.success(self.request, _("%(code)s yuki qo'shildi.") % {'code': self.object.code})
         return response
 
 
@@ -128,7 +129,7 @@ class ShipmentUpdateView(RoleRequiredMixin, FormPageMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, f'{self.object.code} yangilandi.')
+        messages.success(self.request, _('%(code)s yangilandi.') % {'code': self.object.code})
         return response
 
 
@@ -141,7 +142,7 @@ class ShipmentDeleteView(RoleRequiredMixin, DeleteView):
     def form_valid(self, form):
         code = self.object.code
         response = super().form_valid(form)
-        messages.success(self.request, f"{code} o'chirildi.")
+        messages.success(self.request, _("%(code)s o'chirildi.") % {'code': code})
         return response
 
 
@@ -156,13 +157,13 @@ class ShipmentStatusView(RoleRequiredMixin, View):
         if target not in dict(Shipment.STATUS_CHOICES):
             target = self.NEXT.get(shipment.status)
         if not target:
-            messages.info(request, f'{shipment.code} holatini o\'zgartirib bo\'lmaydi.')
+            messages.info(request, _('%(code)s holatini o\'zgartirib bo\'lmaydi.') % {'code': shipment.code})
         elif target in ('assigned', 'in_transit') and not shipment.driver_id:
-            messages.error(request, f'{shipment.code}: avval haydovchi biriktiring.')
+            messages.error(request, _('%(code)s: avval haydovchi biriktiring.') % {'code': shipment.code})
         else:
             shipment.status = target
             shipment.save()
-            messages.success(request, f'{shipment.code}: {shipment.get_status_display()}.')
+            messages.success(request, _('%(code)s: %(status)s.') % {'code': shipment.code, 'status': shipment.get_status_display()})
         return redirect(request.POST.get('next') or 'delivery:shipment_list')
 
 
@@ -217,7 +218,7 @@ class DriverDeleteView(RoleRequiredMixin, DeleteView):
 
     def form_valid(self, form):
         if self.object.shipments.filter(status__in=Shipment.OPEN_STATUSES).exists():
-            messages.error(self.request, "Haydovchida faol yuklar bor — avval ularni boshqasiga o'tkazing.")
+            messages.error(self.request, _("Haydovchida faol yuklar bor — avval ularni boshqasiga o'tkazing."))
             return redirect('delivery:driver_list')
         return super().form_valid(form)
 
@@ -296,11 +297,11 @@ class DemoResetView(RoleRequiredMixin, View):
         try:
             result = reset_demo_data(user=request.user)
         except ProtectedError:
-            messages.error(request, "Demo ma'lumotlarni tiklab bo'lmadi: ular boshqa yozuvlarga bog'langan.")
+            messages.error(request, _("Demo ma'lumotlarni tiklab bo'lmadi: ular boshqa yozuvlarga bog'langan."))
         else:
             messages.success(
                 request,
-                f"Demo qayta tiklandi: {result['shipments']} ta yuk, {result['drivers']} ta haydovchi, "
-                f"{result['vehicles']} ta transport.",
+                _("Demo qayta tiklandi: %(shipments)s ta yuk, %(drivers)s ta haydovchi, %(vehicles)s ta transport.")
+                % result,
             )
         return redirect('delivery:shipment_list')

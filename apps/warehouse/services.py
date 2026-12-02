@@ -1,5 +1,6 @@
 import uuid
 import logging
+from django.utils.translation import gettext as _
 from django.db import transaction, DatabaseError, IntegrityError
 from django.utils import timezone
 from django.db.models import Sum, F
@@ -69,8 +70,8 @@ def allocate_stock(order_item, performed_by=None):
             total_available = sum(max(0, b.quantity_on_hand - b.quantity_reserved) for b in batches)
             if total_available < remaining_needed:
                 return False, (
-                    f"Yetarli zaxira yo'q. Kerak: {remaining_needed}, "
-                    f"mavjud: {total_available}"
+                    _("Yetarli zaxira yo'q. Kerak: %(needed)s, mavjud: %(available)s")
+                    % {'needed': remaining_needed, 'available': total_available}
                 )
 
             remaining = remaining_needed
@@ -105,7 +106,7 @@ def allocate_stock(order_item, performed_by=None):
 
     except DatabaseError as e:
         logger.error(f'Stock allocation DB error for order_item {order_item.pk}: {e}')
-        return False, f'Bazaviy xato: {str(e)}'
+        return False, _('Bazaviy xato: %(error)s') % {'error': e}
 
 
 def deallocate_stock(order_item, performed_by=None):
@@ -225,7 +226,7 @@ def receive_inbound_item(inbound_item, received_qty, performed_by=None, idempote
         if StockMovement.objects.filter(idempotency_key=idempotency_key).exists():
             return True, ALREADY_RECEIVED
         logger.exception('Receive inbound item integrity error')
-        return False, "Ma'lumotlar yaxlitligi xatosi"
+        return False, _("Ma'lumotlar yaxlitligi xatosi")
     except DatabaseError as e:
         logger.error(f'Receive inbound item error: {e}')
         return False, str(e)
@@ -244,7 +245,7 @@ def process_pick(stock_allocation, picked_qty, performed_by=None, idempotency_ke
         idempotency_key = str(uuid.uuid4())
 
     if picked_qty <= 0:
-        return False, "Yig'ilgan miqdor 0 dan katta bo'lishi kerak"
+        return False, _("Yig'ilgan miqdor 0 dan katta bo'lishi kerak")
 
     try:
         with transaction.atomic():
@@ -264,8 +265,8 @@ def process_pick(stock_allocation, picked_qty, performed_by=None, idempotency_ke
             remaining_to_pick = allocation.reserved_quantity - allocation.picked_quantity
             if picked_qty > remaining_to_pick:
                 return False, (
-                    f"Yig'ilayotgan miqdor ({picked_qty}) "
-                    f"qolgan rezervatsiyadan ({remaining_to_pick}) oshib ketdi"
+                    _("Yig'ilayotgan miqdor (%(picked)s) qolgan rezervatsiyadan (%(remaining)s) oshib ketdi")
+                    % {'picked': picked_qty, 'remaining': remaining_to_pick}
                 )
 
             InventoryBatch.objects.filter(pk=batch.pk).update(
@@ -302,7 +303,7 @@ def process_pick(stock_allocation, picked_qty, performed_by=None, idempotency_ke
         if StockMovement.objects.filter(idempotency_key=idempotency_key).exists():
             return True, ALREADY_PICKED
         logger.exception('Process pick integrity error')
-        return False, "Ma'lumotlar yaxlitligi xatosi"
+        return False, _("Ma'lumotlar yaxlitligi xatosi")
     except DatabaseError as e:
         logger.error(f'Process pick error: {e}')
         return False, str(e)
@@ -405,7 +406,7 @@ def process_return(return_record, performed_by=None):
         if StockMovement.objects.filter(idempotency_key=f'return-{return_record.pk}').exists():
             return True, ALREADY_PROCESSED
         logger.exception('Process return integrity error')
-        return False, "Ma'lumotlar yaxlitligi xatosi"
+        return False, _("Ma'lumotlar yaxlitligi xatosi")
     except DatabaseError as e:
         logger.error(f'Process return error: {e}')
         return False, str(e)
@@ -424,9 +425,9 @@ def cancel_order(order, performed_by=None):
             locked = OutboundOrder.objects.select_for_update().get(pk=order.pk)
 
             if locked.status == 'cancelled':
-                return True, 'Buyurtma allaqachon bekor qilingan'
+                return True, _('Buyurtma allaqachon bekor qilingan')
             if locked.status in ('shipped', 'completed'):
-                return False, "Jo'natilgan yoki yakunlangan buyurtmani bekor qilib bo'lmaydi"
+                return False, _("Jo'natilgan yoki yakunlangan buyurtmani bekor qilib bo'lmaydi")
 
             for item in locked.items.all():
                 ok, msg = deallocate_stock(item, performed_by=performed_by)

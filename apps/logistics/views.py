@@ -26,6 +26,7 @@ from .forms import (
     InboundShipmentForm, InboundItemForm,
     OutboundOrderForm, OrderItemForm, ReturnRecordForm
 )
+from django.utils.translation import gettext as _
 
 
 # ── Suppliers ──────────────────────────────────────────────────────────────────
@@ -58,7 +59,7 @@ class SupplierCreateView(RoleRequiredMixin, CreateView):
     success_url = reverse_lazy('logistics:supplier_list')
 
     def form_valid(self, form):
-        messages.success(self.request, "Yetkazib beruvchi muvaffaqiyatli yaratildi.")
+        messages.success(self.request, _("Yetkazib beruvchi muvaffaqiyatli yaratildi."))
         return super().form_valid(form)
 
     def get_context_data(self, **kwargs):
@@ -76,7 +77,7 @@ class SupplierUpdateView(RoleRequiredMixin, UpdateView):
     success_url = reverse_lazy('logistics:supplier_list')
 
     def form_valid(self, form):
-        messages.success(self.request, "Yetkazib beruvchi muvaffaqiyatli yangilandi.")
+        messages.success(self.request, _("Yetkazib beruvchi muvaffaqiyatli yangilandi."))
         return super().form_valid(form)
 
     def get_context_data(self, **kwargs):
@@ -128,7 +129,7 @@ class InboundShipmentCreateView(RoleRequiredMixin, CreateView):
         form.instance.created_by = self.request.user
         form.instance.shipment_number = f'SHP-{timezone.now().strftime("%Y%m%d")}-{uuid.uuid4().hex[:6].upper()}'
         form.instance.status = 'draft'
-        messages.success(self.request, "Kirim yetkazmasi muvaffaqiyatli yaratildi.")
+        messages.success(self.request, _("Kirim yetkazmasi muvaffaqiyatli yaratildi."))
         return super().form_valid(form)
 
     def get_success_url(self):
@@ -178,12 +179,12 @@ def inbound_receive_view(request, pk):
         get_object_or_404(InboundItem, pk=item_id, shipment=shipment)
 
         if received_qty is None or received_qty <= 0 or damaged_qty is None or damaged_qty < 0:
-            messages.error(request, "Qabul qilingan miqdor 0 dan katta, shikastlangan esa manfiy bo'lmasligi kerak.")
+            messages.error(request, _("Qabul qilingan miqdor 0 dan katta, shikastlangan esa manfiy bo'lmasligi kerak."))
             return redirect('logistics:inbound_detail', pk=pk)
 
         idempotency_key = f'receive-{item_id}-{_idempotency_token(request)}'
         if StockMovement.objects.filter(idempotency_key=idempotency_key).exists():
-            messages.info(request, "Bu qabul allaqachon bajarilgan.")
+            messages.info(request, _("Bu qabul allaqachon bajarilgan."))
             return redirect('logistics:inbound_detail', pk=pk)
 
         location = None
@@ -209,11 +210,11 @@ def inbound_receive_view(request, pk):
                 transaction.set_rollback(True)
 
         if not success:
-            messages.error(request, f"Xato: {msg}")
+            messages.error(request, _("Xato: %(msg)s") % {'msg': msg})
         elif msg in ALREADY_DONE_MESSAGES:
-            messages.info(request, "Bu qabul allaqachon bajarilgan.")
+            messages.info(request, _("Bu qabul allaqachon bajarilgan."))
         else:
-            messages.success(request, f"{received_qty} dona muvaffaqiyatli qabul qilindi.")
+            messages.success(request, _("%(received_qty)s dona muvaffaqiyatli qabul qilindi.") % {'received_qty': received_qty})
 
     return redirect('logistics:inbound_detail', pk=pk)
 
@@ -246,7 +247,7 @@ def inbound_complete_view(request, pk):
         shipment.status = 'completed'
         shipment.received_at = timezone.now()
         shipment.save(update_fields=['status', 'received_at'])
-        messages.success(request, "Kirim yetkazmasi yakunlandi.")
+        messages.success(request, _("Kirim yetkazmasi yakunlandi."))
     return redirect('logistics:inbound_detail', pk=pk)
 
 
@@ -257,11 +258,11 @@ def inbound_cancel_view(request, pk):
     shipment = get_object_or_404(InboundShipment, pk=pk)
     if request.method == 'POST':
         if shipment.status == 'completed':
-            messages.error(request, "Yakunlangan yetkazmani bekor qilib bo'lmaydi.")
+            messages.error(request, _("Yakunlangan yetkazmani bekor qilib bo'lmaydi."))
         else:
             shipment.status = 'cancelled'
             shipment.save(update_fields=['status'])
-            messages.success(request, "Kirim yetkazmasi bekor qilindi.")
+            messages.success(request, _("Kirim yetkazmasi bekor qilindi."))
     return redirect('logistics:inbound_detail', pk=pk)
 
 
@@ -314,7 +315,7 @@ class OutboundOrderCreateView(RoleRequiredMixin, CreateView):
         form.instance.created_by = self.request.user
         form.instance.order_number = f'ORD-{timezone.now().strftime("%Y%m%d")}-{uuid.uuid4().hex[:8].upper()}'
         form.instance.status = 'created'
-        messages.success(self.request, "Buyurtma muvaffaqiyatli yaratildi.")
+        messages.success(self.request, _("Buyurtma muvaffaqiyatli yaratildi."))
         return super().form_valid(form)
 
     def get_success_url(self):
@@ -361,7 +362,7 @@ def order_allocate_view(request, pk):
             # kutadi va yangilangan holatni ko'radi
             order = OutboundOrder.objects.select_for_update().get(pk=pk)
             if order.status not in ('created', 'needs_stock'):
-                messages.info(request, "Bu buyurtmaga zaxira allaqachon ajratilgan yoki ajratib bo'lmaydi.")
+                messages.info(request, _("Bu buyurtmaga zaxira allaqachon ajratilgan yoki ajratib bo'lmaydi."))
                 return redirect('logistics:order_detail', pk=pk)
             for item in order.items.select_related('product'):
                 success, msg = allocate_stock(item, performed_by=request.user)
@@ -373,7 +374,7 @@ def order_allocate_view(request, pk):
             for e in errors:
                 messages.error(request, e)
         else:
-            messages.success(request, "Zaxira muvaffaqiyatli ajratildi.")
+            messages.success(request, _("Zaxira muvaffaqiyatli ajratildi."))
     return redirect('logistics:order_detail', pk=pk)
 
 
@@ -387,12 +388,12 @@ def order_assign_picker_view(request, pk):
         with transaction.atomic():
             order = OutboundOrder.objects.select_for_update().get(pk=pk)
             if order.status != 'allocated':
-                messages.error(request, "Faqat zaxirasi ajratilgan buyurtmaga yig'uvchi tayinlash mumkin.")
+                messages.error(request, _("Faqat zaxirasi ajratilgan buyurtmaga yig'uvchi tayinlash mumkin."))
                 return redirect('logistics:order_detail', pk=pk)
             order.assigned_picker = picker
             order.status = 'picking'
             order.save(update_fields=['assigned_picker', 'status'])
-        messages.success(request, f"Buyurtma {picker.get_full_name() or picker.username} ga tayinlandi.")
+        messages.success(request, _("Buyurtma %(full_name)s ga tayinlandi.") % {'full_name': picker.get_full_name() or picker.username})
     return redirect('logistics:order_detail', pk=pk)
 
 
@@ -404,7 +405,7 @@ def order_cancel_view(request, pk):
     if request.method == 'POST':
         success, msg = cancel_order(order, performed_by=request.user)
         if success:
-            messages.success(request, "Buyurtma bekor qilindi va zaxira bo'shatildi.")
+            messages.success(request, _("Buyurtma bekor qilindi va zaxira bo'shatildi."))
         else:
             messages.error(request, msg)
     return redirect('logistics:order_detail', pk=pk)
@@ -421,9 +422,9 @@ def pack_order_view(request, pk):
             # Holat qulfdan keyin tekshiriladi — ikki marta bosish ikkita qadoq yaratmaydi
             if order.status != 'picked':
                 if order.status in ('packed', 'shipped', 'completed'):
-                    messages.info(request, "Buyurtma allaqachon qadoqlangan.")
+                    messages.info(request, _("Buyurtma allaqachon qadoqlangan."))
                 else:
-                    messages.error(request, "Faqat yig'ilgan buyurtmani qadoqlash mumkin.")
+                    messages.error(request, _("Faqat yig'ilgan buyurtmani qadoqlash mumkin."))
                 return redirect('logistics:order_detail', pk=pk)
             pkg_number = f'PKG-{uuid.uuid4().hex[:10].upper()}'
             Package.objects.create(
@@ -436,7 +437,7 @@ def pack_order_view(request, pk):
             )
             order.status = 'packed'
             order.save(update_fields=['status'])
-        messages.success(request, f"Qadoq {pkg_number} yaratildi.")
+        messages.success(request, _("Qadoq %(pkg_number)s yaratildi.") % {'pkg_number': pkg_number})
     return redirect('logistics:order_detail', pk=pk)
 
 
@@ -450,14 +451,14 @@ def ship_order_view(request, pk):
             order = OutboundOrder.objects.select_for_update().get(pk=pk)
             if order.status != 'packed':
                 if order.status in ('shipped', 'completed'):
-                    messages.info(request, "Buyurtma allaqachon jo'natilgan.")
+                    messages.info(request, _("Buyurtma allaqachon jo'natilgan."))
                 else:
-                    messages.error(request, "Faqat qadoqlangan buyurtmani jo'natish mumkin.")
+                    messages.error(request, _("Faqat qadoqlangan buyurtmani jo'natish mumkin."))
                 return redirect('logistics:order_detail', pk=pk)
             order.packages.filter(status='packed').update(status='shipped', shipped_at=timezone.now())
             order.status = 'shipped'
             order.save(update_fields=['status'])
-        messages.success(request, "Buyurtma jo'natildi.")
+        messages.success(request, _("Buyurtma jo'natildi."))
     return redirect('logistics:order_detail', pk=pk)
 
 
@@ -515,14 +516,14 @@ def pick_item_view(request, pk):
         )
         picked_qty = _post_int(request, 'picked_qty')
         if picked_qty is None or picked_qty <= 0:
-            messages.error(request, "Yig'ilgan miqdor 0 dan katta bo'lishi kerak.")
+            messages.error(request, _("Yig'ilgan miqdor 0 dan katta bo'lishi kerak."))
             return redirect('logistics:picking_detail', pk=pk)
         idempotency_key = f'pick-{allocation.pk}-{_idempotency_token(request)}'
 
         with transaction.atomic():
             order = OutboundOrder.objects.select_for_update().get(pk=pk)
             if order.status not in ('allocated', 'picking'):
-                messages.error(request, "Buyurtma yig'ish holatida emas.")
+                messages.error(request, _("Buyurtma yig'ish holatida emas."))
                 return redirect('logistics:picking_detail', pk=pk)
             success, msg = process_pick(allocation, picked_qty, request.user, idempotency_key)
             if success and all(item.is_picked for item in order.items.all()):
@@ -532,9 +533,9 @@ def pick_item_view(request, pk):
         if not success:
             messages.error(request, msg)
         elif msg in ALREADY_DONE_MESSAGES:
-            messages.info(request, "Bu yig'ish allaqachon qayd etilgan.")
+            messages.info(request, _("Bu yig'ish allaqachon qayd etilgan."))
         else:
-            messages.success(request, f"{picked_qty} dona muvaffaqiyatli yig'ildi.")
+            messages.success(request, _("%(picked_qty)s dona muvaffaqiyatli yig'ildi.") % {'picked_qty': picked_qty})
     return redirect('logistics:picking_detail', pk=pk)
 
 
@@ -603,7 +604,7 @@ class ReturnRecordCreateView(RoleRequiredMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.received_by = self.request.user
-        messages.success(self.request, "Qaytarish muvaffaqiyatli ro'yxatga olindi.")
+        messages.success(self.request, _("Qaytarish muvaffaqiyatli ro'yxatga olindi."))
         return super().form_valid(form)
 
     def get_context_data(self, **kwargs):
@@ -620,9 +621,9 @@ def return_process_view(request, pk):
     if request.method == 'POST':
         success, msg = process_return(ret, request.user)
         if success and msg in ALREADY_DONE_MESSAGES:
-            messages.info(request, "Bu qaytarish allaqachon qayta ishlangan.")
+            messages.info(request, _("Bu qaytarish allaqachon qayta ishlangan."))
         elif success:
-            messages.success(request, "Qaytarish muvaffaqiyatli qayta ishlandi.")
+            messages.success(request, _("Qaytarish muvaffaqiyatli qayta ishlandi."))
         else:
             messages.error(request, msg)
     return redirect('logistics:return_list')

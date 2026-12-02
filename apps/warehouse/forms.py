@@ -1,6 +1,7 @@
 from django import forms
 from django.core.exceptions import ValidationError
 from .models import Warehouse, StorageLocation, InventoryBatch
+from django.utils.translation import gettext_lazy as _
 
 
 class WarehouseForm(forms.ModelForm):
@@ -21,7 +22,7 @@ class WarehouseForm(forms.ModelForm):
         if self.instance.pk:
             qs = qs.exclude(pk=self.instance.pk)
         if qs.exists():
-            raise ValidationError("Ushbu ombor kodi allaqachon mavjud.")
+            raise ValidationError(_("Ushbu ombor kodi allaqachon mavjud."))
         return code
 
 
@@ -62,7 +63,7 @@ class StorageLocationForm(forms.ModelForm):
             if self.instance.pk:
                 qs = qs.exclude(pk=self.instance.pk)
             if qs.exists():
-                raise ValidationError("Bu omborda ushbu koordinatadagi saqlash joyi allaqachon mavjud.")
+                raise ValidationError(_("Bu omborda ushbu koordinatadagi saqlash joyi allaqachon mavjud."))
 
         # If barcode is empty, auto-generate from coordinates
         if not barcode and warehouse and zone and aisle and rack and shelf and position:
@@ -74,7 +75,7 @@ class StorageLocationForm(forms.ModelForm):
             if self.instance.pk:
                 qs_b = qs_b.exclude(pk=self.instance.pk)
             if qs_b.exists():
-                self.add_error('barcode', "Ushbu shtrix-kodga ega saqlash joyi allaqachon mavjud.")
+                self.add_error('barcode', _("Ushbu shtrix-kodga ega saqlash joyi allaqachon mavjud."))
 
         return cleaned_data
 
@@ -103,10 +104,10 @@ class InventoryBatchForm(forms.ModelForm):
         quantity_reserved = cleaned_data.get('quantity_reserved') or 0
 
         if quantity_on_hand < 0:
-            self.add_error('quantity_on_hand', "Ombordagi miqdor manfiy bo'lishi mumkin emas.")
+            self.add_error('quantity_on_hand', _("Ombordagi miqdor manfiy bo'lishi mumkin emas."))
         if quantity_reserved < 0:
-            self.add_error('quantity_reserved', "Band qilingan miqdor manfiy bo'lishi mumkin emas.")
+            self.add_error('quantity_reserved', _("Band qilingan miqdor manfiy bo'lishi mumkin emas."))
         if quantity_reserved > quantity_on_hand:
-            self.add_error('quantity_reserved', "Band qilingan miqdor mavjud miqdordan ko'p bo'lishi mumkin emas.")
+            self.add_error('quantity_reserved', _("Band qilingan miqdor mavjud miqdordan ko'p bo'lishi mumkin emas."))
 
         return cleaned_data

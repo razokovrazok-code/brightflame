@@ -1,32 +1,33 @@
 {% extends 'base/base.html' %}
-{% block title %}Mahsulotlar — WMS Pro{% endblock %}
-{% block page_title %}Mahsulotlar{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Mahsulotlar" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Mahsulotlar" %}{% endblock %}
 {% block content %}
 <!-- Asboblar paneli -->
 <form method="get" class="flex flex-wrap items-center gap-3 mb-5">
-  <a href="{% url 'catalog:product_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Yangi mahsulot</a>
+  <a href="{% url 'catalog:product_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> {% translate "Yangi mahsulot" %}</a>
   <div class="relative flex-1 min-w-[200px] max-w-xs">
     <i class="ph-bold ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-    <input type="text" name="q" value="{{ q }}" placeholder="SKU, nomi, barcode..." class="form-input !pl-10">
+    <input type="text" name="q" value="{{ q }}" placeholder="{% translate "SKU, nomi, barcode..." %}" class="form-input !pl-10">
   </div>
   <select name="is_active" class="form-select !w-auto min-w-[150px]" onchange="this.form.submit()">
-    <option value="">Barcha holatlar</option>
-    <option value="1" {% if selected_active == '1' %}selected{% endif %}>Faol</option>
-    <option value="0" {% if selected_active == '0' %}selected{% endif %}>Nofaol</option>
+    <option value="">{% translate "Barcha holatlar" %}</option>
+    <option value="1" {% if selected_active == '1' %}selected{% endif %}>{% translate "Faol" %}</option>
+    <option value="0" {% if selected_active == '0' %}selected{% endif %}>{% translate "Nofaol" %}</option>
   </select>
   {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
   {% if q or selected_category or selected_active %}
-  <a href="{% url 'catalog:product_list' %}" class="text-sm text-gray-400 hover:text-red-500"><i class="ph-bold ph-x"></i> Tozalash</a>
+  <a href="{% url 'catalog:product_list' %}" class="text-sm text-gray-400 hover:text-red-500"><i class="ph-bold ph-x"></i> {% translate "Tozalash" %}</a>
   {% endif %}
   {% if can_manage_categories %}
-  <a href="{% url 'catalog:category_list' %}" class="btn-secondary ml-auto"><i class="ph-bold ph-tag"></i> Kategoriyalarni boshqarish</a>
+  <a href="{% url 'catalog:category_list' %}" class="btn-secondary ml-auto"><i class="ph-bold ph-tag"></i> {% translate "Kategoriyalarni boshqarish" %}</a>
   {% endif %}
 </form>
 
 <!-- Kategoriya tablari -->
-<nav class="flex gap-2 overflow-x-auto pb-2 mb-3 -mx-1 px-1" aria-label="Kategoriyalar">
+<nav class="flex gap-2 overflow-x-auto pb-2 mb-3 -mx-1 px-1" aria-label="{% translate "Kategoriyalar" %}">
   <a href="?{{ tab_query }}" class="cat-tab {% if not selected_category %}active{% endif %}">
-    Barchasi <span class="cat-count">{{ category_total }}</span>
+    {% translate "Barchasi" %} <span class="cat-count">{{ category_total }}</span>
   </a>
   {% for t in category_tabs %}
   <a href="?{% if tab_query %}{{ tab_query }}&{% endif %}category={{ t.pk }}" class="cat-tab {% if selected_category == t.pk|stringformat:'s' %}active{% endif %}">
@@ -41,13 +42,13 @@
       <thead class="table-thead">
         <tr>
           <th class="table-head">SKU</th>
-          <th class="table-head">Nomi</th>
-          <th class="table-head">Barcode</th>
-          <th class="table-head">Kategoriya</th>
-          <th class="table-head">Sotuvchi</th>
-          <th class="table-head">Muddat</th>
-          <th class="table-head">Holat</th>
-          <th class="table-head">Amallar</th>
+          <th class="table-head">{% translate "Nomi" %}</th>
+          <th class="table-head">{% translate "Barcode" %}</th>
+          <th class="table-head">{% translate "Kategoriya" %}</th>
+          <th class="table-head">{% translate "Sotuvchi" %}</th>
+          <th class="table-head">{% translate "Muddat" %}</th>
+          <th class="table-head">{% translate "Holat" %}</th>
+          <th class="table-head">{% translate "Amallar" %}</th>
         </tr>
       </thead>
       <tbody>
@@ -61,23 +62,23 @@
           <td class="table-cell text-gray-600">{{ product.category.name }}</td>
           <td class="table-cell text-gray-600">{{ product.seller.seller_name|truncatechars:20 }}</td>
           <td class="table-cell">
-            {% if product.is_perishable %}<span class="badge bg-orange-100 text-orange-700">Muddat</span>{% else %}<span class="badge bg-gray-100 text-gray-500">Yo'q</span>{% endif %}
+            {% if product.is_perishable %}<span class="badge bg-orange-100 text-orange-700">{% translate "Muddat" %}</span>{% else %}<span class="badge bg-gray-100 text-gray-500">{% translate "Yo'q" %}</span>{% endif %}
           </td>
           <td class="table-cell">
-            {% if product.is_active %}<span class="badge bg-green-100 text-green-700">Faol</span>{% else %}<span class="badge bg-red-100 text-red-700">Nofaol</span>{% endif %}
+            {% if product.is_active %}<span class="badge bg-green-100 text-green-700">{% translate "Faol" %}</span>{% else %}<span class="badge bg-red-100 text-red-700">{% translate "Nofaol" %}</span>{% endif %}
           </td>
           <td class="table-cell">
             <div class="flex gap-2">
               <a href="{% url 'catalog:product_detail' product.pk %}" class="text-gray-400 hover:text-blue-600"><i class="ph-bold ph-eye"></i></a>
               <a href="{% url 'catalog:product_update' product.pk %}" class="text-gray-400 hover:text-blue-600"><i class="ph-bold ph-pencil"></i></a>
-              <form method="post" action="{% url 'catalog:product_delete' product.pk %}" onsubmit="return confirm('O\'chirmoqchimisiz?')">
+              <form method="post" action="{% url 'catalog:product_delete' product.pk %}" onsubmit="return confirm('{{ _("O\'chirmoqchimisiz?")|escapejs }}')">
                 {% csrf_token %}<button type="submit" class="text-gray-400 hover:text-red-600"><i class="ph-bold ph-trash"></i></button>
               </form>
             </div>
           </td>
         </tr>
         {% empty %}
-        <tr><td colspan="8" class="py-12 text-center text-gray-400"><i class="ph-bold ph-package text-3xl block mb-2"></i>Mahsulotlar topilmadi</td></tr>
+        <tr><td colspan="8" class="py-12 text-center text-gray-400"><i class="ph-bold ph-package text-3xl block mb-2"></i>{% translate "Mahsulotlar topilmadi" %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

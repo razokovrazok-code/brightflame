@@ -1,31 +1,32 @@
 {% extends 'base/base.html' %}
-{% block title %}Foydalanuvchilar — WMS Pro{% endblock %}
-{% block page_title %}Foydalanuvchilar{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Foydalanuvchilar" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Foydalanuvchilar" %}{% endblock %}
 {% block content %}
 <div class="card">
   <div class="flex items-center justify-between mb-5">
     <form class="flex gap-2" method="get">
-      <input type="text" name="q" value="{{ q }}" placeholder="Qidirish..." class="form-input w-64">
+      <input type="text" name="q" value="{{ q }}" placeholder="{% translate "Qidirish..." %}" class="form-input w-64">
       <select name="role" class="form-select w-48">
-        <option value="">Barcha rollar</option>
+        <option value="">{% translate "Barcha rollar" %}</option>
         {% for val, label in roles %}<option value="{{ val }}" {% if selected_role == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
       </select>
-      <button type="submit" class="btn-primary">Qidirish</button>
-      {% if q or selected_role %}<a href="{% url 'accounts:user_list' %}" class="btn-secondary">Tozalash</a>{% endif %}
+      <button type="submit" class="btn-primary">{% translate "Qidirish" %}</button>
+      {% if q or selected_role %}<a href="{% url 'accounts:user_list' %}" class="btn-secondary">{% translate "Tozalash" %}</a>{% endif %}
     </form>
-    <a href="{% url 'accounts:user_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Yangi foydalanuvchi</a>
+    <a href="{% url 'accounts:user_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> {% translate "Yangi foydalanuvchi" %}</a>
   </div>
   <div class="overflow-x-auto">
     <table class="w-full">
       <thead class="table-thead">
         <tr>
-          <th class="table-head">Username</th>
-          <th class="table-head">To'liq ism</th>
-          <th class="table-head">Email</th>
-          <th class="table-head">Tel.</th>
-          <th class="table-head">Rol</th>
-          <th class="table-head">Holat</th>
-          <th class="table-head">Amallar</th>
+          <th class="table-head">{% translate "Username" %}</th>
+          <th class="table-head">{% translate "To'liq ism" %}</th>
+          <th class="table-head">{% translate "Email" %}</th>
+          <th class="table-head">{% translate "Tel." %}</th>
+          <th class="table-head">{% translate "Rol" %}</th>
+          <th class="table-head">{% translate "Holat" %}</th>
+          <th class="table-head">{% translate "Amallar" %}</th>
         </tr>
       </thead>
       <tbody>
@@ -41,19 +42,19 @@
             </span>
           </td>
           <td class="table-cell">
-            {% if user.is_active %}<span class="badge bg-green-100 text-green-700">Faol</span>{% else %}<span class="badge bg-red-100 text-red-700">Nofaol</span>{% endif %}
+            {% if user.is_active %}<span class="badge bg-green-100 text-green-700">{% translate "Faol" %}</span>{% else %}<span class="badge bg-red-100 text-red-700">{% translate "Nofaol" %}</span>{% endif %}
           </td>
           <td class="table-cell">
             <div class="flex gap-2">
               <a href="{% url 'accounts:user_update' user.pk %}" class="text-blue-600 hover:text-blue-800"><i class="ph-bold ph-pencil"></i></a>
               {% if user != request.user %}
-              <form method="post" action="{% url 'accounts:user_delete' user.pk %}" onsubmit="return confirm('Rostdan ham o\'chirmoqchimisiz?')">{% csrf_token %}<button type="submit" class="text-red-600 hover:text-red-800"><i class="ph-bold ph-trash"></i></button></form>
+              <form method="post" action="{% url 'accounts:user_delete' user.pk %}" onsubmit="return confirm('{{ _("Rostdan ham o\'chirmoqchimisiz?")|escapejs }}')">{% csrf_token %}<button type="submit" class="text-red-600 hover:text-red-800"><i class="ph-bold ph-trash"></i></button></form>
               {% endif %}
             </div>
           </td>
         </tr>
         {% empty %}
-        <tr><td colspan="7" class="py-12 text-center text-gray-400"><i class="ph-bold ph-users text-3xl block mb-2"></i>Foydalanuvchilar topilmadi</td></tr>
+        <tr><td colspan="7" class="py-12 text-center text-gray-400"><i class="ph-bold ph-users text-3xl block mb-2"></i>{% translate "Foydalanuvchilar topilmadi" %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

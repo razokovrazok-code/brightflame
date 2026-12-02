@@ -1,6 +1,7 @@
 from django import forms
 
 from .models import Driver, PickupPoint, Shipment, Vehicle
+from django.utils.translation import gettext_lazy as _
 
 DT_FORMAT = '%Y-%m-%dT%H:%M'
 
@@ -37,9 +38,9 @@ class ShipmentForm(forms.ModelForm):
         data = super().clean()
         pickup, deadline = data.get('pickup_at'), data.get('deadline')
         if pickup and deadline and deadline < pickup:
-            self.add_error('deadline', "Muddat olib ketish vaqtidan oldin bo'lishi mumkin emas.")
+            self.add_error('deadline', _("Muddat olib ketish vaqtidan oldin bo'lishi mumkin emas."))
         if data.get('status') in ('assigned', 'in_transit') and not data.get('driver'):
-            self.add_error('driver', 'Bu holat uchun haydovchi biriktirilishi kerak.')
+            self.add_error('driver', _('Bu holat uchun haydovchi biriktirilishi kerak.'))
         return data
 
 

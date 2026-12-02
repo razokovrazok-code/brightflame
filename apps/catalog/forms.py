@@ -2,6 +2,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 from .models import Category, Product
 from apps.accounts.models import SellerProfile
+from django.utils.translation import gettext_lazy as _
 
 
 class CategoryForm(forms.ModelForm):
@@ -20,7 +21,7 @@ class CategoryForm(forms.ModelForm):
         if self.instance.pk:
             qs = qs.exclude(pk=self.instance.pk)
         if qs.exists():
-            raise ValidationError("Ushbu kategoriya kodi allaqachon mavjud.")
+            raise ValidationError(_("Ushbu kategoriya kodi allaqachon mavjud."))
         return code
 
 
@@ -82,13 +83,13 @@ class ProductForm(forms.ModelForm):
             if self.instance.pk:
                 qs = qs.exclude(pk=self.instance.pk)
             if qs.exists():
-                self.add_error('sku', "Ushbu SKU (artikul) mazkur sotuvchida allaqachon mavjud.")
+                self.add_error('sku', _("Ushbu SKU (artikul) mazkur sotuvchida allaqachon mavjud."))
 
         if seller and barcode:
             qs = Product.objects.filter(seller=seller, barcode__iexact=barcode)
             if self.instance.pk:
                 qs = qs.exclude(pk=self.instance.pk)
             if qs.exists():
-                self.add_error('barcode', "Ushbu shtrix-kod mazkur sotuvchida allaqachon mavjud.")
+                self.add_error('barcode', _("Ushbu shtrix-kod mazkur sotuvchida allaqachon mavjud."))
 
         return cleaned_data

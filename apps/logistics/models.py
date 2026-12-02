@@ -3,20 +3,21 @@ from django.db import models
 from apps.catalog.models import Product
 from apps.accounts.models import User, SellerProfile
 from apps.warehouse.models import Warehouse, StorageLocation
+from django.utils.translation import gettext_lazy as _
 
 
 class Supplier(models.Model):
-    name = models.CharField(max_length=200, verbose_name='Nomi')
-    tax_number = models.CharField(max_length=50, blank=True, verbose_name='INN/STIR')
-    contact_person = models.CharField(max_length=100, blank=True, verbose_name='Aloqa shaxsi')
-    phone = models.CharField(max_length=20, blank=True, verbose_name='Telefon')
-    address = models.TextField(blank=True, verbose_name='Manzil')
+    name = models.CharField(max_length=200, verbose_name=_('Nomi'))
+    tax_number = models.CharField(max_length=50, blank=True, verbose_name=_('INN/STIR'))
+    contact_person = models.CharField(max_length=100, blank=True, verbose_name=_('Aloqa shaxsi'))
+    phone = models.CharField(max_length=20, blank=True, verbose_name=_('Telefon'))
+    address = models.TextField(blank=True, verbose_name=_('Manzil'))
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        verbose_name = 'Yetkazib beruvchi'
-        verbose_name_plural = 'Yetkazib beruvchilar'
+        verbose_name = _('Yetkazib beruvchi')
+        verbose_name_plural = _('Yetkazib beruvchilar')
         ordering = ['name']
 
     def __str__(self):
@@ -25,54 +26,54 @@ class Supplier(models.Model):
 
 class InboundShipment(models.Model):
     STATUS_CHOICES = [
-        ('draft', 'Qoralama'),
-        ('expected', 'Kutilmoqda'),
-        ('arrived', 'Yetib keldi'),
-        ('receiving', 'Qabul qilinmoqda'),
-        ('received', 'Qabul qilindi'),
-        ('putaway', 'Joylashtirilyapti'),
-        ('completed', 'Yakunlandi'),
-        ('cancelled', 'Bekor qilindi'),
+        ('draft', _('Qoralama')),
+        ('expected', _('Kutilmoqda')),
+        ('arrived', _('Yetib keldi')),
+        ('receiving', _('Qabul qilinmoqda')),
+        ('received', _('Qabul qilindi')),
+        ('putaway', _('Joylashtirilyapti')),
+        ('completed', _('Yakunlandi')),
+        ('cancelled', _('Bekor qilindi')),
     ]
 
-    shipment_number = models.CharField(max_length=100, unique=True, verbose_name='Yetkazma raqami')
+    shipment_number = models.CharField(max_length=100, unique=True, verbose_name=_('Yetkazma raqami'))
     supplier = models.ForeignKey(
         Supplier, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='shipments', verbose_name='Yetkazib beruvchi'
+        related_name='shipments', verbose_name=_('Yetkazib beruvchi')
     )
     seller = models.ForeignKey(
         SellerProfile, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='inbound_shipments', verbose_name='Sotuvchi'
+        related_name='inbound_shipments', verbose_name=_('Sotuvchi')
     )
     warehouse = models.ForeignKey(
         Warehouse, on_delete=models.PROTECT,
-        related_name='inbound_shipments', verbose_name='Ombor'
+        related_name='inbound_shipments', verbose_name=_('Ombor')
     )
     receiver = models.ForeignKey(
         User, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='received_shipments', verbose_name='Qabul qiluvchi'
+        related_name='received_shipments', verbose_name=_('Qabul qiluvchi')
     )
     status = models.CharField(
-        max_length=20, choices=STATUS_CHOICES, default='draft', verbose_name='Holati'
+        max_length=20, choices=STATUS_CHOICES, default='draft', verbose_name=_('Holati')
     )
-    expected_arrival = models.DateTimeField(null=True, blank=True, verbose_name='Kutilayotgan vaqt')
-    arrived_at = models.DateTimeField(null=True, blank=True, verbose_name='Yetib kelgan vaqt')
-    received_at = models.DateTimeField(null=True, blank=True, verbose_name='Qabul qilingan vaqt')
-    notes = models.TextField(blank=True, verbose_name='Izohlar')
+    expected_arrival = models.DateTimeField(null=True, blank=True, verbose_name=_('Kutilayotgan vaqt'))
+    arrived_at = models.DateTimeField(null=True, blank=True, verbose_name=_('Yetib kelgan vaqt'))
+    received_at = models.DateTimeField(null=True, blank=True, verbose_name=_('Qabul qilingan vaqt'))
+    notes = models.TextField(blank=True, verbose_name=_('Izohlar'))
     created_by = models.ForeignKey(
         User, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='created_shipments', verbose_name='Yaratuvchi'
+        related_name='created_shipments', verbose_name=_('Yaratuvchi')
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = 'Kirim yetkazmasi'
-        verbose_name_plural = 'Kirim yetkazmalari'
+        verbose_name = _('Kirim yetkazmasi')
+        verbose_name_plural = _('Kirim yetkazmalari')
         ordering = ['-created_at']
         indexes = [
             models.Index(fields=['status']),
@@ -92,26 +93,26 @@ class InboundShipment(models.Model):
 class InboundItem(models.Model):
     shipment = models.ForeignKey(
         InboundShipment, on_delete=models.CASCADE,
-        related_name='items', verbose_name='Yetkazma'
+        related_name='items', verbose_name=_('Yetkazma')
     )
     product = models.ForeignKey(
         Product, on_delete=models.PROTECT,
-        related_name='inbound_items', verbose_name='Mahsulot'
+        related_name='inbound_items', verbose_name=_('Mahsulot')
     )
-    expected_quantity = models.PositiveIntegerField(verbose_name='Kutilgan miqdor')
-    received_quantity = models.PositiveIntegerField(default=0, verbose_name='Qabul qilingan miqdor')
-    damaged_quantity = models.PositiveIntegerField(default=0, verbose_name='Shikastlangan miqdor')
-    batch_number = models.CharField(max_length=100, blank=True, verbose_name='Partiya raqami')
-    expiry_date = models.DateField(null=True, blank=True, verbose_name='Yaroqlilik muddati')
+    expected_quantity = models.PositiveIntegerField(verbose_name=_('Kutilgan miqdor'))
+    received_quantity = models.PositiveIntegerField(default=0, verbose_name=_('Qabul qilingan miqdor'))
+    damaged_quantity = models.PositiveIntegerField(default=0, verbose_name=_('Shikastlangan miqdor'))
+    batch_number = models.CharField(max_length=100, blank=True, verbose_name=_('Partiya raqami'))
+    expiry_date = models.DateField(null=True, blank=True, verbose_name=_('Yaroqlilik muddati'))
     target_location = models.ForeignKey(
         StorageLocation, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='inbound_items', verbose_name='Maqsad joyi'
+        related_name='inbound_items', verbose_name=_('Maqsad joyi')
     )
 
     class Meta:
-        verbose_name = 'Kirim elementi'
-        verbose_name_plural = 'Kirim elementlari'
+        verbose_name = _('Kirim elementi')
+        verbose_name_plural = _('Kirim elementlari')
         constraints = [
             models.CheckConstraint(
                 check=models.Q(received_quantity__gte=0),
@@ -133,63 +134,63 @@ class InboundItem(models.Model):
 
 class OutboundOrder(models.Model):
     STATUS_CHOICES = [
-        ('created', 'Yaratildi'),
-        ('allocated', 'Ajratildi'),
-        ('picking', "Yig'ilmoqda"),
-        ('picked', "Yig'ildi"),
-        ('packed', 'Qadoqlandi'),
-        ('shipped', "Jo'natildi"),
-        ('completed', 'Yakunlandi'),
-        ('needs_stock', 'Zaxira kerak'),
-        ('cancelled', 'Bekor qilindi'),
+        ('created', _('Yaratildi')),
+        ('allocated', _('Ajratildi')),
+        ('picking', _("Yig'ilmoqda")),
+        ('picked', _("Yig'ildi")),
+        ('packed', _('Qadoqlandi')),
+        ('shipped', _("Jo'natildi")),
+        ('completed', _('Yakunlandi')),
+        ('needs_stock', _('Zaxira kerak')),
+        ('cancelled', _('Bekor qilindi')),
     ]
     PRIORITY_CHOICES = [
-        ('low', 'Past'),
-        ('normal', 'Oddiy'),
-        ('high', 'Yuqori'),
-        ('urgent', 'Shoshilinch'),
+        ('low', _('Past')),
+        ('normal', _('Oddiy')),
+        ('high', _('Yuqori')),
+        ('urgent', _('Shoshilinch')),
     ]
     SALES_MODEL_CHOICES = [
-        ('FBW', 'FBW'),
-        ('FBS', 'FBS'),
+        ('FBW', _('FBW')),
+        ('FBS', _('FBS')),
     ]
 
-    order_number = models.CharField(max_length=100, unique=True, verbose_name='Buyurtma raqami')
+    order_number = models.CharField(max_length=100, unique=True, verbose_name=_('Buyurtma raqami'))
     sales_model = models.CharField(
-        max_length=10, choices=SALES_MODEL_CHOICES, default='FBW', verbose_name='Savdo modeli'
+        max_length=10, choices=SALES_MODEL_CHOICES, default='FBW', verbose_name=_('Savdo modeli')
     )
     seller = models.ForeignKey(
         SellerProfile, on_delete=models.PROTECT,
-        related_name='orders', verbose_name='Sotuvchi'
+        related_name='orders', verbose_name=_('Sotuvchi')
     )
     warehouse = models.ForeignKey(
         Warehouse, on_delete=models.PROTECT,
-        related_name='orders', verbose_name='Ombor'
+        related_name='orders', verbose_name=_('Ombor')
     )
     assigned_picker = models.ForeignKey(
         User, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='assigned_orders', verbose_name='Tayinlangan yig\'uvchi'
+        related_name='assigned_orders', verbose_name=_('Tayinlangan yig\'uvchi')
     )
     status = models.CharField(
-        max_length=20, choices=STATUS_CHOICES, default='created', verbose_name='Holati'
+        max_length=20, choices=STATUS_CHOICES, default='created', verbose_name=_('Holati')
     )
     priority = models.CharField(
-        max_length=10, choices=PRIORITY_CHOICES, default='normal', verbose_name='Ustuvorlik'
+        max_length=10, choices=PRIORITY_CHOICES, default='normal', verbose_name=_('Ustuvorlik')
     )
-    destination = models.CharField(max_length=500, verbose_name='Manzil')
+    destination = models.CharField(max_length=500, verbose_name=_('Manzil'))
     created_by = models.ForeignKey(
         User, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='created_orders', verbose_name='Yaratuvchi'
+        related_name='created_orders', verbose_name=_('Yaratuvchi')
     )
     created_at = models.DateTimeField(auto_now_add=True)
-    deadline = models.DateTimeField(null=True, blank=True, verbose_name='Muddat')
+    deadline = models.DateTimeField(null=True, blank=True, verbose_name=_('Muddat'))
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = 'Chiqim buyurtmasi'
-        verbose_name_plural = 'Chiqim buyurtmalari'
+        verbose_name = _('Chiqim buyurtmasi')
+        verbose_name_plural = _('Chiqim buyurtmalari')
         ordering = ['-created_at']
         indexes = [
             models.Index(fields=['status']),
@@ -215,19 +216,19 @@ class OutboundOrder(models.Model):
 class OrderItem(models.Model):
     order = models.ForeignKey(
         OutboundOrder, on_delete=models.CASCADE,
-        related_name='items', verbose_name='Buyurtma'
+        related_name='items', verbose_name=_('Buyurtma')
     )
     product = models.ForeignKey(
         Product, on_delete=models.PROTECT,
-        related_name='order_items', verbose_name='Mahsulot'
+        related_name='order_items', verbose_name=_('Mahsulot')
     )
-    requested_quantity = models.PositiveIntegerField(verbose_name='So\'ralgan miqdor')
-    picked_quantity = models.PositiveIntegerField(default=0, verbose_name='Yig\'ilgan miqdor')
-    is_picked = models.BooleanField(default=False, verbose_name="Yig'ildi")
+    requested_quantity = models.PositiveIntegerField(verbose_name=_('So\'ralgan miqdor'))
+    picked_quantity = models.PositiveIntegerField(default=0, verbose_name=_('Yig\'ilgan miqdor'))
+    is_picked = models.BooleanField(default=False, verbose_name=_("Yig'ildi"))
 
     class Meta:
-        verbose_name = 'Buyurtma elementi'
-        verbose_name_plural = 'Buyurtma elementlari'
+        verbose_name = _('Buyurtma elementi')
+        verbose_name_plural = _('Buyurtma elementlari')
         constraints = [
             models.CheckConstraint(
                 check=models.Q(requested_quantity__gt=0),
@@ -251,18 +252,18 @@ class OrderItem(models.Model):
 class StockAllocation(models.Model):
     order_item = models.ForeignKey(
         OrderItem, on_delete=models.CASCADE,
-        related_name='allocations', verbose_name='Buyurtma elementi'
+        related_name='allocations', verbose_name=_('Buyurtma elementi')
     )
     inventory_batch = models.ForeignKey(
         'warehouse.InventoryBatch', on_delete=models.PROTECT,
-        related_name='allocations', verbose_name='Inventar partiyasi'
+        related_name='allocations', verbose_name=_('Inventar partiyasi')
     )
-    reserved_quantity = models.PositiveIntegerField(verbose_name='Band miqdor')
-    picked_quantity = models.PositiveIntegerField(default=0, verbose_name="Yig'ilgan miqdor")
+    reserved_quantity = models.PositiveIntegerField(verbose_name=_('Band miqdor'))
+    picked_quantity = models.PositiveIntegerField(default=0, verbose_name=_("Yig'ilgan miqdor"))
 
     class Meta:
-        verbose_name = 'Zaxira ajratma'
-        verbose_name_plural = 'Zaxira ajratmalar'
+        verbose_name = _('Zaxira ajratma')
+        verbose_name_plural = _('Zaxira ajratmalar')
         unique_together = [['order_item', 'inventory_batch']]
 
     def __str__(self):
@@ -275,28 +276,28 @@ class StockAllocation(models.Model):
 
 class Package(models.Model):
     STATUS_CHOICES = [
-        ('pending', 'Kutilmoqda'),
-        ('packed', 'Qadoqlandi'),
-        ('shipped', "Jo'natildi"),
+        ('pending', _('Kutilmoqda')),
+        ('packed', _('Qadoqlandi')),
+        ('shipped', _("Jo'natildi")),
     ]
 
-    package_number = models.CharField(max_length=100, unique=True, verbose_name='Qadoq raqami')
+    package_number = models.CharField(max_length=100, unique=True, verbose_name=_('Qadoq raqami'))
     order = models.ForeignKey(
         OutboundOrder, on_delete=models.CASCADE,
-        related_name='packages', verbose_name='Buyurtma'
+        related_name='packages', verbose_name=_('Buyurtma')
     )
-    barcode = models.CharField(max_length=100, verbose_name='Shtrix-kod')
+    barcode = models.CharField(max_length=100, verbose_name=_('Shtrix-kod'))
     status = models.CharField(
-        max_length=20, choices=STATUS_CHOICES, default='pending', verbose_name='Holati'
+        max_length=20, choices=STATUS_CHOICES, default='pending', verbose_name=_('Holati')
     )
-    packed_at = models.DateTimeField(null=True, blank=True, verbose_name='Qadoqlangan vaqt')
-    shipped_at = models.DateTimeField(null=True, blank=True, verbose_name="Jo'natilgan vaqt")
-    destination = models.CharField(max_length=500, verbose_name='Manzil')
-    notes = models.TextField(blank=True, verbose_name='Izohlar')
+    packed_at = models.DateTimeField(null=True, blank=True, verbose_name=_('Qadoqlangan vaqt'))
+    shipped_at = models.DateTimeField(null=True, blank=True, verbose_name=_("Jo'natilgan vaqt"))
+    destination = models.CharField(max_length=500, verbose_name=_('Manzil'))
+    notes = models.TextField(blank=True, verbose_name=_('Izohlar'))
 
     class Meta:
-        verbose_name = 'Qadoq'
-        verbose_name_plural = 'Qadoqlar'
+        verbose_name = _('Qadoq')
+        verbose_name_plural = _('Qadoqlar')
         ordering = ['-packed_at']
 
     def __str__(self):
@@ -305,49 +306,49 @@ class Package(models.Model):
 
 class ReturnRecord(models.Model):
     CONDITION_CHOICES = [
-        ('sellable', 'Sotishga yaroqli'),
-        ('damaged', 'Shikastlangan'),
-        ('quarantine', 'Karantin'),
+        ('sellable', _('Sotishga yaroqli')),
+        ('damaged', _('Shikastlangan')),
+        ('quarantine', _('Karantin')),
     ]
     DISPOSITION_CHOICES = [
-        ('restock', 'Zaxiraga qaytarish'),
-        ('dispose', 'Utilizatsiya'),
-        ('quarantine', 'Karantinga'),
+        ('restock', _('Zaxiraga qaytarish')),
+        ('dispose', _('Utilizatsiya')),
+        ('quarantine', _('Karantinga')),
     ]
 
     original_order = models.ForeignKey(
         OutboundOrder, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='returns', verbose_name='Asl buyurtma'
+        related_name='returns', verbose_name=_('Asl buyurtma')
     )
     product = models.ForeignKey(
         Product, on_delete=models.PROTECT,
-        related_name='returns', verbose_name='Mahsulot'
+        related_name='returns', verbose_name=_('Mahsulot')
     )
-    quantity = models.PositiveIntegerField(verbose_name='Miqdor')
-    reason = models.CharField(max_length=500, verbose_name='Sabab')
+    quantity = models.PositiveIntegerField(verbose_name=_('Miqdor'))
+    reason = models.CharField(max_length=500, verbose_name=_('Sabab'))
     condition = models.CharField(
-        max_length=20, choices=CONDITION_CHOICES, verbose_name='Holati'
+        max_length=20, choices=CONDITION_CHOICES, verbose_name=_('Holati')
     )
     disposition = models.CharField(
-        max_length=20, choices=DISPOSITION_CHOICES, default='restock', verbose_name='Chora'
+        max_length=20, choices=DISPOSITION_CHOICES, default='restock', verbose_name=_('Chora')
     )
     received_by = models.ForeignKey(
         User, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='received_returns', verbose_name='Qabul qiluvchi'
+        related_name='received_returns', verbose_name=_('Qabul qiluvchi')
     )
     created_at = models.DateTimeField(auto_now_add=True)
-    processed = models.BooleanField(default=False, verbose_name='Qayta ishlandi')
+    processed = models.BooleanField(default=False, verbose_name=_('Qayta ishlandi'))
     idempotency_key = models.CharField(
         max_length=100, unique=True,
         default=uuid.uuid4,
-        verbose_name='Idempotentlik kaliti'
+        verbose_name=_('Idempotentlik kaliti')
     )
 
     class Meta:
-        verbose_name = 'Qaytarish'
-        verbose_name_plural = 'Qaytarishlar'
+        verbose_name = _('Qaytarish')
+        verbose_name_plural = _('Qaytarishlar')
         ordering = ['-created_at']
 
     def __str__(self):

@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 RUN mkdir -p /app/staticfiles /app/media \
-    && SECRET_KEY=collectstatic-build-only python manage.py collectstatic --noinput
+    && SECRET_KEY=collectstatic-build-only python manage.py compile_translations     && SECRET_KEY=collectstatic-build-only python manage.py collectstatic --noinput
 
 EXPOSE 8000
 

@@ -12,6 +12,7 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView
 from apps.accounts.views import RoleRequiredMixin
 from .models import Warehouse, StorageLocation, InventoryBatch, StockMovement
 from .forms import WarehouseForm, StorageLocationForm
+from django.utils.translation import gettext as _
 
 
 class WarehouseListView(RoleRequiredMixin, ListView):
@@ -56,7 +57,7 @@ class WarehouseCreateView(RoleRequiredMixin, CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, f"Ombor '{self.object.name}' muvaffaqiyatli yaratildi.")
+        messages.success(self.request, _("Ombor '%(name)s' muvaffaqiyatli yaratildi.") % {'name': self.object.name})
         return response
 
 
@@ -69,7 +70,7 @@ class WarehouseUpdateView(RoleRequiredMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, f"Ombor '{self.object.name}' muvaffaqiyatli yangilandi.")
+        messages.success(self.request, _("Ombor '%(name)s' muvaffaqiyatli yangilandi.") % {'name': self.object.name})
         return response
 
 
@@ -157,7 +158,7 @@ class StorageLocationCreateView(RoleRequiredMixin, CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, f"Saqlash joyi '{self.object.barcode}' muvaffaqiyatli yaratildi.")
+        messages.success(self.request, _("Saqlash joyi '%(barcode)s' muvaffaqiyatli yaratildi.") % {'barcode': self.object.barcode})
         return response
 
 
@@ -170,7 +171,7 @@ class StorageLocationUpdateView(RoleRequiredMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, f"Saqlash joyi '{self.object.barcode}' muvaffaqiyatli yangilandi.")
+        messages.success(self.request, _("Saqlash joyi '%(barcode)s' muvaffaqiyatli yangilandi.") % {'barcode': self.object.barcode})
         return response
 
 

@@ -1,12 +1,13 @@
-﻿{% extends 'base/base.html' %}
-{% block title %}Profil — WMS Pro{% endblock %}
-{% block page_title %}Mening profilim{% endblock %}
+{% extends 'base/base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Profil" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Mening profilim" %}{% endblock %}
 {% block content %}
 <div class="max-w-xl">
   <div class="card">
     <form method="post">
       {% csrf_token %}
-      <h3 class="font-semibold text-gray-700 mb-4">Asosiy ma'lumotlar</h3>
+      <h3 class="font-semibold text-gray-700 mb-4">{% translate "Asosiy ma'lumotlar" %}</h3>
       <div class="grid grid-cols-2 gap-4">
         {% for field in user_form %}
         <div {% if forloop.last %}class="col-span-2"{% endif %}>
@@ -17,7 +18,7 @@
         {% endfor %}
       </div>
       <div class="flex gap-3 mt-6 pt-5 border-t border-gray-100">
-        <button type="submit" class="btn-primary"><i class="ph-bold ph-floppy-disk"></i> Saqlash</button>
+        <button type="submit" class="btn-primary"><i class="ph-bold ph-floppy-disk"></i> {% translate "Saqlash" %}</button>
       </div>
     </form>
   </div>

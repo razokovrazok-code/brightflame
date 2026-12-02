@@ -1,4 +1,5 @@
+{% load i18n %}
 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-  <a href="{% url 'logistics:reports' %}" class="btn-secondary">← Hisobotlar</a>
-  <a href="?export=csv" class="btn-secondary"><i class="ph-bold ph-download-simple"></i> CSV yuklab olish</a>
+  <a href="{% url 'logistics:reports' %}" class="btn-secondary">{% translate "← Hisobotlar" %}</a>
+  <a href="?export=csv" class="btn-secondary"><i class="ph-bold ph-download-simple"></i> {% translate "CSV yuklab olish" %}</a>
 </div>

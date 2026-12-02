@@ -1,15 +1,16 @@
 {% extends 'base/base.html' %}
-{% block title %}Omborlar — WMS Pro{% endblock %}
-{% block page_title %}Omborlar{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Omborlar" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Omborlar" %}{% endblock %}
 {% block content %}
 {% include 'warehouse/_tabs.html' %}
 <div class="card">
   <div class="flex items-center justify-between mb-5">
     <form class="flex gap-2" method="get">
-      <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Qidirish..." class="form-input w-64">
-      <button type="submit" class="btn-primary">Qidirish</button>
+      <input type="text" name="q" value="{{ request.GET.q }}" placeholder="{% translate "Qidirish..." %}" class="form-input w-64">
+      <button type="submit" class="btn-primary">{% translate "Qidirish" %}</button>
     </form>
-    <a href="{% url 'warehouse:warehouse_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Yangi ombor</a>
+    <a href="{% url 'warehouse:warehouse_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> {% translate "Yangi ombor" %}</a>
   </div>
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     {% for wh in warehouses %}
@@ -26,13 +27,13 @@
       <p class="text-xs text-gray-500 mt-1 font-mono">{{ wh.code }}</p>
       <p class="text-xs text-gray-400 mt-2">{{ wh.address|truncatechars:50 }}</p>
       <div class="mt-3 flex items-center justify-between">
-        {% if wh.is_active %}<span class="badge bg-green-100 text-green-700">Faol</span>{% else %}<span class="badge bg-red-100 text-red-700">Nofaol</span>{% endif %}
-        <span class="text-xs text-gray-400">{{ wh.locations.count }} joy</span>
+        {% if wh.is_active %}<span class="badge bg-green-100 text-green-700">{% translate "Faol" %}</span>{% else %}<span class="badge bg-red-100 text-red-700">{% translate "Nofaol" %}</span>{% endif %}
+        <span class="text-xs text-gray-400">{{ wh.locations.count }} {% translate "joy" %}</span>
       </div>
     </a>
     {% empty %}
     <div class="col-span-3 py-12 text-center text-gray-400">
-      <i class="ph-bold ph-buildings text-4xl block mb-2"></i>Omborlar topilmadi
+      <i class="ph-bold ph-buildings text-4xl block mb-2"></i>{% translate "Omborlar topilmadi" %}
     </div>
     {% endfor %}
   </div>

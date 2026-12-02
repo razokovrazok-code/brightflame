@@ -1,24 +1,25 @@
 {% extends 'base/base.html' %}
-{% block title %}Kategoriyalar — WMS Pro{% endblock %}
-{% block page_title %}Kategoriyalar{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Kategoriyalar" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Kategoriyalar" %}{% endblock %}
 {% block content %}
-<a href="{% url 'catalog:product_list' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-indigo-600 mb-4"><i class="ph-bold ph-arrow-left"></i> Mahsulotlarga qaytish</a>
+<a href="{% url 'catalog:product_list' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-indigo-600 mb-4"><i class="ph-bold ph-arrow-left"></i> {% translate "Mahsulotlarga qaytish" %}</a>
 <div class="card">
   <div class="flex items-center justify-between mb-5">
     <form class="flex gap-2" method="get">
-      <input type="text" name="q" value="{{ q }}" placeholder="Qidirish..." class="form-input w-64">
-      <button type="submit" class="btn-primary">Qidirish</button>
+      <input type="text" name="q" value="{{ q }}" placeholder="{% translate "Qidirish..." %}" class="form-input w-64">
+      <button type="submit" class="btn-primary">{% translate "Qidirish" %}</button>
     </form>
-    <a href="{% url 'catalog:category_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Yangi kategoriya</a>
+    <a href="{% url 'catalog:category_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> {% translate "Yangi kategoriya" %}</a>
   </div>
   <table class="w-full">
     <thead class="table-thead">
       <tr>
-        <th class="table-head">Nomi</th>
-        <th class="table-head">Kodi</th>
-        <th class="table-head">Tavsif</th>
-        <th class="table-head">Yaratildi</th>
-        <th class="table-head">Amallar</th>
+        <th class="table-head">{% translate "Nomi" %}</th>
+        <th class="table-head">{% translate "Kodi" %}</th>
+        <th class="table-head">{% translate "Tavsif" %}</th>
+        <th class="table-head">{% translate "Yaratildi" %}</th>
+        <th class="table-head">{% translate "Amallar" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -31,12 +32,12 @@
         <td class="table-cell">
           <div class="flex gap-2">
             <a href="{% url 'catalog:category_update' cat.pk %}" class="text-blue-600 hover:text-blue-800"><i class="ph-bold ph-pencil"></i></a>
-            <form method="post" action="{% url 'catalog:category_delete' cat.pk %}" onsubmit="return confirm('O\'chirmoqchimisiz?')">{% csrf_token %}<button type="submit" class="text-red-600 hover:text-red-800"><i class="ph-bold ph-trash"></i></button></form>
+            <form method="post" action="{% url 'catalog:category_delete' cat.pk %}" onsubmit="return confirm('{{ _("O\'chirmoqchimisiz?")|escapejs }}')">{% csrf_token %}<button type="submit" class="text-red-600 hover:text-red-800"><i class="ph-bold ph-trash"></i></button></form>
           </div>
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="5" class="py-10 text-center text-gray-400">Kategoriyalar topilmadi</td></tr>
+      <tr><td colspan="5" class="py-10 text-center text-gray-400">{% translate "Kategoriyalar topilmadi" %}</td></tr>
       {% endfor %}
     </tbody>
   </table>

@@ -1,18 +1,19 @@
 {% extends 'base/base.html' %}
-{% block title %}Zaxira harakatlari — WMS Pro{% endblock %}
-{% block page_title %}Zaxira harakatlari{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Zaxira harakatlari" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Zaxira harakatlari" %}{% endblock %}
 {% block content %}
 {% include 'warehouse/_tabs.html' %}
 <div class="card">
   <div class="flex items-center justify-between mb-5">
     <form class="flex gap-2" method="get">
-      <select name="type" class="form-select w-36"><option value="">Barcha turlar</option>{% for val, label in type_choices %}<option value="{{ val }}" {% if selected_type == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
-      <button type="submit" class="btn-primary">Filtr</button>
+      <select name="type" class="form-select w-36"><option value="">{% translate "Barcha turlar" %}</option>{% for val, label in type_choices %}<option value="{{ val }}" {% if selected_type == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <button type="submit" class="btn-primary">{% translate "Filtr" %}</button>
     </form>
   </div>
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="table-thead"><tr><th class="table-head">Vaqt</th><th class="table-head">Tur</th><th class="table-head">Mahsulot</th><th class="table-head">Miqdor</th><th class="table-head">Havola</th><th class="table-head">Bajaruvchi</th></tr></thead>
+      <thead class="table-thead"><tr><th class="table-head">{% translate "Vaqt" %}</th><th class="table-head">{% translate "Tur" %}</th><th class="table-head">{% translate "Mahsulot" %}</th><th class="table-head">{% translate "Miqdor" %}</th><th class="table-head">{% translate "Havola" %}</th><th class="table-head">{% translate "Bajaruvchi" %}</th></tr></thead>
       <tbody>
         {% for m in movements %}
         <tr>
@@ -24,7 +25,7 @@
           <td class="table-cell text-xs text-gray-500">{{ m.performed_by.username|default:"—" }}</td>
         </tr>
         {% empty %}
-        <tr><td colspan="6" class="py-12 text-center text-gray-400">Harakatlar topilmadi</td></tr>
+        <tr><td colspan="6" class="py-12 text-center text-gray-400">{% translate "Harakatlar topilmadi" %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

@@ -1,17 +1,18 @@
 {% extends 'base/base.html' %}
-{% block title %}Jo'natmalar — WMS Pro{% endblock %}
-{% block page_title %}Jo'natmalar (qadoqlar){% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Jo'natmalar" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Jo'natmalar (qadoqlar)" %}{% endblock %}
 {% block content %}
 <div class="card">
   <form class="flex flex-wrap gap-2 mb-5" method="get">
-    <input type="text" name="q" value="{{ q }}" placeholder="Qadoq yoki buyurtma raqami..." class="form-input w-64">
-    <select name="status" class="form-select w-40"><option value="">Barcha holatlar</option>{% for val, label in status_choices %}<option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
-    <button type="submit" class="btn-primary">Qidirish</button>
-    {% if q or selected_status %}<a href="{% url 'logistics:package_list' %}" class="btn-secondary">Tozalash</a>{% endif %}
+    <input type="text" name="q" value="{{ q }}" placeholder="{% translate "Qadoq yoki buyurtma raqami..." %}" class="form-input w-64">
+    <select name="status" class="form-select w-40"><option value="">{% translate "Barcha holatlar" %}</option>{% for val, label in status_choices %}<option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <button type="submit" class="btn-primary">{% translate "Qidirish" %}</button>
+    {% if q or selected_status %}<a href="{% url 'logistics:package_list' %}" class="btn-secondary">{% translate "Tozalash" %}</a>{% endif %}
   </form>
   <div class="overflow-x-auto">
     <table class="w-full">
-      <thead class="table-thead"><tr><th class="table-head">Qadoq</th><th class="table-head">Buyurtma</th><th class="table-head">Sotuvchi</th><th class="table-head">Manzil</th><th class="table-head">Holat</th><th class="table-head">Qadoqlandi</th><th class="table-head">Jo'natildi</th></tr></thead>
+      <thead class="table-thead"><tr><th class="table-head">{% translate "Qadoq" %}</th><th class="table-head">{% translate "Buyurtma" %}</th><th class="table-head">{% translate "Sotuvchi" %}</th><th class="table-head">{% translate "Manzil" %}</th><th class="table-head">{% translate "Holat" %}</th><th class="table-head">{% translate "Qadoqlandi" %}</th><th class="table-head">{% translate "Jo'natildi" %}</th></tr></thead>
       <tbody>
         {% for p in packages %}
         <tr>
@@ -24,7 +25,7 @@
           <td class="table-cell text-xs text-gray-500">{{ p.shipped_at|date:"d.m.Y H:i"|default:"—" }}</td>
         </tr>
         {% empty %}
-        <tr><td colspan="7" class="py-12 text-center text-gray-400"><i class="ph-bold ph-package text-3xl block mb-2"></i>Qadoqlar topilmadi</td></tr>
+        <tr><td colspan="7" class="py-12 text-center text-gray-400"><i class="ph-bold ph-package text-3xl block mb-2"></i>{% translate "Qadoqlar topilmadi" %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

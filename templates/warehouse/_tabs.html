@@ -1,13 +1,14 @@
+{% load i18n %}
 {% with role=request.user.role url=request.resolver_match.url_name %}
-<nav class="flex gap-2 overflow-x-auto pb-2 mb-5 -mx-1 px-1" aria-label="Ombor bo'limlari">
+<nav class="flex gap-2 overflow-x-auto pb-2 mb-5 -mx-1 px-1" aria-label="{% translate "Ombor bo'limlari" %}">
   {% if role == 'admin' or role == 'warehouse_manager' or role == 'receiver' or role == 'dispatcher' %}
-  <a href="{% url 'warehouse:warehouse_list' %}" class="cat-tab {% if url == 'warehouse_list' %}active{% endif %}"><i class="ph-bold ph-buildings"></i> Omborlar</a>
+  <a href="{% url 'warehouse:warehouse_list' %}" class="cat-tab {% if url == 'warehouse_list' %}active{% endif %}"><i class="ph-bold ph-buildings"></i> {% translate "Omborlar" %}</a>
   {% endif %}
-  <a href="{% url 'warehouse:inventory_list' %}" class="cat-tab {% if url == 'inventory_list' %}active{% endif %}"><i class="ph-bold ph-archive"></i> Zaxiralar</a>
-  <a href="{% url 'warehouse:inventory_summary' %}" class="cat-tab {% if url == 'inventory_summary' %}active{% endif %}"><i class="ph-bold ph-chart-pie-slice"></i> Qoldiq xulosasi</a>
+  <a href="{% url 'warehouse:inventory_list' %}" class="cat-tab {% if url == 'inventory_list' %}active{% endif %}"><i class="ph-bold ph-archive"></i> {% translate "Zaxiralar" %}</a>
+  <a href="{% url 'warehouse:inventory_summary' %}" class="cat-tab {% if url == 'inventory_summary' %}active{% endif %}"><i class="ph-bold ph-chart-pie-slice"></i> {% translate "Qoldiq xulosasi" %}</a>
   {% if role != 'returns_operator' and role != 'seller' %}
-  <a href="{% url 'warehouse:location_list' %}" class="cat-tab {% if url == 'location_list' %}active{% endif %}"><i class="ph-bold ph-map-pin"></i> Joylar</a>
+  <a href="{% url 'warehouse:location_list' %}" class="cat-tab {% if url == 'location_list' %}active{% endif %}"><i class="ph-bold ph-map-pin"></i> {% translate "Joylar" %}</a>
   {% endif %}
-  <a href="{% url 'warehouse:movement_list' %}" class="cat-tab {% if url == 'movement_list' %}active{% endif %}"><i class="ph-bold ph-arrows-left-right"></i> Harakatlar</a>
+  <a href="{% url 'warehouse:movement_list' %}" class="cat-tab {% if url == 'movement_list' %}active{% endif %}"><i class="ph-bold ph-arrows-left-right"></i> {% translate "Harakatlar" %}</a>
 </nav>
 {% endwith %}

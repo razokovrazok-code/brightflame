@@ -1,15 +1,16 @@
 {% extends 'base/base.html' %}
-{% block title %}Transport vositalari — WMS Pro{% endblock %}
-{% block page_title %}Transport vositalari{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Transport vositalari" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Transport vositalari" %}{% endblock %}
 {% block content %}
 <form method="get" class="flex flex-wrap items-center gap-3 mb-6">
-  {% if can_edit %}<a href="{% url 'delivery:vehicle_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Transport qo'shish</a>{% endif %}
+  {% if can_edit %}<a href="{% url 'delivery:vehicle_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> {% translate "Transport qo'shish" %}</a>{% endif %}
   <div class="relative flex-1 min-w-[200px] max-w-sm">
     <i class="ph-bold ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-    <input type="text" name="q" value="{{ q }}" placeholder="Raqam, rusum yoki haydovchi..." class="form-input !pl-10">
+    <input type="text" name="q" value="{{ q }}" placeholder="{% translate "Raqam, rusum yoki haydovchi..." %}" class="form-input !pl-10">
   </div>
   <select name="type" class="form-select !w-auto min-w-[170px]" onchange="this.form.submit()">
-    <option value="">Barcha turlar</option>
+    <option value="">{% translate "Barcha turlar" %}</option>
     {% for val, label in type_choices %}<option value="{{ val }}" {% if selected_type == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
   </select>
 </form>
@@ -21,7 +22,7 @@
       <span class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl">
         <i class="ph-bold {% if v.vehicle_type == 'truck' %}ph-truck-trailer{% elif v.vehicle_type == 'car' %}ph-car-profile{% elif v.vehicle_type == 'moto' %}ph-motorcycle{% else %}ph-van{% endif %}"></i>
       </span>
-      {% if v.active_count %}<span class="badge bg-sky-100 text-sky-700">{{ v.active_count }} ta faol yuk</span>{% else %}<span class="badge bg-emerald-100 text-emerald-700">Bo'sh</span>{% endif %}
+      {% if v.active_count %}<span class="badge bg-sky-100 text-sky-700">{{ v.active_count }} {% translate "ta faol yuk" %}</span>{% else %}<span class="badge bg-emerald-100 text-emerald-700">{% translate "Bo'sh" %}</span>{% endif %}
     </div>
     <!-- Davlat raqami plastinkasi -->
     <div class="inline-flex self-start items-stretch rounded-lg border-2 border-gray-800 overflow-hidden font-mono font-bold text-gray-800">
@@ -29,22 +30,22 @@
       <span class="px-3 py-1 text-lg tracking-wider">{{ v.plate_number|slice:"3:" }}</span>
     </div>
     <div class="text-sm space-y-1.5">
-      <p class="flex justify-between"><span class="text-gray-400">Rusum</span><span class="font-semibold text-gray-700">{{ v.model|default:"—" }}</span></p>
-      <p class="flex justify-between"><span class="text-gray-400">Turi</span><span class="text-gray-700">{{ v.get_vehicle_type_display }}</span></p>
-      <p class="flex justify-between"><span class="text-gray-400">Sig'imi</span><span class="text-gray-700">{{ v.capacity_kg }} kg</span></p>
-      <p class="flex justify-between"><span class="text-gray-400">Haydovchi</span><span class="text-gray-700 truncate ml-2">{{ v.driver.full_name|default:"—" }}</span></p>
+      <p class="flex justify-between"><span class="text-gray-400">{% translate "Rusum" %}</span><span class="font-semibold text-gray-700">{{ v.model|default:"—" }}</span></p>
+      <p class="flex justify-between"><span class="text-gray-400">{% translate "Turi" %}</span><span class="text-gray-700">{{ v.get_vehicle_type_display }}</span></p>
+      <p class="flex justify-between"><span class="text-gray-400">{% translate "Sig'imi" %}</span><span class="text-gray-700">{{ v.capacity_kg }} kg</span></p>
+      <p class="flex justify-between"><span class="text-gray-400">{% translate "Haydovchi" %}</span><span class="text-gray-700 truncate ml-2">{{ v.driver.full_name|default:"—" }}</span></p>
     </div>
     {% if can_edit %}
     <div class="flex gap-2 pt-1 mt-auto">
-      <a href="{% url 'delivery:vehicle_update' v.pk %}" class="btn-secondary flex-1 justify-center !py-2"><i class="ph-bold ph-pencil-simple"></i> Tahrirlash</a>
+      <a href="{% url 'delivery:vehicle_update' v.pk %}" class="btn-secondary flex-1 justify-center !py-2"><i class="ph-bold ph-pencil-simple"></i> {% translate "Tahrirlash" %}</a>
       {% if request.user.role == 'admin' or request.user.role == 'warehouse_manager' %}
-      <a href="{% url 'delivery:vehicle_delete' v.pk %}" class="btn-secondary !py-2 hover:!text-red-500" title="O'chirish"><i class="ph-bold ph-trash"></i></a>
+      <a href="{% url 'delivery:vehicle_delete' v.pk %}" class="btn-secondary !py-2 hover:!text-red-500" title="{% translate "O'chirish" %}"><i class="ph-bold ph-trash"></i></a>
       {% endif %}
     </div>
     {% endif %}
   </div>
   {% empty %}
-  <div class="card sm:col-span-2 xl:col-span-3 text-center text-gray-400 py-14"><i class="ph-bold ph-truck text-4xl block mb-2"></i>Transport vositalari topilmadi</div>
+  <div class="card sm:col-span-2 xl:col-span-3 text-center text-gray-400 py-14"><i class="ph-bold ph-truck text-4xl block mb-2"></i>{% translate "Transport vositalari topilmadi" %}</div>
   {% endfor %}
 </div>
 {% include 'base/_pagination.html' %}

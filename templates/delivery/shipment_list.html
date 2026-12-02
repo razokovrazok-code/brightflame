@@ -1,58 +1,59 @@
 {% extends 'base/base.html' %}
-{% block title %}Yuklarni boshqarish — WMS Pro{% endblock %}
-{% block page_title %}Yuklarni boshqarish{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Yuklarni boshqarish" %} {% translate "— WMS Pro" %}{% endblock %}
+{% block page_title %}{% translate "Yuklarni boshqarish" %}{% endblock %}
 {% block content %}
 
 <!-- Qisqa statistika -->
 <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
   <div class="card !p-4 flex items-center gap-3">
     <span class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl"><i class="ph-bold ph-package"></i></span>
-    <div><p class="text-2xl font-extrabold text-gray-800 leading-none">{{ stats.total }}</p><p class="text-xs text-gray-500 mt-1">Jami yuklar</p></div>
+    <div><p class="text-2xl font-extrabold text-gray-800 leading-none">{{ stats.total }}</p><p class="text-xs text-gray-500 mt-1">{% translate "Jami yuklar" %}</p></div>
   </div>
   <div class="card !p-4 flex items-center gap-3">
     <span class="w-11 h-11 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center text-xl"><i class="ph-bold ph-hourglass-medium"></i></span>
-    <div><p class="text-2xl font-extrabold text-gray-800 leading-none">{{ stats.open }}</p><p class="text-xs text-gray-500 mt-1">Faol</p></div>
+    <div><p class="text-2xl font-extrabold text-gray-800 leading-none">{{ stats.open }}</p><p class="text-xs text-gray-500 mt-1">{% translate "Faol" %}</p></div>
   </div>
   <div class="card !p-4 flex items-center gap-3">
     <span class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl"><i class="ph-bold ph-truck"></i></span>
-    <div><p class="text-2xl font-extrabold text-gray-800 leading-none">{{ stats.in_transit }}</p><p class="text-xs text-gray-500 mt-1">Yo'lda</p></div>
+    <div><p class="text-2xl font-extrabold text-gray-800 leading-none">{{ stats.in_transit }}</p><p class="text-xs text-gray-500 mt-1">{% translate "Yo'lda" %}</p></div>
   </div>
   <a href="?late=1" class="card !p-4 flex items-center gap-3 hover:ring-2 hover:ring-red-200 transition">
     <span class="w-11 h-11 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center text-xl"><i class="ph-bold ph-alarm"></i></span>
-    <div><p class="text-2xl font-extrabold text-red-500 leading-none">{{ stats.late }}</p><p class="text-xs text-gray-500 mt-1">Kechikkan</p></div>
+    <div><p class="text-2xl font-extrabold text-red-500 leading-none">{{ stats.late }}</p><p class="text-xs text-gray-500 mt-1">{% translate "Kechikkan" %}</p></div>
   </a>
 </div>
 
 <!-- Asboblar paneli -->
 <form method="get" id="filters" class="flex flex-wrap items-center gap-3 mb-5">
   {% if can_edit %}
-  <a href="{% url 'delivery:shipment_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> Yuk qo'shish</a>
+  <a href="{% url 'delivery:shipment_create' %}" class="btn-primary"><i class="ph-bold ph-plus"></i> {% translate "Yuk qo'shish" %}</a>
   {% endif %}
   <div class="relative flex-1 min-w-[200px] max-w-xs">
     <i class="ph-bold ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-    <input type="text" name="q" value="{{ q }}" placeholder="Qidirish..." class="form-input !pl-10">
+    <input type="text" name="q" value="{{ q }}" placeholder="{% translate "Qidirish..." %}" class="form-input !pl-10">
   </div>
   <select name="status" class="form-select !w-auto min-w-[170px]" onchange="this.form.submit()">
-    <option value="">Barcha holatlar</option>
+    <option value="">{% translate "Barcha holatlar" %}</option>
     {% for val, label in status_choices %}<option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
   </select>
   <select name="point" class="form-select !w-auto min-w-[220px]" onchange="this.form.submit()">
-    <option value="">Barcha punktlar</option>
+    <option value="">{% translate "Barcha punktlar" %}</option>
     {% for p in points %}<option value="{{ p.pk }}" {% if selected_point == p.pk|stringformat:'s' %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
   </select>
   <label class="inline-flex items-center gap-2 text-sm text-gray-600 cursor-pointer select-none">
-    <input type="checkbox" name="late" value="1" {% if late %}checked{% endif %} onchange="this.form.submit()" class="w-4 h-4"> Kechikkanlar
+    <input type="checkbox" name="late" value="1" {% if late %}checked{% endif %} onchange="this.form.submit()" class="w-4 h-4"> {% translate "Kechikkanlar" %}
   </label>
   {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
   {% if q or selected_status or selected_point or late or selected_category %}
-  <a href="{% url 'delivery:shipment_list' %}" class="text-sm text-gray-400 hover:text-red-500"><i class="ph-bold ph-x"></i> Tozalash</a>
+  <a href="{% url 'delivery:shipment_list' %}" class="text-sm text-gray-400 hover:text-red-500"><i class="ph-bold ph-x"></i> {% translate "Tozalash" %}</a>
   {% endif %}
 </form>
 
 <!-- Kategoriya tablari -->
-<nav class="flex gap-2 overflow-x-auto pb-2 mb-3 -mx-1 px-1" aria-label="Kategoriyalar">
+<nav class="flex gap-2 overflow-x-auto pb-2 mb-3 -mx-1 px-1" aria-label="{% translate "Kategoriyalar" %}">
   <a href="?{{ tab_query }}" class="cat-tab {% if not selected_category %}active{% endif %}">
-    Barchasi <span class="cat-count">{{ category_total }}</span>
+    {% translate "Barchasi" %} <span class="cat-count">{{ category_total }}</span>
   </a>
   {% for t in category_tabs %}
   <a href="?{% if tab_query %}{{ tab_query }}&{% endif %}category={{ t.value|urlencode }}" class="cat-tab {% if selected_category == t.value %}active{% endif %}">
@@ -67,16 +68,16 @@
       <thead class="table-thead">
         <tr>
           <th class="table-head">ID</th>
-          <th class="table-head">Yuk</th>
-          <th class="table-head">Kategoriya</th>
-          <th class="table-head">Qayerga</th>
-          <th class="table-head">Ro'yxatga oldi</th>
-          <th class="table-head">Haydovchi</th>
-          <th class="table-head">Transport</th>
-          <th class="table-head">Olib ketish</th>
-          <th class="table-head">Muddat</th>
-          <th class="table-head">Holat</th>
-          {% if can_edit %}<th class="table-head text-right">Amallar</th>{% endif %}
+          <th class="table-head">{% translate "Yuk" %}</th>
+          <th class="table-head">{% translate "Kategoriya" %}</th>
+          <th class="table-head">{% translate "Qayerga" %}</th>
+          <th class="table-head">{% translate "Ro'yxatga oldi" %}</th>
+          <th class="table-head">{% translate "Haydovchi" %}</th>
+          <th class="table-head">{% translate "Transport" %}</th>
+          <th class="table-head">{% translate "Olib ketish" %}</th>
+          <th class="table-head">{% translate "Muddat" %}</th>
+          <th class="table-head">{% translate "Holat" %}</th>
+          {% if can_edit %}<th class="table-head text-right">{% translate "Amallar" %}</th>{% endif %}
         </tr>
       </thead>
       <tbody>
@@ -92,7 +93,7 @@
           <td class="table-cell whitespace-nowrap text-gray-500">{{ s.pickup_at|date:"d/m, H:i"|default:"—" }}</td>
           <td class="table-cell whitespace-nowrap {% if s.is_late %}text-red-500 font-semibold{% else %}text-gray-500{% endif %}">
             {{ s.deadline|date:"d/m, H:i"|default:"—" }}
-            {% if s.is_late %}<span class="badge bg-red-100 text-red-600 ml-1">Kechikdi</span>{% endif %}
+            {% if s.is_late %}<span class="badge bg-red-100 text-red-600 ml-1">{% translate "Kechikdi" %}</span>{% endif %}
           </td>
           <td class="table-cell whitespace-nowrap">
             <span class="badge
@@ -114,9 +115,9 @@
                 </button>
               </form>
               {% endif %}
-              <a href="{% url 'delivery:shipment_update' s.pk %}" class="w-8 h-8 rounded-xl hover:bg-gray-100 text-gray-500 inline-flex items-center justify-center" title="Tahrirlash"><i class="ph-bold ph-pencil-simple"></i></a>
+              <a href="{% url 'delivery:shipment_update' s.pk %}" class="w-8 h-8 rounded-xl hover:bg-gray-100 text-gray-500 inline-flex items-center justify-center" title="{% translate "Tahrirlash" %}"><i class="ph-bold ph-pencil-simple"></i></a>
               {% if request.user.role == 'admin' or request.user.role == 'warehouse_manager' %}
-              <a href="{% url 'delivery:shipment_delete' s.pk %}" class="w-8 h-8 rounded-xl hover:bg-red-50 text-gray-400 hover:text-red-500 inline-flex items-center justify-center" title="O'chirish"><i class="ph-bold ph-trash"></i></a>
+              <a href="{% url 'delivery:shipment_delete' s.pk %}" class="w-8 h-8 rounded-xl hover:bg-red-50 text-gray-400 hover:text-red-500 inline-flex items-center justify-center" title="{% translate "O'chirish" %}"><i class="ph-bold ph-trash"></i></a>
               {% endif %}
             </div>
           </td>
@@ -124,8 +125,8 @@
         </tr>
         {% empty %}
         <tr><td colspan="11" class="py-14 text-center text-gray-400">
-          <i class="ph-bold ph-package text-4xl block mb-2"></i>Yuklar topilmadi
-          {% if request.user.role == 'admin' %}<p class="text-xs mt-1">Chap menyudagi «Demo qayta tiklash» orqali namunaviy ma'lumot qo'shishingiz mumkin.</p>{% endif %}
+          <i class="ph-bold ph-package text-4xl block mb-2"></i>{% translate "Yuklar topilmadi" %}
+          {% if request.user.role == 'admin' %}<p class="text-xs mt-1">{% translate "Chap menyudagi «Demo qayta tiklash» orqali namunaviy ma'lumot qo'shishingiz mumkin." %}</p>{% endif %}
         </td></tr>
         {% endfor %}
       </tbody>

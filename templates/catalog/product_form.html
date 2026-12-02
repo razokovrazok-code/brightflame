@@ -1,5 +1,6 @@
 {% extends 'base/base.html' %}
-{% block title %}{{ page_title|default:"Mahsulot" }} — WMS Pro{% endblock %}
+{% load i18n %}
+{% block title %}{{ page_title|default:"Mahsulot" }} {% translate "— WMS Pro" %}{% endblock %}
 {% block page_title %}{{ page_title|default:"Mahsulot" }}{% endblock %}
 {% block content %}
 <div class="max-w-3xl">
@@ -18,8 +19,8 @@
         {% endfor %}
       </div>
       <div class="flex gap-3 mt-6 pt-5 border-t border-gray-100">
-        <button type="submit" class="btn-primary"><i class="ph-bold ph-floppy-disk"></i> Saqlash</button>
-        <a href="{% url 'catalog:product_list' %}" class="btn-secondary">Bekor qilish</a>
+        <button type="submit" class="btn-primary"><i class="ph-bold ph-floppy-disk"></i> {% translate "Saqlash" %}</button>
+        <a href="{% url 'catalog:product_list' %}" class="btn-secondary">{% translate "Bekor qilish" %}</a>
       </div>
     </form>
   </div>

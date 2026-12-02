@@ -3,25 +3,26 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from apps.catalog.models import Product
 from apps.accounts.models import User
+from django.utils.translation import gettext_lazy as _
 
 
 class Warehouse(models.Model):
     TYPE_CHOICES = [
-        ('FBW', 'Fulfillment by WMS (FBW)'),
-        ('FBS', 'Fulfillment by Seller (FBS)'),
+        ('FBW', _('Fulfillment by WMS (FBW)')),
+        ('FBS', _('Fulfillment by Seller (FBS)')),
     ]
-    code = models.CharField(max_length=50, unique=True, verbose_name='Kodi')
-    name = models.CharField(max_length=200, verbose_name='Nomi')
-    address = models.TextField(verbose_name='Manzili')
+    code = models.CharField(max_length=50, unique=True, verbose_name=_('Kodi'))
+    name = models.CharField(max_length=200, verbose_name=_('Nomi'))
+    address = models.TextField(verbose_name=_('Manzili'))
     warehouse_type = models.CharField(
-        max_length=10, choices=TYPE_CHOICES, default='FBW', verbose_name='Ombor turi'
+        max_length=10, choices=TYPE_CHOICES, default='FBW', verbose_name=_('Ombor turi')
     )
-    is_active = models.BooleanField(default=True, verbose_name='Faol')
+    is_active = models.BooleanField(default=True, verbose_name=_('Faol'))
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        verbose_name = 'Ombor'
-        verbose_name_plural = 'Omborlar'
+        verbose_name = _('Ombor')
+        verbose_name_plural = _('Omborlar')
         ordering = ['name']
 
     def __str__(self):
@@ -31,24 +32,24 @@ class Warehouse(models.Model):
 class StorageLocation(models.Model):
     warehouse = models.ForeignKey(
         Warehouse, on_delete=models.CASCADE,
-        related_name='locations', verbose_name='Ombor'
+        related_name='locations', verbose_name=_('Ombor')
     )
-    zone = models.CharField(max_length=20, verbose_name='Zona')
-    aisle = models.CharField(max_length=20, verbose_name='Yo\'lak')
-    rack = models.CharField(max_length=20, verbose_name='Stellaj')
-    shelf = models.CharField(max_length=20, verbose_name='Javon')
-    position = models.CharField(max_length=20, verbose_name='Pozitsiya')
-    barcode = models.CharField(max_length=100, unique=True, verbose_name='Shtrix-kod')
+    zone = models.CharField(max_length=20, verbose_name=_('Zona'))
+    aisle = models.CharField(max_length=20, verbose_name=_('Yo\'lak'))
+    rack = models.CharField(max_length=20, verbose_name=_('Stellaj'))
+    shelf = models.CharField(max_length=20, verbose_name=_('Javon'))
+    position = models.CharField(max_length=20, verbose_name=_('Pozitsiya'))
+    barcode = models.CharField(max_length=100, unique=True, verbose_name=_('Shtrix-kod'))
     max_weight_capacity = models.DecimalField(
         max_digits=10, decimal_places=2, null=True, blank=True,
-        verbose_name='Maksimal yuklanish (kg)'
+        verbose_name=_('Maksimal yuklanish (kg)')
     )
-    is_active = models.BooleanField(default=True, verbose_name='Faol')
+    is_active = models.BooleanField(default=True, verbose_name=_('Faol'))
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        verbose_name = 'Saqlash joyi'
-        verbose_name_plural = 'Saqlash joylari'
+        verbose_name = _('Saqlash joyi')
+        verbose_name_plural = _('Saqlash joylari')
         ordering = ['warehouse', 'zone', 'aisle', 'rack', 'shelf', 'position']
 
     def __str__(self):
@@ -60,36 +61,36 @@ class StorageLocation(models.Model):
 
 class InventoryBatch(models.Model):
     CONDITION_CHOICES = [
-        ('available', 'Mavjud'),
-        ('reserved', 'Band'),
-        ('damaged', 'Shikastlangan'),
-        ('quarantine', 'Karantin'),
-        ('expired', 'Muddati o\'tgan'),
+        ('available', _('Mavjud')),
+        ('reserved', _('Band')),
+        ('damaged', _('Shikastlangan')),
+        ('quarantine', _('Karantin')),
+        ('expired', _('Muddati o\'tgan')),
     ]
 
     product = models.ForeignKey(
         Product, on_delete=models.PROTECT,
-        related_name='inventory_batches', verbose_name='Mahsulot'
+        related_name='inventory_batches', verbose_name=_('Mahsulot')
     )
     location = models.ForeignKey(
         StorageLocation, on_delete=models.PROTECT,
-        related_name='batches', verbose_name='Joylashuvi'
+        related_name='batches', verbose_name=_('Joylashuvi')
     )
-    batch_number = models.CharField(max_length=100, verbose_name='Partiya raqami')
-    quantity_on_hand = models.PositiveIntegerField(default=0, verbose_name='Qo\'ldagi miqdor')
-    quantity_reserved = models.PositiveIntegerField(default=0, verbose_name='Band miqdor')
-    manufacture_date = models.DateField(null=True, blank=True, verbose_name='Ishlab chiqarilgan sana')
-    expiry_date = models.DateField(null=True, blank=True, verbose_name='Yaroqlilik muddati')
-    received_at = models.DateTimeField(verbose_name='Qabul qilingan vaqt')
+    batch_number = models.CharField(max_length=100, verbose_name=_('Partiya raqami'))
+    quantity_on_hand = models.PositiveIntegerField(default=0, verbose_name=_('Qo\'ldagi miqdor'))
+    quantity_reserved = models.PositiveIntegerField(default=0, verbose_name=_('Band miqdor'))
+    manufacture_date = models.DateField(null=True, blank=True, verbose_name=_('Ishlab chiqarilgan sana'))
+    expiry_date = models.DateField(null=True, blank=True, verbose_name=_('Yaroqlilik muddati'))
+    received_at = models.DateTimeField(verbose_name=_('Qabul qilingan vaqt'))
     condition = models.CharField(
-        max_length=20, choices=CONDITION_CHOICES, default='available', verbose_name='Holati'
+        max_length=20, choices=CONDITION_CHOICES, default='available', verbose_name=_('Holati')
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        verbose_name = 'Inventar partiyasi'
-        verbose_name_plural = 'Inventar partiyalari'
+        verbose_name = _('Inventar partiyasi')
+        verbose_name_plural = _('Inventar partiyalari')
         ordering = ['product', 'received_at']
         indexes = [
             models.Index(fields=['product', 'condition']),
@@ -121,59 +122,57 @@ class InventoryBatch(models.Model):
 
     def clean(self):
         if self.quantity_reserved > self.quantity_on_hand:
-            raise ValidationError(
-                'Band miqdor qo\'ldagi miqdordan ko\'p bo\'lishi mumkin emas.'
-            )
+            raise ValidationError(_("Band miqdor qo'ldagi miqdordan ko'p bo'lishi mumkin emas."))
 
 
 class StockMovement(models.Model):
     MOVEMENT_TYPE_CHOICES = [
-        ('inbound', 'Kirim'),
-        ('outbound', 'Chiqim'),
-        ('transfer', 'Ko\'chirish'),
-        ('adjustment', 'Tuzatish'),
-        ('return', 'Qaytarish'),
+        ('inbound', _('Kirim')),
+        ('outbound', _('Chiqim')),
+        ('transfer', _('Ko\'chirish')),
+        ('adjustment', _('Tuzatish')),
+        ('return', _('Qaytarish')),
     ]
 
     product = models.ForeignKey(
         Product, on_delete=models.PROTECT,
-        related_name='stock_movements', verbose_name='Mahsulot'
+        related_name='stock_movements', verbose_name=_('Mahsulot')
     )
     batch = models.ForeignKey(
         InventoryBatch, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='movements', verbose_name='Partiya'
+        related_name='movements', verbose_name=_('Partiya')
     )
     from_location = models.ForeignKey(
         StorageLocation, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='movements_from', verbose_name='Kimdan'
+        related_name='movements_from', verbose_name=_('Kimdan')
     )
     to_location = models.ForeignKey(
         StorageLocation, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='movements_to', verbose_name='Kimga'
+        related_name='movements_to', verbose_name=_('Kimga')
     )
-    quantity = models.PositiveIntegerField(verbose_name='Miqdor')
+    quantity = models.PositiveIntegerField(verbose_name=_('Miqdor'))
     movement_type = models.CharField(
-        max_length=20, choices=MOVEMENT_TYPE_CHOICES, verbose_name='Harakat turi'
+        max_length=20, choices=MOVEMENT_TYPE_CHOICES, verbose_name=_('Harakat turi')
     )
-    reference = models.CharField(max_length=200, blank=True, verbose_name='Havola')
+    reference = models.CharField(max_length=200, blank=True, verbose_name=_('Havola'))
     performed_by = models.ForeignKey(
         User, on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='stock_movements', verbose_name='Bajaruvchi'
+        related_name='stock_movements', verbose_name=_('Bajaruvchi')
     )
     created_at = models.DateTimeField(auto_now_add=True)
     idempotency_key = models.CharField(
         max_length=100, unique=True,
         default=uuid.uuid4,
-        verbose_name='Idempotentlik kaliti'
+        verbose_name=_('Idempotentlik kaliti')
     )
 
     class Meta:
-        verbose_name = 'Zaxira harakati'
-        verbose_name_plural = 'Zaxira harakatlari'
+        verbose_name = _('Zaxira harakati')
+        verbose_name_plural = _('Zaxira harakatlari')
         ordering = ['-created_at']
         indexes = [
             models.Index(fields=['product', 'movement_type']),

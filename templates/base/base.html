@@ -1,6 +1,11 @@
+{% load i18n static %}{% get_current_language as LANG %}{% get_available_languages as LANGS %}
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="{{ LANG }}" data-theme="brand">
 <head>
+  <script>
+    // Mavzuni sahifa chizilishidan oldin qo'llash (miltillamasligi uchun)
+    try { var t = localStorage.getItem('wms_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}WMS Pro{% endblock %}</title>
@@ -74,6 +79,14 @@
     main::-webkit-scrollbar-thumb, .overflow-x-auto::-webkit-scrollbar-thumb { background: #c9d1ff; border-radius: 9999px; }
     }
   </style>
+  <link rel="stylesheet" href="{% static 'css/themes.css' %}">
+  <style>
+    .ui-switch { display: inline-flex; gap: 2px; padding: 3px; border-radius: 14px; background: #fff; border: 1px solid var(--brand-line); }
+    .ui-switch button { padding: 5px 10px; border-radius: 11px; font-size: 12px; font-weight: 700; color: #6b7290; transition: all .15s; line-height: 1.2; display: inline-flex; align-items: center; gap: 4px; }
+    .ui-switch button:hover { color: var(--brand-ink); }
+    .ui-switch button.on { background: linear-gradient(90deg, var(--brand-1), var(--brand-2)); color: #fff; }
+    html[data-theme="dark"] .ui-switch button { color: #9aa3cc; }
+  </style>
   {% block extra_head %}{% endblock %}
 </head>
 <body class="min-h-screen">
@@ -91,11 +104,11 @@
     <div class="relative px-6 pt-7 pb-5">
       <a href="{% url 'dashboard:index' %}" class="flex items-center gap-3">
         <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center ring-1 ring-white/25">
-          <i class="ph-fill ph-package text-amber-200 text-2xl"></i>
+          <i class="ph-fill ph-package text-amber-200 text-2xl sb-logo-icon"></i>
         </div>
         <div>
           <h1 class="text-white font-extrabold text-xl leading-none">WMS Pro</h1>
-          <p class="text-white/65 text-[9px] font-bold tracking-[.12em] mt-1.5 whitespace-nowrap">WAREHOUSE · DELIVERY</p>
+          <p class="text-white/65 text-[9px] font-bold tracking-[.12em] mt-1.5 whitespace-nowrap">{% translate "WAREHOUSE · DELIVERY" %}</p>
         </div>
       </a>
     </div>
@@ -103,61 +116,61 @@
     <!-- Navigation -->
     <nav class="relative flex-1 px-4 pb-4 space-y-1 overflow-y-auto [scrollbar-width:none]">
       <a href="{% url 'dashboard:index' %}" class="sidebar-link {% if request.resolver_match.namespace == 'dashboard' %}active{% endif %}">
-        <i class="ph-bold ph-squares-four"></i> Boshqaruv paneli
+        <i class="ph-bold ph-squares-four"></i> {% translate "Boshqaruv paneli" %}
       </a>
-      <p class="sidebar-section">Ombor</p>
+      <p class="sidebar-section">{% translate "Ombor" %}</p>
       <a href="{% url 'catalog:product_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'catalog' %}active{% endif %}">
-        <i class="ph-bold ph-package"></i> Mahsulotlar
+        <i class="ph-bold ph-package"></i> {% translate "Mahsulotlar" %}
       </a>
       {% if request.user.role == 'admin' or request.user.role == 'warehouse_manager' or request.user.role == 'receiver' or request.user.role == 'dispatcher' %}
       <a href="{% url 'warehouse:warehouse_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'warehouse' %}active{% endif %}">
       {% else %}
       <a href="{% url 'warehouse:inventory_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'warehouse' %}active{% endif %}">
       {% endif %}
-        <i class="ph-bold ph-warehouse"></i> Ombor va zaxiralar
+        <i class="ph-bold ph-warehouse"></i> {% translate "Ombor va zaxiralar" %}
       </a>
-      <p class="sidebar-section">Logistika</p>
+      <p class="sidebar-section">{% translate "Logistika" %}</p>
       <a href="{% url 'logistics:inbound_list' %}" class="sidebar-link {% if 'inbound' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-tray-arrow-down"></i> Qabul
+        <i class="ph-bold ph-tray-arrow-down"></i> {% translate "Qabul" %}
       </a>
       <a href="{% url 'delivery:shipment_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'delivery' and 'drivers' not in request.path and 'vehicles' not in request.path %}active{% endif %}">
-        <i class="ph-bold ph-cube"></i> Yuklarni boshqarish
+        <i class="ph-bold ph-cube"></i> {% translate "Yuklarni boshqarish" %}
       </a>
       <a href="{% url 'delivery:driver_list' %}" class="sidebar-link {% if '/delivery/drivers' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-steering-wheel"></i> Haydovchilar
+        <i class="ph-bold ph-steering-wheel"></i> {% translate "Haydovchilar" %}
       </a>
       <a href="{% url 'delivery:vehicle_list' %}" class="sidebar-link {% if '/delivery/vehicles' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-truck-trailer"></i> Transport vositalari
+        <i class="ph-bold ph-truck-trailer"></i> {% translate "Transport vositalari" %}
       </a>
       <a href="{% url 'logistics:order_list' %}" class="sidebar-link {% if 'orders' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-shopping-cart"></i> Buyurtmalar
+        <i class="ph-bold ph-shopping-cart"></i> {% translate "Buyurtmalar" %}
       </a>
       <a href="{% url 'logistics:picking_list' %}" class="sidebar-link {% if 'picking' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-hand-pointing"></i> Yig'ish
+        <i class="ph-bold ph-hand-pointing"></i> {% translate "Yig'ish" %}
       </a>
       <a href="{% url 'logistics:package_list' %}" class="sidebar-link {% if 'package' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-truck"></i> Jo'natmalar
+        <i class="ph-bold ph-truck"></i> {% translate "Jo'natmalar" %}
       </a>
       <a href="{% url 'logistics:return_list' %}" class="sidebar-link {% if 'return' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-arrow-counter-clockwise"></i> Qaytarishlar
+        <i class="ph-bold ph-arrow-counter-clockwise"></i> {% translate "Qaytarishlar" %}
       </a>
-      <p class="sidebar-section">Boshqaruv</p>
+      <p class="sidebar-section">{% translate "Boshqaruv" %}</p>
       <a href="{% url 'accounts:seller_list' %}" class="sidebar-link {% if 'seller' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-storefront"></i> Sotuvchilar
+        <i class="ph-bold ph-storefront"></i> {% translate "Sotuvchilar" %}
       </a>
       <a href="{% url 'accounts:user_list' %}" class="sidebar-link {% if 'users' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-users"></i> Foydalanuvchilar
+        <i class="ph-bold ph-users"></i> {% translate "Foydalanuvchilar" %}
       </a>
       <a href="{% url 'logistics:reports' %}" class="sidebar-link {% if 'reports' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-chart-line-up"></i> Hisobotlar
+        <i class="ph-bold ph-chart-line-up"></i> {% translate "Hisobotlar" %}
       </a>
       <a href="{% url 'admin:index' %}" class="sidebar-link" target="_blank">
-        <i class="ph-bold ph-shield-check"></i> Super admin
+        <i class="ph-bold ph-shield-check"></i> {% translate "Super admin" %}
       </a>
       {% if request.user.role == 'admin' %}
-      <form method="post" action="{% url 'delivery:demo_reset' %}" onsubmit="return confirm('Demo yuklar, haydovchilar va transport qayta yaratiladi. Davom etasizmi?')">
+      <form method="post" action="{% url 'delivery:demo_reset' %}" onsubmit="return confirm('{{ _("Demo yuklar, haydovchilar va transport qayta yaratiladi. Davom etasizmi?')">
         {% csrf_token %}
-        <button type="submit" class="sidebar-link w-full text-left"><i class="ph-bold ph-arrow-clockwise"></i> Demo qayta tiklash</button>
+        <button type="submit" class="sidebar-link w-full text-left"><i class="ph-bold ph-arrow-clockwise"></i> {% translate "Demo qayta tiklash" %}</button>
       </form>
       {% endif %}
     </nav>
@@ -165,7 +178,7 @@
     <!-- Foydalanuvchi kartasi -->
     <div class="relative p-4">
       <div class="flex items-center gap-3 bg-white/15 rounded-2xl p-3 ring-1 ring-white/10">
-        <a href="{% url 'accounts:profile' %}" class="w-10 h-10 flex-shrink-0 bg-white rounded-full flex items-center justify-center font-extrabold" style="color: var(--brand-ink)">
+        <a href="{% url 'accounts:profile' %}" class="sb-avatar w-10 h-10 flex-shrink-0 bg-white rounded-full flex items-center justify-center font-extrabold" style="color: var(--brand-ink)">
           {% if request.user.first_name %}{{ request.user.first_name|first|upper }}{% else %}{{ request.user.username|first|upper }}{% endif %}
         </a>
         <a href="{% url 'accounts:profile' %}" class="min-w-0 flex-1">
@@ -174,7 +187,7 @@
         </a>
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
-          <button type="submit" title="Chiqish" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-red-500/80 flex items-center justify-center text-white transition-colors">
+          <button type="submit" title="{% translate "Chiqish" %}" class="sb-logout w-9 h-9 rounded-xl bg-white/20 hover:bg-red-500/80 flex items-center justify-center text-white transition-colors">
             <i class="ph-bold ph-sign-out"></i>
           </button>
         </form>
@@ -185,10 +198,25 @@
   <!-- Main content -->
   <main class="flex-1 overflow-y-auto px-4 py-5 lg:pl-0 lg:pr-3 lg:py-4">
     <div class="flex items-center gap-3 mb-6">
-      <button type="button" class="lg:hidden w-11 h-11 rounded-2xl bg-white border flex items-center justify-center text-xl" style="border-color: var(--brand-line); color: var(--brand-ink)" onclick="toggleSidebar(true)" aria-label="Menyu">
+      <button type="button" class="lg:hidden w-11 h-11 rounded-2xl bg-white border flex items-center justify-center text-xl" style="border-color: var(--brand-line); color: var(--brand-ink)" onclick="toggleSidebar(true)" aria-label="{% translate "Menyu" %}">
         <i class="ph-bold ph-list"></i>
       </button>
       <h2 class="page-title">{% block page_title %}{{ page_title|default:"WMS Pro" }}{% endblock %}</h2>
+      <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+        <!-- Til -->
+        <form action="{% url 'set_language' %}" method="post" class="ui-switch" title="{% translate "Til" %}">
+          {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          {% for code, name in LANGS %}
+          <button type="submit" name="language" value="{{ code }}" class="{% if code == LANG %}on{% endif %}" title="{{ name }}">{{ code|upper }}</button>
+          {% endfor %}
+        </form>
+        <!-- Mavzu -->
+        <div class="ui-switch" title="{% translate "Mavzu" %}">
+          <button type="button" data-theme-btn="brand" title="{% translate "Brend rang" %}"><i class="ph-bold ph-palette"></i></button>
+          <button type="button" data-theme-btn="light" title="{% translate "Yorug'" %}"><i class="ph-bold ph-sun"></i></button>
+          <button type="button" data-theme-btn="dark" title="{% translate "Qorong'i" %}"><i class="ph-bold ph-moon"></i></button>
+        </div>
+      </div>
     </div>
 
     {% if messages %}
@@ -213,9 +241,18 @@
 </div>
 
 <script>
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('wms_theme', t); } catch (e) {}
+    document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.classList.toggle('on', b.dataset.themeBtn === t); });
+  }
+  document.querySelectorAll('[data-theme-btn]').forEach(function (b) {
+    b.addEventListener('click', function () { setTheme(b.dataset.themeBtn); });
+  });
+  setTheme(document.documentElement.dataset.theme || 'brand');
   function toggleSidebar(open) {
     document.getElementById('sidebar').classList.toggle('-translate-x-[110%]', !open);
-    document.getElementById('sb-backdrop').classList.toggle('hidden', !open);
+    document.getElementById('sb-backdrop")|escapejs }}').classList.toggle('hidden', !open);
   }
 </script>
 {% block extra_js %}{% endblock %}
