@@ -145,9 +145,6 @@
       <a href="{% url 'logistics:picking_list' %}" class="sidebar-link {% if 'picking' in request.path %}active{% endif %}">
         <i class="ph-bold ph-hand-pointing"></i> {% translate "Yig'ish" %}
       </a>
-      <a href="{% url 'logistics:package_list' %}" class="sidebar-link {% if 'package' in request.path %}active{% endif %}">
-        <i class="ph-bold ph-truck"></i> {% translate "Jo'natmalar" %}
-      </a>
       <a href="{% url 'logistics:return_list' %}" class="sidebar-link {% if 'return' in request.path %}active{% endif %}">
         <i class="ph-bold ph-arrow-counter-clockwise"></i> {% translate "Qaytarishlar" %}
       </a>
