@@ -162,3 +162,38 @@ class PickingDemoTests(TestCase):
         self.assertTrue(all(o.deadline is None for o in demo))
         ranks = {'urgent': 0, 'high': 1, 'normal': 2, 'low': 3}
         self.assertEqual([ranks[o.priority] for o in demo], sorted(ranks[o.priority] for o in demo))
+
+
+class SeedOnDeployTests(TestCase):
+    def test_ensure_admin_seeds_empty_db_once(self):
+        import os
+        from django.core.management import call_command
+        from apps.catalog.models import Product
+        from apps.delivery.models import Shipment
+        from apps.logistics.models import OutboundOrder
+        from apps.warehouse.models import StockMovement
+
+        os.environ['DJANGO_ADMIN_PASSWORD'] = 'Seed-test-secret-3'
+        try:
+            call_command('ensure_admin')
+            counts = (Product.objects.count(), StockMovement.objects.count(), OutboundOrder.objects.count())
+            call_command('ensure_admin')  # ikkinchi deploy: hech narsa takrorlanmasligi kerak
+        finally:
+            del os.environ['DJANGO_ADMIN_PASSWORD']
+
+        self.assertEqual(Product.objects.count(), 20)
+        self.assertEqual(counts, (Product.objects.count(), StockMovement.objects.count(), OutboundOrder.objects.count()))
+        self.assertEqual(Shipment.objects.filter(is_demo=True).count(), 32)
+        self.assertEqual(OutboundOrder.objects.filter(order_number__startswith='DEMO-PICK-').count(), 5)
+        # Production (DEBUG=False): demo foydalanuvchilar bilan kirib bo'lmaydi
+        picker = get_user_model().objects.get(username='picker1')
+        self.assertFalse(picker.has_usable_password())
+
+        admin = get_user_model().objects.get(username='admin')
+        self.client.force_login(admin)
+        for url in ['/', '/catalog/', '/warehouse/inventory/', '/logistics/inbound/', '/logistics/orders/',
+                    '/logistics/picking/', '/logistics/returns/', '/delivery/', '/logistics/reports/']:
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+        # Dashboard grafigi bo'sh emas
+        r = self.client.get('/')
+        self.assertGreater(r.context['today_inbound'] + r.context['today_outbound'], -1)

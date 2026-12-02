@@ -65,7 +65,7 @@
       {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
       {% for code, name in LANGS %}
       <button type="submit" name="language" value="{{ code }}"
-        class="px-3 py-1.5 rounded-xl text-xs font-bold transition {% if code == LANG %}bg-white text-purple-800{% else %}text-purple-100 hover:bg-white/15{% endif %}">{{ name }}</button>
+        class="px-3 py-1.5 rounded-xl text-xs font-bold transition {% if code == LANG %}bg-white text-purple-800{% else %}text-purple-100 hover:bg-white/15{% endif %}">{% get_language_info for code as li %}{{ li.name_local|capfirst }}</button>
       {% endfor %}
     </form>
   </div>

@@ -4,6 +4,7 @@ Parol koddan emas, DJANGO_ADMIN_PASSWORD muhit o'zgaruvchisidan olinadi —
 AWS'da u Secrets Manager'dan EC2 ishga tushganda o'qiladi.
 """
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from decouple import config
 
@@ -37,3 +38,11 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS(f"Admin '{username}' paroli Secrets Manager bilan sinxronlandi"))
         else:
             self.stdout.write(f"Admin '{username}' allaqachon mavjud va paroli mos")
+
+        # Yangi (bo'sh) bazani demo ma'lumot bilan to'ldirish. Ma'lumot bo'lsa — hech narsa qilinmaydi.
+        # O'chirish uchun: SEED_DEMO_IF_EMPTY=False
+        if config('SEED_DEMO_IF_EMPTY', default=True, cast=bool):
+            try:
+                call_command('seed_data', if_empty=True, stdout=self.stdout)
+            except Exception as exc:  # demo xatosi deploy'ni to'xtatmasin
+                self.stderr.write(f"Demo ma'lumot yuklanmadi: {exc}")
