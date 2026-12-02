@@ -120,6 +120,15 @@
       <a href="{% url 'logistics:inbound_list' %}" class="sidebar-link {% if 'inbound' in request.path %}active{% endif %}">
         <i class="ph-bold ph-tray-arrow-down"></i> Qabul
       </a>
+      <a href="{% url 'delivery:shipment_list' %}" class="sidebar-link {% if request.resolver_match.namespace == 'delivery' and 'drivers' not in request.path and 'vehicles' not in request.path %}active{% endif %}">
+        <i class="ph-bold ph-cube"></i> Yuklarni boshqarish
+      </a>
+      <a href="{% url 'delivery:driver_list' %}" class="sidebar-link {% if '/delivery/drivers' in request.path %}active{% endif %}">
+        <i class="ph-bold ph-steering-wheel"></i> Haydovchilar
+      </a>
+      <a href="{% url 'delivery:vehicle_list' %}" class="sidebar-link {% if '/delivery/vehicles' in request.path %}active{% endif %}">
+        <i class="ph-bold ph-truck-trailer"></i> Transport vositalari
+      </a>
       <a href="{% url 'logistics:order_list' %}" class="sidebar-link {% if 'orders' in request.path %}active{% endif %}">
         <i class="ph-bold ph-shopping-cart"></i> Buyurtmalar
       </a>
@@ -145,6 +154,12 @@
       <a href="{% url 'admin:index' %}" class="sidebar-link" target="_blank">
         <i class="ph-bold ph-shield-check"></i> Super admin
       </a>
+      {% if request.user.role == 'admin' %}
+      <form method="post" action="{% url 'delivery:demo_reset' %}" onsubmit="return confirm('Demo yuklar, haydovchilar va transport qayta yaratiladi. Davom etasizmi?')">
+        {% csrf_token %}
+        <button type="submit" class="sidebar-link w-full text-left"><i class="ph-bold ph-arrow-clockwise"></i> Demo qayta tiklash</button>
+      </form>
+      {% endif %}
     </nav>
 
     <!-- Foydalanuvchi kartasi -->

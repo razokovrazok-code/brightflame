@@ -30,6 +30,7 @@ urlpatterns = [
     path('catalog/', include('apps.catalog.urls', namespace='catalog')),
     path('warehouse/', include('apps.warehouse.urls', namespace='warehouse')),
     path('logistics/', include('apps.logistics.urls', namespace='logistics')),
+    path('delivery/', include('apps.delivery.urls', namespace='delivery')),
     path('login/', auth_views.LoginView.as_view(template_name='accounts/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='login'), name='logout'),
     path('health/', health_check, name='health'),
