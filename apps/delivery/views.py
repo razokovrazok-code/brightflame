@@ -189,7 +189,6 @@ class DriverListView(RoleRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        ctx['q'] = self.request.GET.get('q', '')
         ctx['can_edit'] = self.request.user.role in EDIT_ROLES
         return ctx
 
@@ -247,7 +246,6 @@ class VehicleListView(RoleRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        ctx['q'] = self.request.GET.get('q', '')
         ctx['selected_type'] = self.request.GET.get('type', '')
         ctx['type_choices'] = Vehicle.TYPE_CHOICES
         ctx['can_edit'] = self.request.user.role in EDIT_ROLES

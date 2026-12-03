@@ -25,11 +25,6 @@ class CategoryListView(RoleRequiredMixin, ListView):
             qs = qs.filter(Q(name__icontains=q) | Q(code__icontains=q) | Q(description__icontains=q))
         return qs
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['q'] = self.request.GET.get('q', '')
-        return context
-
 
 class CategoryCreateView(RoleRequiredMixin, CreateView):
     allowed_roles = ['warehouse_manager', 'admin']
@@ -125,7 +120,6 @@ class ProductListView(RoleRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['q'] = self.request.GET.get('q', '')
         context['selected_category'] = self.request.GET.get('category', '')
         context['selected_seller'] = self.request.GET.get('seller', '')
         context['selected_active'] = self.request.GET.get('is_active', '')

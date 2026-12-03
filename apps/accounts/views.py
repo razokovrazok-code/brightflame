@@ -24,6 +24,12 @@ class RoleRequiredMixin(LoginRequiredMixin):
             raise PermissionDenied
         return super().dispatch(request, *args, **kwargs)
 
+    def get_context_data(self, **kwargs):
+        # Ro'yxat sahifalaridagi qidiruv maydoni uchun
+        context = super().get_context_data(**kwargs)
+        context.setdefault('q', self.request.GET.get('q', ''))
+        return context
+
 
 class LoginView(DjangoLoginView):
     template_name = 'accounts/login.html'
@@ -64,7 +70,6 @@ class UserListView(RoleRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['q'] = self.request.GET.get('q', '')
         context['selected_role'] = self.request.GET.get('role', '')
         context['roles'] = User.ROLE_CHOICES
         return context
@@ -142,11 +147,6 @@ class SellerListView(RoleRequiredMixin, ListView):
                 Q(user__username__icontains=q)
             )
         return qs
-
-    def get_context_data(self, **kwargs):
-        ctx = super().get_context_data(**kwargs)
-        ctx['q'] = self.request.GET.get('q', '')
-        return ctx
 
 
 class SellerCreateView(RoleRequiredMixin, CreateView):

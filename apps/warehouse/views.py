@@ -1,15 +1,14 @@
-import csv
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.db.models import Sum, Q
-from django.http import HttpResponse
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import ListView, DetailView, CreateView, UpdateView
 
 from apps.accounts.views import RoleRequiredMixin
+from apps.common import csv_response
 from .models import Warehouse, StorageLocation, InventoryBatch, StockMovement
 from .forms import WarehouseForm, StorageLocationForm
 from django.utils.translation import gettext as _
@@ -41,7 +40,6 @@ class WarehouseListView(RoleRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['q'] = self.request.GET.get('q', '')
         context['selected_active'] = self.request.GET.get('is_active', '')
         context['selected_type'] = self.request.GET.get('type', '')
         context['warehouse_types'] = Warehouse.TYPE_CHOICES
@@ -137,7 +135,6 @@ class StorageLocationListView(RoleRequiredMixin, ListView):
         context['selected_warehouse'] = self.request.GET.get('warehouse', '')
         context['selected_zone'] = self.request.GET.get('zone', '')
         context['selected_active'] = self.request.GET.get('is_active', '')
-        context['q'] = self.request.GET.get('q', '')
 
         if context['selected_warehouse']:
             context['zones'] = StorageLocation.objects.filter(
@@ -222,7 +219,6 @@ class InventoryBatchListView(RoleRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['q'] = self.request.GET.get('q', '')
         context['selected_product'] = self.request.GET.get('product', '')
         context['selected_location'] = self.request.GET.get('location', '')
         context['selected_warehouse'] = self.request.GET.get('warehouse', '')
@@ -300,7 +296,6 @@ class StockMovementListView(RoleRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['q'] = self.request.GET.get('q', '')
         context['selected_type'] = self.request.GET.get('movement_type', '')
         context['selected_product'] = self.request.GET.get('product', '')
         context['start_date'] = self.request.GET.get('start_date', '')
@@ -366,29 +361,15 @@ def inventory_summary_view(request):
         item['available_quantity'] = avail
         summary_data.append(item)
 
-    # Handle CSV export
     if request.GET.get('export') == 'csv':
-        response = HttpResponse(content_type='text/csv; charset=utf-8')
-        filename = f"inventory_summary_{timezone.now().strftime('%Y%m%d_%H%M%S')}.csv"
-        response['Content-Disposition'] = f'attachment; filename="{filename}"'
-
-        writer = csv.writer(response)
-        writer.writerow(['SKU', 'Mahsulot nomi', 'Shtrix-kod', 'Kategoriya', 'Ombor kodi', 'Ombor nomi', 'Jami qoldiq', 'Band qilingan', 'Mavjud qoldiq'])
-
-        for row in summary_data:
-            writer.writerow([
-                row['product__sku'],
-                row['product__name'],
-                row['product__barcode'],
-                row['product__category__name'] or '',
-                row['location__warehouse__code'],
-                row['location__warehouse__name'],
-                row['total_on_hand'],
-                row['total_reserved'],
-                row['available_quantity']
-            ])
-
-        return response
+        return csv_response(
+            f"inventory_summary_{timezone.now().strftime('%Y%m%d_%H%M%S')}.csv",
+            ['SKU', 'Mahsulot nomi', 'Shtrix-kod', 'Kategoriya', 'Ombor kodi', 'Ombor nomi',
+             'Jami qoldiq', 'Band qilingan', 'Mavjud qoldiq'],
+            ([r['product__sku'], r['product__name'], r['product__barcode'], r['product__category__name'] or '',
+              r['location__warehouse__code'], r['location__warehouse__name'], r['total_on_hand'],
+              r['total_reserved'], r['available_quantity']] for r in summary_data),
+            bom=False)
 
     context = {
         'summary_data': summary_data,

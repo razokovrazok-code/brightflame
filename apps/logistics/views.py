@@ -1,17 +1,15 @@
-import csv
 import uuid
-from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import Case, F, IntegerField, Q, Value, When
-from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import ListView, DetailView, CreateView, UpdateView
 
 from apps.accounts.views import RoleRequiredMixin
+from apps.common import csv_response, role_required
 from apps.accounts.models import User
 from apps.warehouse.services import (
     allocate_stock, process_return, cancel_order, process_pick,
@@ -44,11 +42,6 @@ class SupplierListView(RoleRequiredMixin, ListView):
         if q:
             qs = qs.filter(Q(name__icontains=q) | Q(tax_number__icontains=q))
         return qs
-
-    def get_context_data(self, **kwargs):
-        ctx = super().get_context_data(**kwargs)
-        ctx['q'] = self.request.GET.get('q', '')
-        return ctx
 
 
 class SupplierCreateView(RoleRequiredMixin, CreateView):
@@ -112,7 +105,6 @@ class InboundShipmentListView(RoleRequiredMixin, ListView):
     def get_context_data(self, **kwargs):
         from apps.warehouse.models import Warehouse
         ctx = super().get_context_data(**kwargs)
-        ctx['q'] = self.request.GET.get('q', '')
         ctx['selected_status'] = self.request.GET.get('status', '')
         ctx['status_choices'] = InboundShipment.STATUS_CHOICES
         ctx['warehouses'] = Warehouse.objects.filter(is_active=True)
@@ -161,10 +153,8 @@ class InboundShipmentDetailView(RoleRequiredMixin, DetailView):
         return ctx
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'receiver')
 def inbound_receive_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager', 'receiver'):
-        raise PermissionDenied
     shipment = get_object_or_404(InboundShipment, pk=pk)
     if request.method == 'POST':
         from apps.warehouse.models import StorageLocation, StockMovement
@@ -238,10 +228,8 @@ def _idempotency_token(request):
     return uuid.uuid4().hex
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'receiver')
 def inbound_complete_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager', 'receiver'):
-        raise PermissionDenied
     shipment = get_object_or_404(InboundShipment, pk=pk)
     if request.method == 'POST':
         shipment.status = 'completed'
@@ -251,10 +239,8 @@ def inbound_complete_view(request, pk):
     return redirect('logistics:inbound_detail', pk=pk)
 
 
-@login_required
+@role_required('admin', 'warehouse_manager')
 def inbound_cancel_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager'):
-        raise PermissionDenied
     shipment = get_object_or_404(InboundShipment, pk=pk)
     if request.method == 'POST':
         if shipment.status == 'completed':
@@ -297,7 +283,6 @@ class OutboundOrderListView(RoleRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        ctx['q'] = self.request.GET.get('q', '')
         ctx['selected_status'] = self.request.GET.get('status', '')
         ctx['selected_model'] = self.request.GET.get('sales_model', '')
         ctx['status_choices'] = OutboundOrder.STATUS_CHOICES
@@ -350,10 +335,8 @@ class OutboundOrderDetailView(RoleRequiredMixin, DetailView):
         return ctx
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'dispatcher')
 def order_allocate_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager', 'dispatcher'):
-        raise PermissionDenied
     get_object_or_404(OutboundOrder, pk=pk)
     if request.method == 'POST':
         errors = []
@@ -378,10 +361,8 @@ def order_allocate_view(request, pk):
     return redirect('logistics:order_detail', pk=pk)
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'dispatcher')
 def order_assign_picker_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager', 'dispatcher'):
-        raise PermissionDenied
     get_object_or_404(OutboundOrder, pk=pk)
     if request.method == 'POST':
         picker = get_object_or_404(User, pk=request.POST.get('picker_id'), role='picker', is_active=True)
@@ -397,10 +378,8 @@ def order_assign_picker_view(request, pk):
     return redirect('logistics:order_detail', pk=pk)
 
 
-@login_required
+@role_required('admin', 'warehouse_manager')
 def order_cancel_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager'):
-        raise PermissionDenied
     order = get_object_or_404(OutboundOrder, pk=pk)
     if request.method == 'POST':
         success, msg = cancel_order(order, performed_by=request.user)
@@ -411,10 +390,8 @@ def order_cancel_view(request, pk):
     return redirect('logistics:order_detail', pk=pk)
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'dispatcher')
 def pack_order_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager', 'dispatcher'):
-        raise PermissionDenied
     get_object_or_404(OutboundOrder, pk=pk)
     if request.method == 'POST':
         with transaction.atomic():
@@ -441,10 +418,8 @@ def pack_order_view(request, pk):
     return redirect('logistics:order_detail', pk=pk)
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'dispatcher')
 def ship_order_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager', 'dispatcher'):
-        raise PermissionDenied
     get_object_or_404(OutboundOrder, pk=pk)
     if request.method == 'POST':
         with transaction.atomic():
@@ -516,10 +491,8 @@ class PickingDetailView(RoleRequiredMixin, DetailView):
         return ctx
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'picker', 'dispatcher')
 def pick_item_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager', 'picker', 'dispatcher'):
-        raise PermissionDenied
     order = get_object_or_404(OutboundOrder, pk=pk)
     if request.user.role == 'picker' and order.assigned_picker != request.user:
         raise PermissionDenied
@@ -573,7 +546,6 @@ class PackageListView(RoleRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        ctx['q'] = self.request.GET.get('q', '')
         ctx['selected_status'] = self.request.GET.get('status', '')
         ctx['status_choices'] = Package.STATUS_CHOICES
         return ctx
@@ -626,10 +598,8 @@ class ReturnRecordCreateView(RoleRequiredMixin, CreateView):
         return ctx
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'returns_operator')
 def return_process_view(request, pk):
-    if request.user.role not in ('admin', 'warehouse_manager', 'returns_operator'):
-        raise PermissionDenied
     ret = get_object_or_404(ReturnRecord, pk=pk)
     if request.method == 'POST':
         success, msg = process_return(ret, request.user)
@@ -644,119 +614,69 @@ def return_process_view(request, pk):
 
 # ── Reports ───────────────────────────────────────────────────────────────────
 
-@login_required
+def _date(value, fmt='%Y-%m-%d'):
+    return value.strftime(fmt) if value else '-'
+
+
+@role_required('admin', 'warehouse_manager', 'dispatcher')
 def reports_index(request):
-    if request.user.role not in ('admin', 'warehouse_manager', 'dispatcher'):
-        raise PermissionDenied
     return render(request, 'logistics/reports.html', {'page_title': 'Hisobotlar'})
 
 
-@login_required
+@role_required('admin', 'warehouse_manager')
 def inventory_report_view(request):
-    if request.user.role not in ('admin', 'warehouse_manager'):
-        raise PermissionDenied
     from apps.warehouse.models import InventoryBatch
     qs = InventoryBatch.objects.select_related('product__seller', 'product__category', 'location__warehouse').filter(
         condition='available', quantity_on_hand__gt=0
     ).order_by('product__name')
     if request.GET.get('export') == 'csv':
-        response = HttpResponse(content_type='text/csv; charset=utf-8')
-        response['Content-Disposition'] = 'attachment; filename="inventory.csv"'
-        response.write('\ufeff')
-        w = csv.writer(response)
-        w.writerow(['Mahsulot', 'SKU', 'Sotuvchi', 'Partiya', 'Ombor', 'Joy', "Qo'ldagi", 'Band', 'Erkin'])
-        for b in qs:
-            w.writerow([
-                b.product.name, b.product.sku, str(b.product.seller),
-                b.batch_number, b.location.warehouse.name, str(b.location),
-                b.quantity_on_hand, b.quantity_reserved, b.available_quantity
-            ])
-        return response
+        return csv_response(
+            'inventory.csv',
+            ['Mahsulot', 'SKU', 'Sotuvchi', 'Partiya', 'Ombor', 'Joy', "Qo'ldagi", 'Band', 'Erkin'],
+            ([b.product.name, b.product.sku, str(b.product.seller), b.batch_number, b.location.warehouse.name,
+              str(b.location), b.quantity_on_hand, b.quantity_reserved, b.available_quantity] for b in qs))
     return render(request, 'logistics/report_inventory.html', {'batches': qs, 'page_title': 'Zaxira hisoboti'})
 
 
-@login_required
+@role_required('admin', 'warehouse_manager')
 def stock_movement_report_view(request):
-    if request.user.role not in ('admin', 'warehouse_manager'):
-        raise PermissionDenied
     from apps.warehouse.models import StockMovement
     qs = StockMovement.objects.select_related('product', 'performed_by').order_by('-created_at')[:500]
     if request.GET.get('export') == 'csv':
-        response = HttpResponse(content_type='text/csv; charset=utf-8')
-        response['Content-Disposition'] = 'attachment; filename="movements.csv"'
-        response.write('\ufeff')
-        w = csv.writer(response)
-        w.writerow(['Vaqt', 'Tur', 'Mahsulot', 'Miqdor', 'Havola', 'Bajaruvchi'])
-        for m in qs:
-            w.writerow([
-                m.created_at.strftime('%Y-%m-%d %H:%M'),
-                m.get_movement_type_display(), m.product.name,
-                m.quantity, m.reference,
-                m.performed_by.username if m.performed_by else '-'
-            ])
-        return response
+        return csv_response(
+            'movements.csv', ['Vaqt', 'Tur', 'Mahsulot', 'Miqdor', 'Havola', 'Bajaruvchi'],
+            ([_date(m.created_at, '%Y-%m-%d %H:%M'), m.get_movement_type_display(), m.product.name, m.quantity,
+              m.reference, m.performed_by.username if m.performed_by else '-'] for m in qs))
     return render(request, 'logistics/report_movements.html', {'movements': qs, 'page_title': 'Harakat hisoboti'})
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'receiver')
 def inbound_report_view(request):
-    if request.user.role not in ('admin', 'warehouse_manager', 'receiver'):
-        raise PermissionDenied
     qs = InboundShipment.objects.select_related('warehouse', 'supplier').order_by('-created_at')[:200]
     if request.GET.get('export') == 'csv':
-        response = HttpResponse(content_type='text/csv; charset=utf-8')
-        response['Content-Disposition'] = 'attachment; filename="inbound.csv"'
-        response.write('\ufeff')
-        w = csv.writer(response)
-        w.writerow(['Raqam', 'Ombor', 'Yetkazib beruvchi', 'Holat', 'Kutilgan', 'Qabul qilingan'])
-        for s in qs:
-            w.writerow([
-                s.shipment_number, s.warehouse.name,
-                s.supplier.name if s.supplier else '-',
-                s.get_status_display(),
-                s.expected_arrival.strftime('%Y-%m-%d') if s.expected_arrival else '-',
-                s.received_at.strftime('%Y-%m-%d') if s.received_at else '-'
-            ])
-        return response
+        return csv_response(
+            'inbound.csv', ['Raqam', 'Ombor', 'Yetkazib beruvchi', 'Holat', 'Kutilgan', 'Qabul qilingan'],
+            ([s.shipment_number, s.warehouse.name, s.supplier.name if s.supplier else '-', s.get_status_display(),
+              _date(s.expected_arrival), _date(s.received_at)] for s in qs))
     return render(request, 'logistics/report_inbound.html', {'shipments': qs, 'page_title': 'Kirim hisoboti'})
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'dispatcher')
 def outbound_report_view(request):
-    if request.user.role not in ('admin', 'warehouse_manager', 'dispatcher'):
-        raise PermissionDenied
     qs = OutboundOrder.objects.select_related('seller', 'warehouse').order_by('-created_at')[:200]
     if request.GET.get('export') == 'csv':
-        response = HttpResponse(content_type='text/csv; charset=utf-8')
-        response['Content-Disposition'] = 'attachment; filename="outbound.csv"'
-        response.write('\ufeff')
-        w = csv.writer(response)
-        w.writerow(['Raqam', 'Sotuvchi', 'Ombor', 'Holat', 'Ustuvorlik', 'Yaratildi'])
-        for o in qs:
-            w.writerow([
-                o.order_number, str(o.seller), o.warehouse.name,
-                o.get_status_display(), o.get_priority_display(),
-                o.created_at.strftime('%Y-%m-%d')
-            ])
-        return response
+        return csv_response(
+            'outbound.csv', ['Raqam', 'Sotuvchi', 'Ombor', 'Holat', 'Ustuvorlik', 'Yaratildi'],
+            ([o.order_number, str(o.seller), o.warehouse.name, o.get_status_display(), o.get_priority_display(),
+              _date(o.created_at)] for o in qs))
     return render(request, 'logistics/report_outbound.html', {'orders': qs, 'page_title': 'Chiqim hisoboti'})
 
 
-@login_required
+@role_required('admin', 'warehouse_manager', 'returns_operator')
 def returns_report_view(request):
-    if request.user.role not in ('admin', 'warehouse_manager', 'returns_operator'):
-        raise PermissionDenied
     qs = ReturnRecord.objects.select_related('product', 'received_by').order_by('-created_at')[:200]
     if request.GET.get('export') == 'csv':
-        response = HttpResponse(content_type='text/csv; charset=utf-8')
-        response['Content-Disposition'] = 'attachment; filename="returns.csv"'
-        response.write('\ufeff')
-        w = csv.writer(response)
-        w.writerow(['Mahsulot', 'Miqdor', 'Sabab', 'Holati', 'Sana'])
-        for r in qs:
-            w.writerow([
-                r.product.name, r.quantity, r.reason,
-                r.get_condition_display(), r.created_at.strftime('%Y-%m-%d')
-            ])
-        return response
+        return csv_response(
+            'returns.csv', ['Mahsulot', 'Miqdor', 'Sabab', 'Holati', 'Sana'],
+            ([r.product.name, r.quantity, r.reason, r.get_condition_display(), _date(r.created_at)] for r in qs))
     return render(request, 'logistics/report_returns.html', {'returns': qs, 'page_title': 'Qaytarish hisoboti'})
