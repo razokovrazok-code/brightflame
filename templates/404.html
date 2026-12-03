@@ -1,0 +1,90 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>404 — Page not found</title>
+  <style>
+    /* Mustaqil sahifa: asosiy dizayn (Tailwind, sidebar) yuklanmaydi va unga ta'sir qilmaydi */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: #ffffff;               /* rasm foni bilan bir xil oq */
+      color: #111111;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      overflow: hidden;
+    }
+    .wrap {
+      /* Butun ekran: rasm foni oq, sahifa foni ham oq — chegarasi ko'rinmaydi */
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .art {
+      /* Kvadrat rasm ekranning qisqa tomoniga to'liq yoyiladi — cho'zilmaydi, kesilmaydi */
+      display: block;
+      width: min(100vw, 100vh);
+      width: min(100vw, 100dvh);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      opacity: 0;
+      animation: fade-in 900ms ease-out 80ms forwards;
+    }
+    .home {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      translate: -50% 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 30px;
+      border: 2px solid #111111;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111111;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      opacity: 0;
+      animation: fade-in 700ms ease-out 500ms forwards;
+      transition: background-color 220ms ease, color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+    }
+    .home .arrow { display: inline-block; transition: transform 220ms ease; }
+    .home:hover, .home:focus-visible {
+      background: #111111;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.6);
+    }
+    .home:hover .arrow, .home:focus-visible .arrow { transform: translateX(-3px); }
+    .home:focus-visible { outline: 3px solid #111111; outline-offset: 4px; }
+    .home:active { transform: translateY(0); }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 480px) {
+      .home { padding: 11px 24px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .art, .home { animation: none; opacity: 1; }
+      .home, .home .arrow { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="art" src="{% static 'img/404.webp' %}" width="1254" height="1254"
+         alt="404 — Accepting it because wtf else can you do">
+    <a class="home" href="/"><span class="arrow" aria-hidden="true">←</span> Go Home</a>
+  </main>
+</body>
+</html>

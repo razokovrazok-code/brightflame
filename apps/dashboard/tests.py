@@ -197,3 +197,30 @@ class SeedOnDeployTests(TestCase):
         # Dashboard grafigi bo'sh emas
         r = self.client.get('/')
         self.assertGreater(r.context['today_inbound'] + r.context['today_outbound'], -1)
+
+
+class NotFoundPageTests(TestCase):
+    """Mavjud bo'lmagan har qanday URL maxsus 404 sahifasini va HTTP 404 statusini qaytaradi."""
+
+    def assert_custom_404(self, response):
+        self.assertEqual(response.status_code, 404)
+        self.assertTemplateUsed(response, '404.html')
+        # Manifest storage'da nom xesh oladi: img/404.<hash>.webp
+        self.assertRegex(response.content.decode(), r'src="/static/img/404(\.[0-9a-f]+)?\.webp"')
+        self.assertContains(response, 'Go Home', status_code=404)
+        self.assertContains(response, 'href="/"', status_code=404)
+
+    def test_unknown_url_anonymous(self):
+        for url in ['/no-such-page/', '/a/b/c/d.html', '/static-missing.png']:
+            self.assert_custom_404(self.client.get(url))
+
+    def test_unknown_url_logged_in(self):
+        from apps.accounts.models import User
+        self.client.force_login(User.objects.create_user('nf_admin', password='x-Test-12345', role='admin'))
+        self.assert_custom_404(self.client.get('/definitely-missing/'))
+        # Mavjud obyekt topilmasa (get_object_or_404) ham shu sahifa
+        self.assert_custom_404(self.client.get('/catalog/products/999999/'))
+
+    def test_existing_routes_unchanged(self):
+        self.assertEqual(self.client.get('/login/').status_code, 200)
+        self.assertEqual(self.client.get('/health/').status_code, 200)
